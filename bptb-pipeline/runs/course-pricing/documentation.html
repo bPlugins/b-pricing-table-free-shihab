@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Course Pricing Block — Documentation | Pricing Table Block Pro</title>
+<style>
+  :root{
+    --emerald:#10B981; --emerald-deep:#059669; --emerald-50:#ECFDF5;
+    --amber:#F59E0B; --amber-bg:#FEF3C7; --amber-text:#B45309;
+    --ink:#0F2E22; --slate:#33453D; --muted:#5B6F66; --line:#E3EAE5; --bg:#F8FAF8;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Manrope,Helvetica,Arial,sans-serif;
+    color:var(--slate); background:#fff; line-height:1.65; margin:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:40px 24px 96px;}
+  .breadcrumb{font-size:13px; color:var(--muted); margin-bottom:8px;}
+  .breadcrumb a{color:var(--muted); text-decoration:none;}
+  h1{font-size:34px; line-height:1.2; color:var(--ink); margin:.2em 0 .15em; font-weight:800; letter-spacing:-0.02em;}
+  .lede{font-size:17px; color:var(--muted); margin:0 0 8px;}
+  .pill{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    color:#fff; background:var(--emerald); padding:4px 12px; border-radius:999px; vertical-align:middle;}
+  h2{font-size:24px; color:var(--ink); margin:48px 0 12px; padding-top:8px; border-top:1px solid var(--line); font-weight:700; letter-spacing:-0.01em;}
+  h3{font-size:19px; color:var(--ink); margin:30px 0 8px; font-weight:700;}
+  h4{font-size:16px; color:var(--ink); margin:22px 0 6px; font-weight:700;}
+  p{margin:0 0 14px;}
+  ul,ol{margin:0 0 16px; padding-left:22px;}
+  li{margin:5px 0;}
+  code{background:var(--emerald-50); color:var(--emerald-deep); padding:1px 6px; border-radius:5px; font-size:.9em;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+  a{color:var(--emerald-deep);}
+  table{border-collapse:collapse; width:100%; margin:16px 0 24px; font-size:14.5px;}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top;}
+  th{background:var(--bg); color:var(--ink); font-weight:700;}
+  td code{white-space:nowrap;}
+  .toc{background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:18px 22px 18px 40px; margin:28px 0;}
+  .toc h2{border:0; margin:0 0 8px; padding:0; font-size:16px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted);}
+  .toc ol{margin:0; padding-left:18px;}
+  .toc a{text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+  .note,.tip,.pro{border-radius:10px; padding:14px 18px; margin:18px 0; font-size:14.5px;}
+  .note{background:#FFFBEB; border:1px solid #FDE68A;}
+  .tip{background:var(--emerald-50); border:1px solid #A7F3D0;}
+  .pro{background:var(--emerald-50); border:1px solid #A7F3D0;}
+  .note strong,.tip strong,.pro strong{color:var(--ink);}
+  .shot{background:#fff; border:1px dashed #94A3A0; border-radius:10px; padding:22px; margin:18px 0; text-align:center;
+    color:var(--muted); font-size:14px;}
+  .shot .cap{display:block; margin-top:6px; font-style:italic; font-size:13px;}
+  .swatch{display:inline-block; width:12px; height:12px; border-radius:3px; border:1px solid rgba(0,0,0,.12); vertical-align:middle; margin-right:5px;}
+  footer{margin-top:64px; padding-top:20px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);}
+  .docnav{display:flex; justify-content:space-between; gap:16px; margin-top:36px; font-size:14px;}
+  .docnav a{text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="breadcrumb"><a href="https://bplugins.com/">Home</a> &rsaquo; <a href="https://bplugins.com/docs/">Docs</a> &rsaquo; Pricing Table &rsaquo; Online Course Pricing</div>
+
+  <h1>Online Course Pricing <span class="pill">Pro</span></h1>
+  <p class="lede">Welcome to the official documentation for the <strong>Online Course Pricing</strong> block — the education-styled pricing table from <em>Pricing Table Block Pro</em>.</p>
+  <p>This guide walks you through every part of the block with suggested screenshots and tips straight from the plugin authors. Online Course Pricing drops a warm, light, growth-green enrollment table onto any page — three course tiers, a Monthly &harr; Yearly billing toggle with a "Save 30%" savings chip, a highlighted "Best value" plan, "What's included" learning checklists, and "Enroll Now" buttons. It ships finished and on-brand the moment you insert it, and you can fine-tune every detail afterwards.</p>
+
+  <nav class="toc">
+    <h2>Table of contents</h2>
+    <ol>
+      <li><a href="#intro">What is the Online Course Pricing block?</a></li>
+      <li><a href="#add">How to add the Online Course Pricing block</a></li>
+      <li><a href="#defaults">The course look out of the box</a></li>
+      <li><a href="#content">Content settings (General tab)</a></li>
+      <li><a href="#general">General settings &amp; layout</a></li>
+      <li><a href="#style">Style settings</a></li>
+      <li><a href="#toggle">The billing-cycle toggle</a></li>
+      <li><a href="#variations">Block style variations</a></li>
+      <li><a href="#pro">Pro vs Free</a></li>
+      <li><a href="#faq">Tips, FAQ &amp; troubleshooting</a></li>
+      <li><a href="#related">Related links</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="intro">1. What is the Online Course Pricing block?</h2>
+  <p>Online Course Pricing is a ready-to-use pricing table designed for course creators and educators — self-paced and cohort courses, coaching programs, bootcamps, and membership academies (the kind of tiered enrollment table you see on Teachable, Kajabi, Thinkific, or Podia). It is an <strong>industry-styled variant of the core Pricing Table block</strong>: it shares the exact same content model, settings, and deep styling engine, but ships with course-tuned design defaults and sample tiers so it looks professional instantly.</p>
+  <p>Who it's for:</p>
+  <ul>
+    <li>Course creators selling tiered enrollment (Starter / Pro / Premium style).</li>
+    <li>Coaches, academies, and bootcamps that want a warm, reassuring pricing page with a Monthly/Yearly toggle and a savings badge.</li>
+    <li>Anyone who wants to highlight a recommended ("Best value") tier and reassure buyers with a money-back line.</li>
+  </ul>
+  <p>Out of the box you get three course columns, a centered billing toggle, a "What's included" learning checklist with emerald checkmarks, full-width "Enroll Now" buttons, and a lifted, emerald-bordered featured plan — all on a light, airy off-white canvas and fully responsive (3 columns on desktop, 2 on tablet, 1 on mobile).</p>
+
+  <div class="shot">[screenshot: the Online Course Pricing block on the front end]
+    <span class="cap">Capture the rendered block: Monthly toggle active, three white cards (Starter / Pro / Premium) on the off-white canvas, the middle "Pro" card lifted with a mint-to-white wash, emerald border, and "BEST VALUE" badge.</span>
+  </div>
+
+  <h2 id="add">2. How to add the Online Course Pricing block</h2>
+  <ol>
+    <li>Open the page or post where you want the pricing table in the WordPress block editor.</li>
+    <li>Click the <strong>+</strong> (block inserter) button.</li>
+    <li>Search for <strong>"Online Course Pricing"</strong> (or "pricing", "course", "education", "enroll", "e-learning", "tuition", "billing toggle").</li>
+    <li>Click the <strong>Online Course Pricing</strong> result to insert it. The block appears immediately with its sample course tiers and education styling already applied.</li>
+  </ol>
+  <div class="pro"><strong>This is a Pro block.</strong> Online Course Pricing only appears in the inserter when <em>Pricing Table Block Pro</em> is installed with an active license. On free installs you will see only the core <strong>Pricing Table</strong> block. (See <a href="#pro">Pro vs Free</a> below.)</div>
+
+  <div class="shot">[screenshot: block inserter showing the Online Course Pricing result]
+    <span class="cap">Capture the inserter search panel with "Online Course Pricing" typed and the block result with its emerald card-stack / graduation-cap icon highlighted.</span>
+  </div>
+
+  <p>Once inserted, select the block to reveal its settings in the right-hand sidebar (the Inspector), organised into a <strong>General</strong> tab and a <strong>Style</strong> tab.</p>
+
+  <h2 id="defaults">3. The course look out of the box</h2>
+  <p>Everything below is configurable, but here is what ships by default so you understand the starting point before you change anything. The block leads with the <strong>first light, warm "growth-green + amber" look</strong> in the Pro library — bright off-white canvas, soft rounded white cards, emerald as the primary accent, and a warm amber savings chip.</p>
+
+  <h3>Sample course tiers</h3>
+  <table>
+    <thead><tr><th>Plan</th><th>Monthly</th><th>Yearly</th><th>Button</th><th>Featured</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Starter</strong></td><td>$19 /mo</td><td>$13 /mo billed yearly</td><td>Enroll Now</td><td>—</td></tr>
+      <tr><td><strong>Pro</strong></td><td>$39 /mo</td><td>$27 /mo billed yearly</td><td>Enroll Now</td><td>BEST VALUE</td></tr>
+      <tr><td><strong>Premium</strong></td><td>$79 /mo</td><td>$55 /mo billed yearly</td><td>Get Started</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p>Each tier has a short encouraging description and a six-item "What's included" learning list. Starter has two unchecked (excluded) items — "Private student community" and "Certificate of completion"; Pro and Premium have all six checked. The currency is <code>$</code> and the period is <code>mo</code>.</p>
+  <div class="note"><strong>"What's included" is sample copy, not a separate setting.</strong> The learning checklist is the standard feature list with course-worded labels (lessons, hours of video, access duration, community, certificate, instructor support). There is no separate "What's included" heading control — it is simply the list. Likewise, the "30-day money-back guarantee" reassurance is delivered as default text you can edit, not a dedicated field.</div>
+
+  <h3>Billing cycles</h3>
+  <ul>
+    <li><strong>Monthly</strong> — enabled, set as the default cycle.</li>
+    <li><strong>Yearly</strong> — enabled, with a warm amber "Save 30%" discount chip.</li>
+    <li><strong>Lifetime</strong> — disabled by default (you can switch it on; it ships with a one-time amount per tier).</li>
+  </ul>
+
+  <h3>Design defaults</h3>
+  <table>
+    <thead><tr><th>Element</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td>Typography</td><td>Manrope throughout (a clean, legible humanist sans). Poppins is the design reference, but the block ships dependency-free on Manrope — no Google-font request fires.</td></tr>
+      <tr><td>Canvas / section</td><td><span class="swatch" style="background:#F8FAF8"></span>Soft warm off-white <code>#F8FAF8</code>, whitespace-forward</td></tr>
+      <tr><td>Standard card</td><td><span class="swatch" style="background:#fff"></span>White <code>#FFFFFF</code> background, 1px <span class="swatch" style="background:#E3EAE5"></span><code>#E3EAE5</code> hairline border, 16px radius, soft natural shadow</td></tr>
+      <tr><td>Featured (Pro) card</td><td>A light mint &rarr; white wash <code>linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 60%)</code> with a 2px <span class="swatch" style="background:#10B981"></span><code>#10B981</code> emerald border, a warm emerald elevation glow, 18px radius, and a slight upward lift. Stays light and inviting — never dark.</td></tr>
+      <tr><td>"BEST VALUE" badge</td><td>Emerald <code>#10B981</code> fill, white uppercase text, anchored to the top of the featured card</td></tr>
+      <tr><td>Featured CTA</td><td>Solid emerald <code>#10B981</code> &rarr; hover <code>#059669</code>, white label</td></tr>
+      <tr><td>Standard CTAs</td><td>White card with an emerald <code>#10B981</code> outline; fills emerald with white text on hover</td></tr>
+      <tr><td>Learning checks</td><td>Emerald <span class="swatch" style="background:#10B981"></span><code>#10B981</code> check in a soft mint chip for included; muted slate <span class="swatch" style="background:#9AA8A0"></span><code>#9AA8A0</code> for excluded items</td></tr>
+      <tr><td>Savings chip</td><td>Warm amber <span class="swatch" style="background:#F59E0B"></span><code>#F59E0B</code> "Save 30%" chip beside the toggle when Yearly is active</td></tr>
+      <tr><td>Active toggle segment</td><td>Emerald <code>#10B981</code> fill / white text; inactive segment is slate-green on a faint mint track <code>#EAF1ED</code></td></tr>
+      <tr><td>Plan name / price</td><td>Deep ink-green <span class="swatch" style="background:#0F2E22"></span><code>#0F2E22</code>; period and currency in slate-green <code>#5B6F66</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="content">4. Content settings (General tab)</h2>
+  <p>Select the block and open the <strong>General</strong> tab in the Inspector. This is where you edit text, tiers, and learning items. You can also edit plan names, prices, descriptions, and button labels directly inside the block on the canvas.</p>
+
+  <h3>Choose Style</h3>
+  <p>At the top of the General tab is a <strong>Choose Style</strong> dropdown that selects the table layout/theme. Online Course Pricing ships on the <strong>Switchable</strong> layout (the cards + billing-toggle pattern) — this is what gives the course look and the Monthly/Yearly toggle.</p>
+  <div class="note"><strong>Heads up:</strong> Switching this dropdown to a different layout resets the block's settings to that layout's defaults, which drops the course palette and sample tiers. Leave it on the default layout to keep the education design. (Your saved data is restored on page reload if you switch back — but the cleanest path is simply to leave it untouched.)</div>
+
+  <h3>Plan Settings (billing cycles)</h3>
+  <p>The <strong>Plan Settings</strong> panel controls the billing cycles shown above the cards. Each cycle has a toggle and, when enabled, the following options:</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Cycle toggle (Monthly / Yearly / Lifetime)</td><td>Enables or disables that billing cycle. At least one cycle must stay enabled.</td></tr>
+      <tr><td>Toggle Name</td><td>The label text shown on the toggle segment (e.g. rename "Yearly" to "Annual", or "Lifetime" to "One-time").</td></tr>
+      <tr><td>Discount for &lt;cycle&gt;</td><td>Shows a savings chip on that cycle. Available when more than one cycle is enabled.</td></tr>
+      <tr><td>Discount Text</td><td>The chip text, e.g. <code>Save 30%</code>.</td></tr>
+    </tbody>
+  </table>
+  <p>Per-plan prices for each enabled cycle (monthly / annual / lifetime amounts and their period labels) are edited in the plan repeater below.</p>
+
+  <div class="shot">[screenshot: General tab > Plan Settings panel]
+    <span class="cap">Capture the expanded Plan Settings panel showing the Monthly/Yearly/Lifetime toggles, the Toggle Name field, and the Discount toggle + "Save 30%" Discount Text field for Yearly.</span>
+  </div>
+
+  <h3>Pricing Table Columns (the plan editor)</h3>
+  <p>The <strong>Pricing Table Columns</strong> panel is the repeater that holds your course tiers. Use it to add, remove, duplicate, and reorder tiers (drag to sort). Open any plan to edit its fields:</p>
+  <table>
+    <thead><tr><th>Field</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Plan Name</strong></td><td>The tier title (e.g. Starter, Pro, Premium).</td></tr>
+      <tr><td><strong>Name Icon</strong></td><td>Optional small line icon shown beside the tier name (a book / sprout / academic-cap by default); can be enabled/disabled and replaced.</td></tr>
+      <tr><td><strong>Price &amp; per-cycle prices</strong></td><td>The amount shown for each enabled billing cycle (monthly / annual / lifetime), plus each cycle's period label (e.g. "mo", "mo billed yearly", "once").</td></tr>
+      <tr><td><strong>Currency</strong></td><td>The currency symbol shown before the amount (default <code>$</code>).</td></tr>
+      <tr><td><strong>Period</strong></td><td>The period text shown next to the price (default <code>mo</code>; for one-time courses you can set this to "course" or "once").</td></tr>
+      <tr><td><strong>Description</strong></td><td>A short encouraging line under the price (e.g. "Perfect for getting started."). This is also where you can add a money-back reassurance line.</td></tr>
+      <tr><td><strong>Features (the "What's included" list)</strong></td><td>The learning checklist. Each row has an include/exclude checkbox (emerald check vs. muted slate cross) and a label. Use it to list lessons, hours of video, downloadable resources, access duration, community access, certificate, instructor support, etc. Add or remove rows freely.</td></tr>
+      <tr><td><strong>Button Label</strong></td><td>The CTA text (e.g. "Enroll Now", "Get Started", "Start Learning").</td></tr>
+      <tr><td><strong>Link</strong></td><td>The CTA destination URL, with an option to open in a new tab.</td></tr>
+      <tr><td><strong>Link Icon</strong></td><td>Optional trailing icon on the button (a right-arrow by default).</td></tr>
+      <tr><td><strong>Featured</strong></td><td>Marks the tier as "Best value". Exactly one plan is featured at a time — marking a new one moves the highlight.</td></tr>
+      <tr><td><strong>Custom style (per plan)</strong></td><td>Optional per-card colour overrides for background, name, name icon, price, period, description, features, check/uncheck, check chip background, and button (including hover) — useful when one tier needs a unique look.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="shot">[screenshot: General tab > Pricing Table Columns panel, one tier expanded]
+    <span class="cap">Capture the plan repeater with the "Pro" tier open, showing Plan Name, Price, Currency, Period, the "What's included" checklist with checkboxes, Button Label, Link, and the Featured control.</span>
+  </div>
+
+  <div class="tip"><strong>Tip:</strong> Keep one tier featured to guide learners toward your recommended plan. A documented course-pricing strategy is to add a higher tier (Premium) specifically to make the recommended middle tier (Pro) feel like the obvious "best value." The Pro tier is featured by default.</div>
+
+  <h2 id="general">5. General settings &amp; layout</h2>
+  <h3>Layout Settings</h3>
+  <p>Still in the General tab, the <strong>Layout Settings</strong> panel controls how the columns are arranged. These settings are responsive — use the device switcher (desktop / tablet / mobile) at the top of each control to set a different value per breakpoint.</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Width</strong></td><td>Optional fixed/max width per device.</td><td>Auto</td></tr>
+      <tr><td><strong>Columns</strong></td><td>Number of plan columns per device (range 1–4).</td><td>Desktop 3 · Tablet 2 · Mobile 1</td></tr>
+      <tr><td><strong>Columns Gap</strong></td><td>Horizontal space between columns.</td><td>28px desktop · 20px tablet · 16px mobile</td></tr>
+      <tr><td><strong>Row Gap</strong></td><td>Vertical space between wrapped rows of columns.</td><td>28px</td></tr>
+    </tbody>
+  </table>
+  <p>The roomy 28px column gap gives the table an airy, education-friendly feel. The responsive defaults mean the table automatically stacks to a single column on phones, where the featured-plan vertical lift is removed so the cards line up cleanly.</p>
+
+  <div class="shot">[screenshot: General tab > Layout Settings with the device switcher]
+    <span class="cap">Capture the Layout Settings panel showing the Columns range slider and Columns Gap field with the desktop/tablet/mobile device tabs.</span>
+  </div>
+
+  <h2 id="style">6. Style settings</h2>
+  <p>Open the <strong>Style</strong> tab in the Inspector to control colours, typography, spacing, borders, and shadows. The controls are grouped into the panels below. Every typography and spacing control is responsive via the device switcher.</p>
+
+  <h3>Plan Toggle Styles</h3>
+  <p>Styles the Monthly/Yearly billing toggle.</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Background Color</td><td>The toggle track (the pill behind the segments; default faint mint <code>#EAF1ED</code>).</td></tr>
+      <tr><td>Active Background Color</td><td>Fill of the selected segment (default emerald <code>#10B981</code>).</td></tr>
+      <tr><td>Active Text Typography / Color</td><td>Font and colour of the selected segment's label (default white).</td></tr>
+      <tr><td>Active Button Shadow</td><td>Shadow behind the active segment.</td></tr>
+      <tr><td>Inactive Background Color</td><td>Fill of the unselected segment(s).</td></tr>
+      <tr><td>Inactive Text Typography / Color</td><td>Font and colour of unselected segment labels (default slate-green <code>#5B6F66</code>).</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Discount Style (nested)</h4>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Discount Typography</td><td>Font of the savings chip text.</td></tr>
+      <tr><td>Discount Color</td><td>The chip colour/background (the warm amber "Save 30%" chip).</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Note on the amber chip:</strong> the warm amber "Save 30%" treatment (<code>#FEF3C7</code> background / <code>#B45309</code> text) is applied in the block's compiled stylesheet so the chip reads as a friendly deal, distinct from the emerald primary. Setting a colour in the Discount Style control here lets you override the look if you want a different accent.</div>
+
+  <div class="shot">[screenshot: Style tab > Plan Toggle Styles + Discount Style panels]
+    <span class="cap">Capture the Plan Toggle Styles panel expanded with the nested Discount Style panel showing the chip typography and colour controls.</span>
+  </div>
+
+  <h3>Pricing Table Column (standard cards)</h3>
+  <p>Styles every non-featured tier card. Controls include:</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Background Color</td><td>Card background (default white).</td></tr>
+      <tr><td>Radius</td><td>Card corner rounding (default 16px).</td></tr>
+      <tr><td>Border / Shadow</td><td>Card border (default 1px <code>#E3EAE5</code>) and the soft natural drop shadow.</td></tr>
+      <tr><td>Card Padding</td><td>Inner spacing of the card (default ~34px desktop).</td></tr>
+      <tr><td>Title Color / Typography</td><td>Plan name colour (default ink-green <code>#0F2E22</code>) and font.</td></tr>
+      <tr><td>Name Icon Size / Color</td><td>The tier name icon size (22px) and colour (emerald).</td></tr>
+      <tr><td>Currency / Price Color / Typography</td><td>Currency symbol and large amount colour and font (extra-bold by default).</td></tr>
+      <tr><td>Margin</td><td>Spacing around the price/period block.</td></tr>
+      <tr><td>Period Gap / Color / Typography</td><td>The "/mo" period label spacing, colour (slate-green), and font.</td></tr>
+      <tr><td>Description Color / Typography / Margin</td><td>The short encouraging line under the price.</td></tr>
+      <tr><td>Button Padding</td><td>Inner spacing of the CTA button.</td></tr>
+      <tr><td>Button Bg Color / Bg Hover Color</td><td>CTA background and hover (default white &rarr; emerald fill).</td></tr>
+      <tr><td>Button Text / Icon Color (incl. hover)</td><td>Label and trailing-icon colour, and their hover colours (default emerald &rarr; white).</td></tr>
+      <tr><td>Button Border / Radius</td><td>CTA border (default 1.5px emerald outline) and corner radius (10px).</td></tr>
+      <tr><td>Button Shadow</td><td>CTA drop shadow.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Feature ("What's included") list styling</h4>
+  <p>Within the card-style controls you can fully restyle the learning checklist:</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Checkmark Color</td><td>The included-item check colour (default emerald <code>#10B981</code>).</td></tr>
+      <tr><td>Uncheck Color</td><td>The excluded-item icon colour (default muted slate <code>#9AA8A0</code>).</td></tr>
+      <tr><td>Feature Text Color / Typography</td><td>The learning-row text (default dark slate-green <code>#33453D</code>).</td></tr>
+      <tr><td>Icon Background</td><td>The soft mint chip behind each check (default <code>rgba(16, 185, 129, 0.12)</code>).</td></tr>
+      <tr><td>Icon Border / Padding / Margin</td><td>The check chip's border, inner padding, and spacing.</td></tr>
+      <tr><td>List Gap / Icon Gap</td><td>Spacing between rows (15px) and between an icon and its label (12px).</td></tr>
+      <tr><td>Checkmark Width / Uncheck Height</td><td>Check icon size (18px) and uncheck icon size (16px).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Popular Pricing Table Column (featured card)</h3>
+  <p>A parallel set of controls that style <em>only</em> the featured ("Best value") tier, so it can stand apart from the standard cards. These mirror the standard-card controls — background colour, gradient fill, border, radius, shadow, padding, the title / currency / price / period / description typography and colours, the "What's included" list, and a dedicated featured button (background, hover, text, icon, border, radius, padding, shadow). This is how the default featured card gets its mint-to-white wash, 2px emerald border, warm emerald glow, and solid emerald CTA.</p>
+  <table>
+    <thead><tr><th>Key default</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Featured background</td><td><code>linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 60%)</code> (mint &rarr; white wash)</td></tr>
+      <tr><td>Featured border</td><td>2px solid emerald <code>#10B981</code></td></tr>
+      <tr><td>Featured radius</td><td>18px</td></tr>
+      <tr><td>Featured shadow</td><td>Warm emerald glow <code>rgba(16, 185, 129, 0.30)</code></td></tr>
+      <tr><td>Featured CTA</td><td>Solid emerald <code>#10B981</code> &rarr; hover <code>#059669</code>, white label</td></tr>
+    </tbody>
+  </table>
+
+  <div class="shot">[screenshot: Style tab > Pricing Table Column and Popular Pricing Table Column panels]
+    <span class="cap">Capture both card-style panels in the Style tab, expanded enough to show the background, border, typography, "What's included" list, and button controls.</span>
+  </div>
+
+  <h3>"Best value" badge styling</h3>
+  <p>The featured-plan badge text (default <code>BEST VALUE</code>) and its styling — typography, background colour (emerald), text colour (white), corner radius, padding, and margin — are part of the block's options. You can change the badge wording per block (e.g. "MOST POPULAR") and restyle the chip to match your brand.</p>
+
+  <h2 id="toggle">7. The billing-cycle toggle (interaction)</h2>
+  <p>The headline interaction in Online Course Pricing is the <strong>Monthly &harr; Yearly toggle</strong>. On the front end, clicking a segment swaps every tier's price between its monthly and yearly amounts and updates the period label — all instantly, with no page reload. When the discounted cycle is active, the amber "Save 30%" chip appears beside the toggle.</p>
+  <p>To set it up:</p>
+  <ol>
+    <li>In <strong>General &rsaquo; Plan Settings</strong>, enable the cycles you want (Monthly and Yearly are on by default; enable Lifetime if you sell one-time access).</li>
+    <li>Pick which cycle is the default (the one shown when the page first loads — Monthly by default).</li>
+    <li>For each tier in <strong>Pricing Table Columns</strong>, set the price for each enabled cycle.</li>
+    <li>Turn on <strong>Discount</strong> for the cycle you want to promote (e.g. Yearly) and set the <strong>Discount Text</strong> (e.g. "Save 30%").</li>
+  </ol>
+  <p>The featured-card and CTA hover states are configured under the Style tab's button controls (standard and featured) described above.</p>
+
+  <div class="shot">[screenshot: front-end toggle in the Yearly state]
+    <span class="cap">Capture the rendered block with the Yearly segment active, the amber "Save 30%" chip visible, and the Pro card showing the discounted $27/mo price.</span>
+  </div>
+
+  <h2 id="variations">8. Block style variations</h2>
+  <p>Like the core Pricing Table, Online Course Pricing registers three block style variations you can pick from the editor's <strong>Styles</strong> panel:</p>
+  <ul>
+    <li><strong>Basic</strong> (default)</li>
+    <li><strong>Standard</strong></li>
+    <li><strong>Ultimate</strong></li>
+  </ul>
+  <p>The course design is baked in as the block's default attributes, so you do <em>not</em> need to apply a variation to get the education look — it is already applied on insert. The variations are available for parity with the base block.</p>
+
+  <h2 id="pro">9. Pro vs Free</h2>
+  <div class="pro"><strong>Online Course Pricing is a Pro-only block.</strong> It requires an active <em>Pricing Table Block Pro</em> license to register and appear in the inserter.</div>
+  <table>
+    <thead><tr><th></th><th>Free</th><th>Pro</th></tr></thead>
+    <tbody>
+      <tr><td>Core Pricing Table block</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Online Course Pricing block in the inserter</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Billing-cycle toggle, featured plan, "What's included" lists</td><td>—</td><td>Yes</td></tr>
+      <tr><td>Deep style controls (typography, colours, borders, shadows, spacing, per-plan overrides)</td><td>—</td><td>Yes, all unlocked</td></tr>
+    </tbody>
+  </table>
+  <p>If you do not have an active Pro license, the Online Course Pricing block will not appear in the editor; it can still be seen (locked) on the plugin's Blocks dashboard. Site administrators can also disable individual Pro blocks from that dashboard, in which case Online Course Pricing will not register even with Pro active.</p>
+
+  <h2 id="faq">10. Tips, FAQ &amp; troubleshooting</h2>
+
+  <h4>The block isn't in my inserter — where is it?</h4>
+  <p>Online Course Pricing is Pro-only. Confirm that Pricing Table Block Pro is installed and your license is active, and that the block hasn't been disabled on the plugin's Blocks dashboard.</p>
+
+  <h4>My toggle or cards disappeared after I changed "Choose Style".</h4>
+  <p>Changing the layout in the <strong>Choose Style</strong> dropdown switches to a different table theme and resets its settings. Switch it back to the default Switchable layout to restore the course cards and toggle. Reloading the page also restores previously saved settings.</p>
+
+  <h4>How do I change which tier is "Best value"?</h4>
+  <p>Open the tier you want in <strong>Pricing Table Columns</strong> and mark it as <strong>Featured</strong>. Only one plan can be featured at a time, so the highlight automatically moves off the previous tier.</p>
+
+  <h4>Where do I edit "What's included"?</h4>
+  <p>The "What's included" learning list is the plan's <strong>Features</strong> list — there is no separate heading control. Open a tier in Pricing Table Columns and add, remove, or relabel rows; use the include/exclude checkbox to show an emerald check (included) or a muted cross (not in this tier).</p>
+
+  <h4>How do I add a money-back guarantee line?</h4>
+  <p>The "30-day money-back guarantee" reassurance is sample copy in each tier's <strong>Description</strong> (or as a feature row), not a dedicated field. Edit that text to add, remove, or reword the reassurance.</p>
+
+  <h4>I sell a one-time course, not a subscription. Can I show that?</h4>
+  <p>Yes. The toggle ships subscription-styled (Monthly/Yearly), but you can disable cycles you don't need, enable <strong>Lifetime</strong> (which ships a one-time amount per tier), and edit each tier's <strong>Period</strong> to "course" or "once". You can also rename the Lifetime toggle to "One-time" in Plan Settings.</p>
+
+  <h4>How do I add a fourth (or more) tier?</h4>
+  <p>Use the add-item button in the Pricing Table Columns panel. Then increase the <strong>Columns</strong> count under Layout Settings so all cards fit in one row on desktop.</p>
+
+  <h4>Can I match the table to my brand colour?</h4>
+  <p>Yes. Replace the emerald accents in the Style tab: the active toggle background, the featured card border, both button background controls, the checkmark colour, and the badge background. The amber savings chip can be re-coloured via the Discount Style control. For one-off tiers, use the per-plan custom-style overrides in the plan editor.</p>
+
+  <h4>Will it look right on mobile?</h4>
+  <p>Yes. The table is responsive (3 / 2 / 1 columns by default) and the featured-plan lift is removed on small screens so the stacked cards stay tidy. Body text uses dark slate-green (not light gray) so the prices, learning rows, money-back line, and CTAs stay legible and tappable on phones. Use the device switcher on each control to fine-tune per breakpoint.</p>
+
+  <div class="tip"><strong>Tip:</strong> For higher enrollment, keep CTA labels action-oriented per tier — e.g. "Enroll Now" on your core tiers and "Get Started" on the top tier — and be explicit in the learning list about access duration, certificates, and instructor support. The defaults already follow this pattern.</div>
+
+  <h2 id="related">11. Related links</h2>
+  <ul>
+    <li><a href="https://bplugins.com/docs/">bPlugins Documentation</a></li>
+    <li><a href="https://bplugins.com/products/pricing-table-block/">Pricing Table Block product page</a></li>
+    <li>Core <strong>Pricing Table</strong> block documentation (Online Course Pricing shares its content model and controls)</li>
+    <li><a href="https://bplugins.com/support/">bPlugins Support</a></li>
+  </ul>
+
+  <div class="docnav">
+    <a href="#">&larr; Gym Pricing</a>
+    <a href="#">Pricing Table &rarr;</a>
+  </div>
+
+  <footer>
+    <p>Online Course Pricing is part of <strong>Pricing Table Block Pro</strong> (block name <code>bptb/course-pricing</code>, plugin v2.9.0). It is an industry-styled variant of the core Pricing Table block and shares its full feature set; only the design defaults and sample tiers differ.</p>
+    <p>Was this article helpful? For questions the docs don't cover, reach out to the bPlugins support team.</p>
+  </footer>
+
+</div>
+</body>
+</html>

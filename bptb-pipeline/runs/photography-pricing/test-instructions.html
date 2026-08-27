@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Test Guide — Photography Packages (bptb/photography-pricing)</title>
+<style>
+  :root { --ink:#1c1a17; --graphite:#5a554c; --stone:#9b9486; --clay:#b5694b; --ivory:#f4f0e8; --mat:#fbf9f4; --line:#e3dccf; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 0 80px; background:var(--ivory); color:var(--graphite);
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+         line-height:1.6; font-size:16px; }
+  header { background:#fff; border-bottom:3px solid var(--clay); padding:36px 32px 28px; }
+  header .eyebrow { color:var(--clay); text-transform:uppercase; letter-spacing:.16em; font-size:12px; font-weight:600; margin:0 0 6px; }
+  header h1 { font-family:Georgia,"Times New Roman",serif; color:var(--ink); font-size:34px; font-weight:600; margin:0 0 14px; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px 24px; font-size:14px; color:var(--graphite); }
+  .meta b { color:var(--ink); }
+  main { max-width:1040px; margin:0 auto; padding:0 24px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:26px 28px; margin:26px 0; }
+  h2 { font-family:Georgia,serif; color:var(--ink); font-size:24px; font-weight:600; margin:0 0 6px; border-bottom:1px solid var(--line); padding-bottom:10px; }
+  h3 { color:var(--ink); font-size:17px; margin:22px 0 8px; }
+  p { margin:10px 0; }
+  ol, ul { padding-left:22px; }
+  li { margin:6px 0; }
+  code, kbd { background:var(--mat); border:1px solid var(--line); border-radius:4px; padding:1px 6px; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:13px; color:var(--ink); }
+  .note { background:rgba(181,105,75,0.10); border-left:3px solid var(--clay); padding:12px 16px; border-radius:0 6px 6px 0; margin:14px 0; font-size:14.5px; }
+  .pro { display:inline-block; background:var(--ink); color:var(--ivory); text-transform:uppercase; letter-spacing:.12em; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; vertical-align:middle; }
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:14.5px; }
+  th, td { border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; }
+  th { background:var(--mat); color:var(--ink); font-size:13px; text-transform:uppercase; letter-spacing:.06em; }
+  td.id { font-weight:700; color:var(--clay); white-space:nowrap; width:54px; }
+  .chk { white-space:nowrap; text-align:center; width:90px; font-family:monospace; }
+  .signoff td { height:42px; }
+  .signoff input { font-size:15px; }
+  footer { text-align:center; color:var(--stone); font-size:13px; margin-top:30px; }
+  .pass { color:#2e7d32; font-weight:700; }
+  .fail { color:#b3261e; font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">b-pricing-table &middot; Pipeline Phase 3 QA</p>
+  <h1>Manual Test Guide — Photography Packages</h1>
+  <div class="meta">
+    <span><b>Block:</b> <code>bptb/photography-pricing</code></span>
+    <span><b>Title in inserter:</b> Photography Packages <span class="pro">Pro</span></span>
+    <span><b>Plugin version:</b> 2.14.0</span>
+    <span><b>Date:</b> 2026-06-14</span>
+    <span><b>Local site:</b> <code>http://localhost:8882/</code></span>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <h2>About this block</h2>
+  <p>Photography Packages is an <strong>editorial "art-gallery" re-skin</strong> of the base
+  <code>bptb/pricing-table</code> block. It reuses the base block's settings panels, styling engine,
+  feature checklist, billing toggle and Basic/Standard/Ultimate style variations <em>verbatim</em> —
+  only the default colors, fonts and sample content differ. Look: warm ivory canvas, near-black serif
+  display type (Cormorant Garamond), a single muted clay accent, and a structurally-highlighted
+  "MOST BOOKED" featured card (ink border + clay top-rule + lift, no colored fill).</p>
+  <div class="note"><strong>Pro-only.</strong> This block is registered only when a premium license is
+  active (<code>BPTB_HAS_PRO &amp;&amp; bptbIsPremium()</code>). Free users will <em>not</em> see it in the
+  inserter, but it does appear (locked) on the plugin's dashboard Blocks tab.</div>
+</section>
+
+<section>
+  <h2>Setup</h2>
+  <ol>
+    <li>Open the site admin: <code>http://localhost:8882/wp-admin/</code> (user <code>admin</code>).
+        With Studio you can use the Auto-login URL from <code>studio site status</code>.</li>
+    <li>Confirm the plugin <strong>B Pricing Table</strong> is active and at version <strong>2.14.0</strong>
+        (Plugins screen).</li>
+    <li>Create a new Page: <em>Pages &rarr; Add New</em>.</li>
+    <li>Click the <kbd>+</kbd> inserter, search for <strong>"Photography Packages"</strong>
+        (or "Pricing"). It sits under the <em>Widgets</em> category alongside the other pricing variants.</li>
+    <li>Insert the block. It should appear fully designed with three collections and the
+        Digital/Album toggle — <strong>no editing required to look finished</strong>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Test matrix</h2>
+  <p>Work top to bottom. Tick <code>PASS</code> / <code>FAIL</code> for each row.</p>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Feature / option</th><th>Steps</th><th>Expected result</th><th class="chk">P / F</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="id">1</td>
+        <td>Inserter &amp; default content</td>
+        <td>Insert the block on a fresh page.</td>
+        <td>Three cards: <em>The Portrait</em>, <em>The Signature Collection</em> (middle, featured),
+            <em>The Heirloom</em>. Middle card shows a "MOST BOOKED" badge. Canvas is warm ivory (not white/grey/dark).</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">2</td>
+        <td>Editorial palette</td>
+        <td>Inspect the rendered block.</td>
+        <td>Standard cards = flat warm-white with a thin taupe hairline border. Featured card = brighter
+            white with a 1.5px near-black ink border, a 3px clay top-rule across the top, a soft shadow,
+            and a slight upward lift. <strong>No gold, no neon, no colored fill on the featured card.</strong></td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">3</td>
+        <td>Typography</td>
+        <td>Look at plan names, prices, and body/CTA text.</td>
+        <td>Plan names and the big price numbers render in an elegant serif (Cormorant Garamond).
+            Eyebrow, body, feature labels and buttons render in a clean sans (Inter). The <code>$</code>
+            currency mark is clay; the number is ink. Text is left-aligned inside cards.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">4</td>
+        <td>Billing toggle (Digital &harr; Album)</td>
+        <td>Click the centered pill toggle from <strong>Digital</strong> to <strong>Album</strong>.</td>
+        <td>All three prices jump to the higher set: <code>$950 / $3,950 / $6,900</code>. A clay-tint
+            <strong>"+ Album"</strong> chip appears. Switching back to Digital restores
+            <code>$650 / $3,200 / $5,800</code>. There is no third (Lifetime) option.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">5</td>
+        <td>Featured plan ("MOST BOOKED")</td>
+        <td>Examine the middle card.</td>
+        <td>The "Signature Collection" is visually elevated (ink border, clay top-rule, lift) and shows
+            a quiet uppercase "MOST BOOKED" pill badge above the plan name. The badge is <strong>not clipped</strong>
+            by the card edge / rounded corners.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">6</td>
+        <td>Feature checklist</td>
+        <td>Read each card's feature rows.</td>
+        <td>Included deliverables show a clay check glyph; excluded ones ("Engagement session",
+            "Second photographer", "Fine-art heirloom album" where applicable) show a muted-stone dash and
+            stone label. Rows are left-aligned and legible.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">7</td>
+        <td>CTA buttons</td>
+        <td>Inspect the buttons.</td>
+        <td>Standard cards: ink-outline button ("Inquire", "Reserve Your Year") that fills ink on hover.
+            Featured card: solid clay-fill button ("Book Your Date") with ivory text, darkening on hover.
+            Each carries the inherited arrow icon.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">8</td>
+        <td>Edit content</td>
+        <td>In the editor, change a plan name, a price, a feature label, and a CTA link via the
+            inspector / inline controls.</td>
+        <td>All edits apply live in the canvas exactly as the base block. No console errors, no broken layout.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">9</td>
+        <td>Settings panels (inherited)</td>
+        <td>Open the right-hand inspector. Walk every panel: Theme, Cycles, Plans, Features,
+            Columns/Gaps, and the Style (color/typography/spacing) engine.</td>
+        <td>All base controls are present and functional (unlocked — this is a Pro block). Changing a
+            color/typography value updates the canvas.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">10</td>
+        <td>Currency color override</td>
+        <td>In the Style panel, change the amount/currency color, then revert.</td>
+        <td>Color control behaves normally; the clay <code>$</code> default returns on revert. No crash.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">11</td>
+        <td>Block style variations</td>
+        <td>In the block toolbar / Styles tab, switch between <strong>Basic</strong>,
+            <strong>Standard</strong>, <strong>Ultimate</strong>.</td>
+        <td>Each variation applies (inherited from base) and the editorial look survives each. No errors.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">12</td>
+        <td>Alignment</td>
+        <td>Use the toolbar alignment control (e.g. Wide / Full).</td>
+        <td>Block respects the alignment; default is "wide". Layout stays intact.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">13</td>
+        <td>Responsive — Desktop</td>
+        <td>Use the editor device preview (Desktop) or a wide browser window on the frontend.</td>
+        <td>Three columns side by side; featured card lifted; wide whitespace and large card padding.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">14</td>
+        <td>Responsive — Tablet</td>
+        <td>Preview at Tablet width (~768&ndash;1024px).</td>
+        <td>Columns reflow to 2-up per the <code>tablet:2</code> setting; spacing remains comfortable.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">15</td>
+        <td>Responsive — Mobile</td>
+        <td>Preview at Mobile width (&le;768px) / narrow browser.</td>
+        <td>Cards stack 1-up; the featured lift collapses (no overlap); padding shrinks but stays readable.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">16</td>
+        <td>Save &rarr; reload &rarr; frontend</td>
+        <td>Publish the page, reload the editor, then open the page on the frontend (logged out is fine).</td>
+        <td>Attributes persist after reload. On the frontend the block hydrates (React): the toggle works,
+            the featured card and checklist render, CTA links navigate. The <code>data-attributes</code>
+            payload is consumed (markup mounts).</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">17</td>
+        <td>Serif font load &amp; fallback</td>
+        <td>On the frontend, confirm the headings/prices use the Cormorant Garamond serif. Then (optional)
+            block <code>fonts.googleapis.com</code> in devtools and reload.</td>
+        <td>Normally the Google serif loads. If blocked, text falls back gracefully to the system serif
+            (no missing glyphs, no layout break, no JS error).</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Regression checks</h2>
+  <table>
+    <thead><tr><th>#</th><th>Area</th><th>Steps</th><th>Expected</th><th class="chk">P / F</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="id">R1</td>
+        <td>Base block <code>bptb/pricing-table</code></td>
+        <td>Insert the base "Pricing Table" block on a page; edit and save.</td>
+        <td>Unchanged — inserts, edits, and renders exactly as before. No visual or behavior change from
+            the new variant.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">R2</td>
+        <td>Sibling variants</td>
+        <td>Spot-check 2&ndash;3 of: saas / hosting / gym / course / agency / salon / wellness / restaurant
+            pricing, plus a legacy element block (Price List / Pricing Comparison / Pricing Slider / Coupon Box).</td>
+        <td>All still insert and render correctly; the new block did not disturb them.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">R3</td>
+        <td>Dashboard Blocks tab</td>
+        <td>Open the plugin's dashboard / Blocks page in wp-admin.</td>
+        <td>"Photography Packages" appears with a Pro lock (<code>isPremium: true</code>, published).
+            Toggling its disable switch removes it from the inserter; re-enabling restores it. Other blocks
+            unaffected.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+      <tr>
+        <td class="id">R4</td>
+        <td>Free-version gating</td>
+        <td>(If you can simulate a non-premium state) confirm the block is absent from the inserter for free users.</td>
+        <td>Block not registered / not in inserter without a premium license; base block still works.</td>
+        <td class="chk">&#9633;/&#9633;</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Sign-off</h2>
+  <table class="signoff">
+    <thead><tr><th>Field</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Tester name</td><td><input style="width:100%;border:none;outline:none;" type="text"></td></tr>
+      <tr><td>Date tested</td><td><input style="width:100%;border:none;outline:none;" type="text"></td></tr>
+      <tr><td>Browser / device</td><td><input style="width:100%;border:none;outline:none;" type="text"></td></tr>
+      <tr><td>Total PASS / FAIL</td><td><input style="width:100%;border:none;outline:none;" type="text"></td></tr>
+      <tr><td>Overall verdict</td><td><span class="pass">PASS</span> &nbsp;/&nbsp; <span class="fail">FAIL</span> (circle one)</td></tr>
+      <tr><td>Notes / blockers</td><td><input style="width:100%;border:none;outline:none;" type="text"></td></tr>
+    </tbody>
+  </table>
+  <div class="note">Automated QA (Phase 3) verdict for this build: <span class="pass">PASS</span> —
+  build clean, registered behind the Pro gate, no PHP fatals, description 107 chars, free PHP 46,448 bytes,
+  all fontVariant values strings. See <code>bug-report.md</code> for the full evidence log.</div>
+</section>
+
+<footer>
+  Generated for the /bptb-pipeline run &middot; b-pricing-table 2.14.0 &middot; bptb/photography-pricing
+</footer>
+
+</main>
+</body>
+</html>

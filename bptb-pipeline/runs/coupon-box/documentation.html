@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coupon Box Block — Documentation | Pricing Table Block Pro</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --accent: #6366f1;
+    --line: #e2e8f0;
+    --soft: #f8fafc;
+    --chip: #eef2ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #ffffff;
+    margin: 0;
+    line-height: 1.65;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 2rem; margin: 0 0 8px; }
+  h2 { font-size: 1.45rem; margin: 48px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+  h3 { font-size: 1.12rem; margin: 32px 0 8px; }
+  h4 { font-size: 1rem; margin: 24px 0 6px; }
+  p, li { color: #334155; }
+  a { color: var(--accent); }
+  code {
+    background: var(--chip);
+    color: #4338ca;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.9em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 700; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .lead { font-size: 1.06rem; color: var(--muted); }
+  .note, .tip, .pro {
+    border-left: 4px solid var(--accent);
+    background: var(--soft);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+  }
+  .tip { border-left-color: #10b981; }
+  .pro { border-left-color: #f59e0b; }
+  .note strong, .tip strong, .pro strong { display: block; margin-bottom: 2px; }
+  .screenshot {
+    border: 2px dashed #c7d2fe;
+    background: var(--chip);
+    color: #4338ca;
+    border-radius: 10px;
+    padding: 22px 18px;
+    margin: 16px 0;
+    font-size: 0.92rem;
+  }
+  .screenshot em { display: block; color: var(--muted); font-size: 0.86rem; margin-top: 4px; }
+  nav.toc {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 28px 0 12px;
+  }
+  nav.toc h2 { border: none; margin: 0 0 8px; font-size: 1.05rem; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc ol ol { padding-left: 18px; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+  .kbd-list li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Coupon Box Block</h1>
+  <p class="lead">Welcome to the official <strong>Coupon Box</strong> docs page! Check each and every part of the block with screenshots and get suggestions directly from the plugin authors. Coupon Box is part of <strong>Pricing Table Block Pro</strong> (b-pricing-table) v2.5.0+.</p>
+</header>
+
+<nav class="toc" aria-label="Table of contents">
+  <h2>On this page</h2>
+  <ol>
+    <li><a href="#intro">What is the Coupon Box block?</a></li>
+    <li><a href="#getting-started">Getting Started</a>
+      <ol>
+        <li><a href="#requirements">Requirements (Pro)</a></li>
+        <li><a href="#add-block">How to add the block</a></li>
+      </ol>
+    </li>
+    <li><a href="#general-settings">General Settings</a>
+      <ol>
+        <li><a href="#deal-content">Deal Content</a></li>
+        <li><a href="#coupon-code">Coupon Code</a></li>
+        <li><a href="#call-to-action">Call to Action</a></li>
+        <li><a href="#expiry-countdown">Expiry &amp; Countdown</a></li>
+        <li><a href="#terms">Terms</a></li>
+        <li><a href="#layout">Layout</a></li>
+      </ol>
+    </li>
+    <li><a href="#style-settings">Style Settings</a></li>
+    <li><a href="#interactions">How the coupon behaves for visitors</a></li>
+    <li><a href="#pro-free">Pro vs Free</a></li>
+    <li><a href="#tips">Tips &amp; Troubleshooting</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#related">Related links</a></li>
+  </ol>
+</nav>
+
+<section id="intro">
+  <h2>1. What is the Coupon Box block?</h2>
+  <p>The <strong>Coupon Box</strong> block (<code>bptb/coupon-box</code>) lets you publish a polished, ticket-style coupon or deal box anywhere on your WordPress site. It combines everything a promo needs in one block:</p>
+  <ul>
+    <li>A bold <strong>discount stub</strong> ("25% OFF") with an optional brand logo, gradient background, and ticket-style punched notches.</li>
+    <li>A dashed <strong>coupon code chip</strong> with <strong>click-to-copy</strong> or <strong>click-to-reveal</strong> behavior.</li>
+    <li>A live <strong>expiry countdown</strong> (days/hours/minutes/seconds) with configurable on-expire behavior.</li>
+    <li>An <strong>affiliate-friendly CTA button</strong> with <code>rel</code> control (nofollow / nofollow sponsored) and an optional copy-on-click behavior.</li>
+    <li>A collapsible <strong>Terms &amp; Conditions</strong> disclosure.</li>
+  </ul>
+  <p>It is a great fit for affiliate and deal sites, seasonal sales (Black Friday, launch promos), e-commerce promo pages, and any "use code SAVE25 at checkout" campaign. The block ships with sellable default content (the SPRING25 sample deal), so it looks finished the moment you insert it.</p>
+  <div class="screenshot">[screenshot: the default Coupon Box on the frontend — Ticket preset, indigo gradient stub on the left with "25% OFF / Limited time", dashed SPRING25 code chip with Copy button, Redeem CTA, live countdown, and Terms &amp; Conditions link]
+    <em>Caption: The Coupon Box block with its default content, right after inserting it.</em>
+  </div>
+</section>
+
+<section id="getting-started">
+  <h2>2. Getting Started</h2>
+
+  <h3 id="requirements">2.1 Requirements (Pro)</h3>
+  <div class="pro">
+    <strong>Coupon Box is a Pro block.</strong>
+    It requires <strong>Pricing Table Block Pro</strong> with an <strong>active license</strong>. On the free version the block does not appear in the editor; in the plugin dashboard (<em>WP Admin → Pricing Table</em> → <em>Blocks</em> tab) it is listed with a Pro/lock badge. Activate your license to unlock it.
+  </div>
+  <ul>
+    <li>Pricing Table Block Pro <strong>v2.5.0</strong> or later.</li>
+    <li>WordPress with the block editor (Gutenberg). The block supports <strong>Wide</strong> and <strong>Full</strong> alignment.</li>
+  </ul>
+  <p>You can enable or disable the block site-wide from the plugin dashboard's <strong>Blocks</strong> tab — toggling Coupon Box off removes it from the inserter without affecting the other blocks.</p>
+
+  <h3 id="add-block">2.2 How to add the block</h3>
+  <ol>
+    <li>Edit any post or page with the block editor.</li>
+    <li>Click the <strong>+</strong> (block inserter) button.</li>
+    <li>Search for <strong>“Coupon Box”</strong> — you can also find it by typing <em>coupon</em>, <em>deal</em>, <em>discount code</em>, <em>promo code</em>, or <em>affiliate</em>.</li>
+    <li>Click the block to insert it. A complete sample deal appears immediately, with the expiry pre-set to 14 days from now.</li>
+  </ol>
+  <div class="screenshot">[screenshot: the block inserter with "coupon" typed in the search field and the Coupon Box block (indigo ticket icon) highlighted in the results]
+    <em>Caption: Finding the Coupon Box block in the inserter.</em>
+  </div>
+  <p>With the block selected, open the <strong>Settings sidebar</strong> (gear icon). All options live there in two tabs: <strong>General</strong> (content, behavior, layout) and <strong>Style</strong> (colors, typography, spacing). The title, description, and all other text are edited from the sidebar — the canvas shows a live preview, including the working copy button and ticking countdown.</p>
+  <div class="screenshot">[screenshot: the editor with a Coupon Box selected — canvas preview on the left, Settings sidebar on the right showing the General / Style tab switcher and the Deal Content panel open]
+    <em>Caption: The Coupon Box settings sidebar with General and Style tabs.</em>
+  </div>
+</section>
+
+<section id="general-settings">
+  <h2>3. General Settings</h2>
+  <p>The General tab contains six panels. Open each panel by clicking its title.</p>
+
+  <h3 id="deal-content">3.1 Deal Content</h3>
+  <p>Everything the visitor reads about the offer itself.</p>
+  <table>
+    <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Show Discount</td><td>Toggle</td><td>On</td><td>Shows/hides the big discount label on the ticket stub.</td></tr>
+      <tr><td>Discount Text</td><td>Text</td><td><code>25% OFF</code></td><td>The headline discount on the stub. Keep it short ("25% OFF", "$50 OFF", "BOGO").</td></tr>
+      <tr><td>Sub Text</td><td>Text</td><td><code>Limited time</code></td><td>Small uppercase line under the discount text.</td></tr>
+      <tr><td>Title</td><td>Text</td><td><code>Spring Sale — 25% off all annual plans</code></td><td>The deal heading in the body of the box.</td></tr>
+      <tr><td>Description</td><td>Textarea</td><td><em>Sample text</em></td><td>A sentence or two describing the offer.</td></tr>
+      <tr><td>Show Badge</td><td>Toggle</td><td>On</td><td>Shows/hides the small pill badge above the title (e.g. "Verified").</td></tr>
+      <tr><td>Badge Text</td><td>Text</td><td><code>Verified</code></td><td>Badge label. Visible only while <em>Show Badge</em> is on.</td></tr>
+      <tr><td>Badge Icon</td><td>Buttons</td><td>Check</td><td>Icon inside the badge: <strong>Check</strong>, <strong>Fire</strong>, <strong>Star</strong>, or <strong>None</strong>.</td></tr>
+      <tr><td>Show Brand Logo</td><td>Toggle</td><td>Off</td><td>Adds a logo image to the ticket stub — ideal for partner/affiliate brands.</td></tr>
+      <tr><td>Select / Replace / Remove Logo</td><td>Media buttons</td><td>—</td><td>Pick any image from the Media Library; a preview appears in the panel. Visible only while <em>Show Brand Logo</em> is on.</td></tr>
+      <tr><td>Show Brand Name</td><td>Toggle</td><td>Off</td><td>Shows a brand name text under the logo area on the stub.</td></tr>
+      <tr><td>Brand Name</td><td>Text</td><td><em>empty</em></td><td>The brand name to display. Visible only while <em>Show Brand Name</em> is on.</td></tr>
+    </tbody>
+  </table>
+  <div class="screenshot">[screenshot: Deal Content panel fully expanded showing the discount toggle/inputs, title, description, badge controls, and the brand logo preview with Replace/Remove buttons]
+    <em>Caption: The Deal Content panel.</em>
+  </div>
+
+  <h3 id="coupon-code">3.2 Coupon Code</h3>
+  <p>Controls the dashed code chip and how visitors get the code. Start with <strong>Code Mode</strong> — the other options change based on the mode you pick.</p>
+  <table>
+    <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Code Mode</td><td>Buttons</td><td>Copy</td><td><strong>Copy</strong>: code is visible; clicking the chip or the copy button copies it. <strong>Reveal</strong>: code is hidden behind an overlay until clicked. <strong>None</strong>: hides the code chip entirely — the box becomes a deal-only CTA.</td></tr>
+      <tr><td>Coupon Code</td><td>Text</td><td><code>SPRING25</code></td><td>The actual code visitors copy.</td></tr>
+      <tr><td>Prefix Text</td><td>Text</td><td><code>Use code:</code></td><td>Small label shown before the chip. Leave empty to hide it.</td></tr>
+      <tr><td>Uppercase Code</td><td>Toggle</td><td>On</td><td>Displays the code in uppercase with wide letter spacing (the code copied to the clipboard is the value exactly as you typed it).</td></tr>
+      <tr><td colspan="4" style="background:#f8fafc; font-weight:700;">Shown when Code Mode is <em>Copy</em></td></tr>
+      <tr><td>Copy Label</td><td>Text</td><td><code>Copy</code></td><td>Text on the copy button.</td></tr>
+      <tr><td>Copied Label</td><td>Text</td><td><code>Copied!</code></td><td>Success text flashed for about 1.6 seconds after copying.</td></tr>
+      <tr><td>Show Copy Icon</td><td>Toggle</td><td>On</td><td>Shows the small copy icon inside the copy button.</td></tr>
+      <tr><td colspan="4" style="background:#f8fafc; font-weight:700;">Shown when Code Mode is <em>Reveal</em></td></tr>
+      <tr><td>Reveal Label</td><td>Text</td><td><code>Click to Reveal Code</code></td><td>Text on the overlay that masks the code (with a scissors icon).</td></tr>
+      <tr><td>Copied Label</td><td>Text</td><td><code>Copied!</code></td><td>Success text shown after the reveal copies the code.</td></tr>
+      <tr><td>Reveal Copies the Code</td><td>Toggle</td><td>On</td><td>Copies the code to the clipboard at the moment the overlay peels away.</td></tr>
+      <tr><td>Reveal Opens CTA Link</td><td>Toggle</td><td>Off</td><td>Opens the CTA URL in a new tab when the code is revealed — the classic affiliate pattern. (In the editor this intentionally does nothing; test it on the frontend.)</td></tr>
+    </tbody>
+  </table>
+  <div class="screenshot">[screenshot: side-by-side frontend captures — left: Copy mode chip with the green "Copied!" success state; right: Reveal mode chip with the gradient "Click to Reveal Code" overlay]
+    <em>Caption: Copy mode (after clicking) and Reveal mode (before clicking).</em>
+  </div>
+
+  <h3 id="call-to-action">3.3 Call to Action</h3>
+  <table>
+    <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Show CTA Button</td><td>Toggle</td><td>On</td><td>Shows/hides the main action button.</td></tr>
+      <tr><td>Button Text</td><td>Text</td><td><code>Redeem at checkout</code></td><td>The button label.</td></tr>
+      <tr><td>URL</td><td>Text</td><td><code>#</code></td><td>Where the button links to — typically your checkout, pricing page, or affiliate link.</td></tr>
+      <tr><td>Open in New Tab</td><td>Toggle</td><td>On</td><td>Opens the link in a new tab (and automatically adds <code>noopener noreferrer</code> for security).</td></tr>
+      <tr><td>Link rel</td><td>Select</td><td><code>nofollow sponsored</code></td><td>The link's <code>rel</code> attribute: <strong>None</strong>, <strong>nofollow</strong>, or <strong>nofollow sponsored</strong>. The default is the Google-recommended value for affiliate links.</td></tr>
+      <tr><td>Clicking CTA Copies the Code</td><td>Toggle</td><td>Off</td><td>Also copies the coupon code when the visitor clicks the button — handy when the code is shown next to a checkout link.</td></tr>
+      <tr><td>Button Icon</td><td>Buttons</td><td>Arrow</td><td>Icon after the label: <strong>Arrow</strong>, <strong>External</strong>, <strong>Tag</strong>, or <strong>None</strong>.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="expiry-countdown">3.4 Expiry &amp; Countdown</h3>
+  <p>Adds urgency. Pick a <strong>Mode</strong> first:</p>
+  <ul>
+    <li><strong>Countdown</strong> — a live D : H : M : S timer ticking down to your date.</li>
+    <li><strong>Date</strong> — shows the expiry date/time as text.</li>
+    <li><strong>Text</strong> — shows a free-form line like "Ends Sunday".</li>
+  </ul>
+  <table>
+    <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Enable Expiry</td><td>Toggle</td><td>On</td><td>Shows/hides the whole expiry row.</td></tr>
+      <tr><td>Mode</td><td>Buttons</td><td>Countdown</td><td>Countdown / Date / Text (see above).</td></tr>
+      <tr><td>Prefix Label</td><td>Text</td><td><code>Hurry — offer ends in:</code></td><td>Urgency text shown before the timer/date/text.</td></tr>
+      <tr><td>Expiry Date &amp; Time</td><td>Date-time picker</td><td>Now + 14 days (set on first insert)</td><td>Click the date button to open a calendar with a time picker. Used by Countdown and Date modes.</td></tr>
+      <tr><td>Expiry Text</td><td>Text</td><td><code>Ends Sunday</code></td><td>The line shown in Text mode.</td></tr>
+      <tr><td colspan="4" style="background:#f8fafc; font-weight:700;">Shown when Mode is <em>Countdown</em></td></tr>
+      <tr><td>Show Days</td><td>Toggle</td><td>On</td><td>Include the Days digit group.</td></tr>
+      <tr><td>Show Seconds</td><td>Toggle</td><td>On</td><td>Include the Seconds digit group.</td></tr>
+      <tr><td>Days / Hours / Minutes / Seconds Label</td><td>Text ×4</td><td><code>Days</code> / <code>Hrs</code> / <code>Min</code> / <code>Sec</code></td><td>The small unit labels under each digit group — translate or rename freely.</td></tr>
+      <tr><td>When Expired</td><td>Buttons</td><td>Show Expired</td><td><strong>Show Expired</strong>: replaces the timer with the Expired Text. <strong>Hide Block</strong>: hides the entire coupon box on the frontend (it stays visible in the editor so you can keep editing). <strong>Keep Visible</strong>: leaves the box up with the timer at zero.</td></tr>
+      <tr><td>Expired Text</td><td>Text</td><td><code>Deal expired</code></td><td>Message shown after expiry in <em>Show Expired</em> mode.</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <strong>Time zones, in plain words</strong>
+    The expiry moment is stored as a universal (UTC) timestamp, so the countdown is mathematically identical for every visitor worldwide. The <em>textual</em> date — in the inspector's date button and in Date mode on the frontend — is displayed in each viewer's own locale and time zone. This is standard behavior; just be aware that two visitors in different time zones may see the same deadline written differently.
+  </div>
+  <div class="screenshot">[screenshot: Expiry &amp; Countdown panel with the DateTimePicker dropdown open over the calendar, and the frontend countdown row showing "Hurry — offer ends in:" with D/H/M/S digit tiles]
+    <em>Caption: Picking the expiry date and the resulting live countdown.</em>
+  </div>
+
+  <h3 id="terms">3.5 Terms</h3>
+  <table>
+    <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Show Terms Disclosure</td><td>Toggle</td><td>On</td><td>Shows/hides the collapsible terms section at the foot of the box.</td></tr>
+      <tr><td>Label</td><td>Text</td><td><code>Terms &amp; Conditions</code></td><td>The clickable summary line.</td></tr>
+      <tr><td>Content</td><td>Textarea</td><td><em>Sample terms sentence</em></td><td>The small print revealed on click. Plain text; line breaks you type are preserved.</td></tr>
+      <tr><td>Open by Default</td><td>Toggle</td><td>Off</td><td>Starts with the terms already expanded.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="layout">3.6 Layout</h3>
+  <p>Controls the overall shape of the coupon. The <strong>Preset</strong> sets the base look; the other options fine-tune it. Options with the desktop/tablet/mobile device switcher are responsive — set a different value per device.</p>
+  <table>
+    <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Preset</td><td>Buttons</td><td>Ticket</td><td><strong>Ticket</strong>: classic two-part ticket with perforation and notches. <strong>Card</strong>: clean card without the ticket cutouts. <strong>Strip</strong>: slim horizontal banner. <strong>Minimal</strong>: compact layout where the discount becomes an inline accent pill (stub-specific controls are hidden).</td></tr>
+      <tr><td>Stub Position</td><td>Buttons</td><td>Left</td><td>Puts the discount stub on the <strong>Left</strong>, <strong>Right</strong>, or <strong>Top</strong> of the body. Hidden on the Minimal preset.</td></tr>
+      <tr><td>Stub Width</td><td>Unit, responsive</td><td><code>32%</code> / <code>36%</code> / <code>100%</code></td><td>Width of the discount stub (%, px, or em) per device. Hidden on the Minimal preset.</td></tr>
+      <tr><td>Punched Notches</td><td>Toggle</td><td>On</td><td>The two semicircular "punched hole" cutouts at the ends of the perforation line. Hidden on the Minimal preset.</td></tr>
+      <tr><td>Notch Color (match page background)</td><td>Color</td><td><code>#f8fafc</code></td><td>The notches fake the cutout by painting circles in your page's background color — <strong>set this to the exact background color behind the block</strong> so they read as real holes. See <a href="#tips">Troubleshooting</a>.</td></tr>
+      <tr><td>Content Width</td><td>Unit, responsive</td><td><code>680px</code> / <code>100%</code> / <code>100%</code></td><td>Maximum width of the whole coupon box per device.</td></tr>
+      <tr><td>Gap</td><td>Unit, responsive</td><td><code>0px</code></td><td>Space between the stub and the body.</td></tr>
+      <tr><td>Align</td><td>Buttons</td><td>Left</td><td>Aligns the box <strong>Left</strong> or <strong>Center</strong> within its container.</td></tr>
+      <tr><td>Stack Ticket On</td><td>Buttons</td><td>Mobile</td><td>Below this breakpoint the ticket stacks vertically (stub on top) and the perforation flips to horizontal. Choose <strong>Tablet</strong> or <strong>Mobile</strong>.</td></tr>
+    </tbody>
+  </table>
+  <div class="screenshot">[screenshot: 2×2 grid of the four presets — Ticket, Card, Strip, and Minimal — rendered with identical content]
+    <em>Caption: The four layout presets.</em>
+  </div>
+</section>
+
+<section id="style-settings">
+  <h2>4. Style Settings</h2>
+  <p>The Style tab has ten panels — one per visual region of the coupon. All typography controls (font family, size, weight, transform, spacing, etc.) are <strong>device-responsive</strong>: use the desktop/tablet/mobile switcher next to the control to set per-device values. Background controls accept a solid color <em>or</em> a gradient; Shadow controls accept multiple stacked shadows.</p>
+
+  <h3>4.1 Container</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Default</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Width</td><td><code>100%</code> (all devices)</td><td>Responsive; %, px, or em.</td></tr>
+      <tr><td>Background</td><td>Solid <code>#ffffff</code></td><td>Solid or gradient.</td></tr>
+      <tr><td>Border</td><td><code>1px solid #e2e8f0</code></td><td>Color, width, style.</td></tr>
+      <tr><td>Border Radius</td><td><code>16px</code> all corners</td><td>Per-corner box control. The radius also clips the stub gradient.</td></tr>
+      <tr><td>Shadow</td><td>Soft indigo shadow</td><td>Multi-shadow control.</td></tr>
+      <tr><td>Hover Shadow</td><td>Slightly deeper indigo</td><td>Applied when the visitor hovers the box.</td></tr>
+      <tr><td>Padding</td><td><code>0px</code> (all devices)</td><td>Responsive box control. Keep at 0 for the edge-to-edge ticket look.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 Discount Stub &amp; Perforation</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Default</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Stub Background</td><td>Gradient <code>#6366f1 → #8b5cf6</code></td><td>The accent area behind the discount. Try solid <code>#10b981</code> (emerald), <code>#f59e0b</code> (amber), or <code>#f43f5e</code> (rose) for different deal moods.</td></tr>
+      <tr><td>Discount Typography</td><td>Manrope 800, 28/24/22px</td><td>The big "25% OFF" text.</td></tr>
+      <tr><td>Discount Color</td><td><code>#ffffff</code></td><td>—</td></tr>
+      <tr><td>Sub Text Typography</td><td>Manrope 600, 12px, uppercase</td><td>The "Limited time" line.</td></tr>
+      <tr><td>Sub Text Color</td><td><code>#e0e7ff</code></td><td>—</td></tr>
+      <tr><td>Perforation Color</td><td><code>#cbd5e1</code></td><td>The dashed tear line between stub and body.</td></tr>
+      <tr><td>Perforation Style</td><td>Dashed</td><td>Dashed / Dotted / Solid.</td></tr>
+      <tr><td>Perforation Width</td><td><code>2px</code></td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="screenshot">[screenshot: Style tab → Discount Stub &amp; Perforation panel beside a coupon recolored with the emerald solid stub, showing the perforation controls]
+    <em>Caption: Restyling the stub and perforation.</em>
+  </div>
+
+  <h3>4.3 Badge</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td>Typography</td><td>Manrope 700, 11px, uppercase</td></tr>
+      <tr><td>Background</td><td><code>#ecfdf5</code></td></tr>
+      <tr><td>Text Color</td><td><code>#059669</code></td></tr>
+      <tr><td>Radius</td><td><code>999px</code> (pill)</td></tr>
+      <tr><td>Padding</td><td><code>4px 11px</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.4 Title &amp; Description</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td>Title Typography</td><td>Manrope 800, 20/18/17px</td></tr>
+      <tr><td>Title Color</td><td><code>#0f172a</code></td></tr>
+      <tr><td>Description Typography</td><td>Manrope 400, 14/14/13px</td></tr>
+      <tr><td>Description Color</td><td><code>#64748b</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.5 Brand Logo</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Default</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Size</td><td><code>48px</code> / <code>44px</code> / <code>40px</code></td><td>Responsive.</td></tr>
+      <tr><td>Radius</td><td><code>10px</code></td><td>—</td></tr>
+      <tr><td>Background</td><td><code>#ffffff</code></td><td>Plate behind the logo so dark stubs don't swallow it.</td></tr>
+      <tr><td>Brand Name Typography</td><td>Manrope 700, 13px</td><td>—</td></tr>
+      <tr><td>Brand Name Color</td><td><code>#e0e7ff</code></td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.6 Code Chip &amp; Copy Button</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Default</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Code Typography</td><td>Manrope 700, 16px, 0.12em spacing</td><td>The coupon code itself.</td></tr>
+      <tr><td>Code Color</td><td><code>#4338ca</code></td><td>—</td></tr>
+      <tr><td>Chip Background</td><td><code>#eef2ff</code></td><td>—</td></tr>
+      <tr><td>Chip Border</td><td><code>2px dashed #6366f1</code></td><td>The signature dashed coupon outline.</td></tr>
+      <tr><td>Chip Radius</td><td><code>10px</code></td><td>—</td></tr>
+      <tr><td>Chip Padding</td><td><code>10px 16px</code></td><td>—</td></tr>
+      <tr><td>Success Background</td><td><code>#ecfdf5</code></td><td>Chip background during the "Copied!" flash.</td></tr>
+      <tr><td>Success Color</td><td><code>#059669</code></td><td>Chip text color during the "Copied!" flash.</td></tr>
+      <tr><td>Prefix Typography</td><td>Manrope 600, 12px</td><td>The "Use code:" label.</td></tr>
+      <tr><td>Prefix Color</td><td><code>#64748b</code></td><td>—</td></tr>
+      <tr><td>Copy Button Typography</td><td>Manrope 700, 13px</td><td>—</td></tr>
+      <tr><td>Copy Button Color / Background</td><td><code>#ffffff</code> on <code>#0f172a</code></td><td>—</td></tr>
+      <tr><td>Copy Hover Color / Background</td><td><code>#ffffff</code> on <code>#1e293b</code></td><td>—</td></tr>
+      <tr><td>Copy Button Radius / Padding</td><td><code>10px</code> / <code>10px 16px</code></td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.7 Reveal Overlay</h3>
+  <p>Styles the mask shown over the code in <strong>Reveal</strong> mode.</p>
+  <table>
+    <thead><tr><th>Control</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td>Background</td><td>Gradient <code>#6366f1 → #8b5cf6</code> (solid or gradient)</td></tr>
+      <tr><td>Text Color</td><td><code>#ffffff</code></td></tr>
+      <tr><td>Typography</td><td>Manrope 700, 13px, uppercase</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.8 CTA Button</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Default</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Typography</td><td>Manrope 700, 15px</td><td>—</td></tr>
+      <tr><td>Text Color</td><td><code>#ffffff</code></td><td>—</td></tr>
+      <tr><td>Background</td><td>Gradient <code>#6366f1 → #8b5cf6</code></td><td>Solid or gradient.</td></tr>
+      <tr><td>Hover Text Color</td><td><code>#ffffff</code></td><td>—</td></tr>
+      <tr><td>Hover Background</td><td>Gradient <code>#4f46e5 → #7c3aed</code></td><td>Solid or gradient.</td></tr>
+      <tr><td>Border</td><td><code>0px solid transparent</code></td><td>—</td></tr>
+      <tr><td>Radius / Padding</td><td><code>12px</code> / <code>12px 22px</code></td><td>—</td></tr>
+      <tr><td>Shadow / Hover Shadow</td><td>Indigo glow / deeper glow</td><td>Multi-shadow controls.</td></tr>
+      <tr><td>Full Width</td><td>Off</td><td>Stretches the button across the body.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.9 Countdown</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Default</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Digit Typography</td><td>Manrope 800, 18/17/16px</td><td>The numbers.</td></tr>
+      <tr><td>Digit Color / Background</td><td><code>#ffffff</code> on <code>#0f172a</code></td><td>—</td></tr>
+      <tr><td>Digit Radius / Padding</td><td><code>8px</code> / <code>6px 10px</code></td><td>—</td></tr>
+      <tr><td>Unit Label Typography</td><td>Manrope 600, 10px, uppercase</td><td>"Days / Hrs / Min / Sec".</td></tr>
+      <tr><td>Unit Label Color</td><td><code>#94a3b8</code></td><td>—</td></tr>
+      <tr><td>Separator Color</td><td><code>#cbd5e1</code></td><td>The colons between digit groups.</td></tr>
+      <tr><td>Prefix Typography / Color</td><td>Manrope 600, 12px / <code>#e11d48</code></td><td>The urgency line ("Hurry — offer ends in:").</td></tr>
+      <tr><td>Expired Text Color</td><td><code>#e11d48</code></td><td>Color of the "Deal expired" message.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.10 Terms</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td>Label Typography / Color</td><td>Manrope 600, 12px / <code>#64748b</code></td></tr>
+      <tr><td>Content Typography / Color</td><td>Manrope 400, 12px / <code>#94a3b8</code></td></tr>
+      <tr><td>Divider Color</td><td><code>#e2e8f0</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="interactions">
+  <h2>5. How the coupon behaves for visitors</h2>
+  <h3>Click-to-copy</h3>
+  <p>In <strong>Copy</strong> mode, clicking the code chip or the copy button copies the code to the clipboard. The chip flashes the success colors and swaps to your <em>Copied Label</em> for about 1.6 seconds, then returns to normal. A clipboard fallback is built in for browsers and non-HTTPS sites where the modern clipboard API is unavailable; if copying still cannot complete, a screen-reader announcement reads the code aloud so no visitor is left without it.</p>
+  <h3>Click-to-reveal</h3>
+  <p>In <strong>Reveal</strong> mode, the code hides behind the styled overlay. One click peels the overlay away with a smooth animation (disabled automatically for visitors with reduced-motion preferences), copies the code (if <em>Reveal Copies the Code</em> is on), and optionally opens your CTA URL in a new tab (if <em>Reveal Opens CTA Link</em> is on). Once revealed, the chip behaves like a normal copy chip.</p>
+  <h3>Live countdown</h3>
+  <p>The countdown updates every second on the frontend. When it reaches zero, the <em>When Expired</em> behavior takes over: show the expired message, hide the whole box, or keep it visible. The timer is accessible — it carries a proper timer role and announces remaining time politely (about once a minute) instead of chattering every second.</p>
+  <h3>Terms disclosure</h3>
+  <p>The terms section uses the browser's native expand/collapse element, so it works everywhere, with the keyboard, and without JavaScript quirks.</p>
+</section>
+
+<section id="pro-free">
+  <h2>6. Pro vs Free</h2>
+  <table>
+    <thead><tr><th> </th><th>Free</th><th>Pro (active license)</th></tr></thead>
+    <tbody>
+      <tr><td>Coupon Box block</td><td>Not available (shown locked in the dashboard Blocks tab)</td><td>Fully available — every feature in this document</td></tr>
+      <tr><td>Base Pricing Table block</td><td>Included</td><td>Included</td></tr>
+      <tr><td>Other Pro blocks (Pricing Comparison, Price List, Pricing Slider)</td><td>Locked</td><td>Included</td></tr>
+    </tbody>
+  </table>
+  <p>There is no feature gating <em>inside</em> the Coupon Box — once your license is active, all six General panels, all ten Style panels, all four presets, and all three code modes are unlocked.</p>
+  <div class="note">
+    <strong>What happens if a license lapses?</strong>
+    The block stops being registered, so it no longer renders or appears in the inserter. Your content is not deleted — reactivating the license brings every coupon box back exactly as configured.
+  </div>
+</section>
+
+<section id="tips">
+  <h2>7. Tips &amp; Troubleshooting</h2>
+  <ul class="kbd-list">
+    <li><strong>"My punched notches are invisible."</strong> By design, the notches are circles painted in your <em>page's</em> background color so they look like holes punched through the ticket. The default color is <code>#f8fafc</code> (light slate). On a pure-white page they vanish — open <em>General → Layout → Notch Color</em> and set it to your page background (e.g. <code>#ffffff</code>), or place the block on a tinted section.</li>
+    <li><strong>"Copy doesn't work on my local/staging site."</strong> Browsers restrict the modern clipboard API to secure (HTTPS) pages. The block automatically falls back to a legacy copy method on plain-HTTP sites, so copying still works — but always test on your live HTTPS site for the full experience.</li>
+    <li><strong>"The countdown shows ~14 days but I never set a date."</strong> The expiry is seeded to 14 days from the moment you first insert the block, so the demo looks alive immediately. Set your real deadline in <em>General → Expiry &amp; Countdown → Expiry Date &amp; Time</em>.</li>
+    <li><strong>"The date reads differently for me and a colleague."</strong> Expected — the countdown math is identical for everyone, but textual dates display in each viewer's locale and time zone (see the note in section 3.4).</li>
+    <li><strong>"Reveal didn't open my affiliate link."</strong> In the editor, <em>Reveal Opens CTA Link</em> is intentionally inert so you don't get tabs popping while designing. View the page on the frontend to test it. The link opens from the visitor's click, so popup blockers do not interfere.</li>
+    <li><strong>Hide Block on expiry:</strong> the box is hidden by the frontend script; a tiny empty wrapper element remains in the page markup. This has no visual footprint on virtually all themes.</li>
+    <li><strong>Accent recipes:</strong> for a quick re-theme, change just three things — Stub Background, CTA Button Background (+ Hover Background), and Chip Border color. Emerald <code>#10b981</code>, amber <code>#f59e0b</code>, and rose <code>#f43f5e</code> all work beautifully with the default neutrals.</li>
+    <li><strong>Multiple coupons per page</strong> are fully supported; each box keeps its own code, countdown, and styles.</li>
+  </ul>
+</section>
+
+<section id="faq">
+  <h2>8. FAQ</h2>
+  <h3>Can I show a deal without any coupon code?</h3>
+  <p>Yes — set <em>Coupon Code → Code Mode</em> to <strong>None</strong>. The chip disappears and the box becomes a deal announcement with a CTA button.</p>
+  <h3>Does the visitor need the code in uppercase?</h3>
+  <p>The <em>Uppercase Code</em> toggle only affects how the code is <em>displayed</em>. The clipboard always receives the code exactly as you typed it in the <em>Coupon Code</em> field.</p>
+  <h3>Can I use it for affiliate links safely?</h3>
+  <p>Yes. The CTA's <code>rel</code> defaults to <code>nofollow sponsored</code> (Google's recommendation for paid/affiliate links), and new-tab links automatically get <code>noopener noreferrer</code>.</p>
+  <h3>Is the block accessible?</h3>
+  <p>Yes. The chip and copy button are real buttons with descriptive labels, copy success is announced to screen readers, the countdown is a polite live timer, the terms use the native disclosure element, and the reveal animation respects reduced-motion preferences.</p>
+  <h3>Can I translate the labels?</h3>
+  <p>Every visitor-facing string — copy/copied labels, reveal label, countdown unit labels, prefix lines, expired text, terms label — is an editable field, so you can localize the box per-instance without translation files. The editor UI itself is fully translatable via the <code>b-pricing-table</code> text domain.</p>
+  <h3>Can I edit the title directly on the canvas?</h3>
+  <p>Text editing happens in the Settings sidebar (consistent with the plugin's other Pro blocks); the canvas is a live preview, including the working copy interaction and ticking countdown.</p>
+  <h3>How do I remove the block from the inserter without deactivating Pro?</h3>
+  <p>Go to <em>WP Admin → Pricing Table → Blocks</em> and toggle Coupon Box off. Other blocks are unaffected.</p>
+</section>
+
+<section id="related">
+  <h2>9. Related links</h2>
+  <ul>
+    <li><a href="https://bplugins.com/products/pricing-table-block/">Pricing Table Block — product page</a></li>
+    <li><a href="https://bplugins.com/docs/">bPlugins documentation hub</a></li>
+    <li>Other Pro blocks in this plugin: <strong>Pricing Comparison</strong>, <strong>Price List</strong>, and <strong>Pricing Slider</strong> — see their docs pages for similar walkthroughs.</li>
+    <li><a href="https://bplugins.com/support/">Still stuck? Contact bPlugins support</a> — get suggestions directly from the plugin authors.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Coupon Box block (<code>bptb/coupon-box</code>) — Pricing Table Block Pro v2.5.0. Documentation last updated June 12, 2026.</p>
+</footer>
+
+</main>
+</body>
+</html>

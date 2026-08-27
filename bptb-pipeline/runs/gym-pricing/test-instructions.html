@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Test Guide — Gym &amp; Fitness Membership block (bptb/gym-pricing)</title>
+<style>
+  :root { --ink:#16161a; --muted:#6b7280; --line:#e5e7eb; --accent:#FF6A00; --accent2:#FF3D00; --ok:#0a7d34; --bg:#0A0A0B; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--ink); line-height: 1.55; margin: 0; background: #f6f7f9; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+  header.doc { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0A0A0B;
+               border-radius: 14px; padding: 28px 28px 22px; box-shadow: 0 14px 30px -12px rgba(255,106,0,.5); }
+  header.doc h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: .01em; text-transform: uppercase; font-weight: 800; }
+  header.doc .sub { font-weight: 600; opacity: .85; }
+  .meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 24px; margin-top: 16px;
+          background: rgba(10,10,11,.10); border-radius: 10px; padding: 12px 16px; font-size: 14px; }
+  .meta b { font-weight: 700; }
+  h2 { margin: 38px 0 12px; font-size: 20px; border-bottom: 2px solid var(--line); padding-bottom: 8px; }
+  h3 { margin: 22px 0 8px; font-size: 16px; }
+  p, li { font-size: 15px; }
+  code { background: #1115; background: rgba(10,10,11,.06); padding: 1px 6px; border-radius: 5px;
+         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+  pre { background: #0A0A0B; color: #f3f4f6; padding: 14px 16px; border-radius: 10px; overflow:auto; font-size: 13px; }
+  .note { background: #fff6ef; border: 1px solid #ffd9bd; border-left: 4px solid var(--accent);
+          padding: 12px 16px; border-radius: 8px; margin: 14px 0; }
+  .pro { display:inline-block; background:#0A0A0B; color:var(--accent); font-weight:800; font-size:11px;
+         letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:999px; vertical-align:middle; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; background:#fff;
+          border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  th { background: #0A0A0B; color: #fff; font-weight: 700; letter-spacing:.02em; }
+  td.id { font-weight: 700; color: var(--accent2); white-space: nowrap; }
+  .chk { font-size: 18px; color: var(--muted); }
+  .passfail td { padding: 14px 12px; }
+  .sign { display:flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; }
+  .sign div { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; min-width: 240px; flex:1; }
+  .verdict { font-weight: 800; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
+  ol.steps { margin: 0; padding-left: 18px; }
+  ol.steps li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <h1>Manual Test Guide — Gym &amp; Fitness Membership</h1>
+  <div class="sub">Block: <code>bptb/gym-pricing</code> &nbsp;·&nbsp; an industry re-skin of the base <code>bptb/pricing-table</code></div>
+  <div class="meta">
+    <div><b>Plugin:</b> Pricing Table Block (b-pricing-table)</div>
+    <div><b>Version:</b> 2.8.0</div>
+    <div><b>Block name (inserter):</b> Gym &amp; Fitness Membership</div>
+    <div><b>Tested by date:</b> 2026-06-13</div>
+    <div><b>Local site URL:</b> http://localhost:8882/</div>
+    <div><b>Admin user:</b> admin</div>
+  </div>
+</header>
+
+<div class="note">
+  <b>What this block is:</b> a near-black, neon-orange gym membership pricing table. It adds
+  <b>no new features</b> over the base pricing table — only different default colors, condensed
+  UPPERCASE display type (Oswald), a filled orange &ldquo;lit-up&rdquo; featured plan, and gym
+  membership sample content. Every control is the same as the base block.
+</div>
+
+<h2>Setup</h2>
+<ol class="steps">
+  <li>Open the editor: visit <code>http://localhost:8882/wp-admin/</code> (or the Auto-login URL from <code>studio site status</code>) and create a <b>new Page</b> (<i>Pages &rarr; Add New</i>).</li>
+  <li>Click the <b>+ (block inserter)</b> in the top-left.</li>
+  <li>Search for <b>Gym</b> or <b>Gym &amp; Fitness Membership</b>. <span class="pro">PRO ONLY</span> &mdash; this block appears only when a Pro/premium license is active. Free users will not see it in the inserter (they keep only the base <i>Pricing Table</i>).</li>
+  <li>Click it to insert. It should drop in <b>finished and on-brand</b> immediately: 3 dark cards, a centered Monthly/Annual toggle, and a lit-up orange middle (<b>PRO</b>) card.</li>
+</ol>
+
+<h2>Test matrix</h2>
+<p>Work top to bottom. Tick the checkbox column as each row passes. &#9744; = not run, &#9745; = pass, &#10007; = fail (note details).</p>
+
+<table>
+  <thead>
+    <tr><th>#</th><th>Feature / option</th><th>Steps</th><th>Expected result</th><th class="chk">&#9744;</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="id">1</td>
+      <td>Insert &amp; default look</td>
+      <td>Insert the block (Setup above).</td>
+      <td>Near-black canvas, 3 cards (<b>BASIC / PRO / ELITE</b>), middle PRO card filled orange-to-red and lifted with a &ldquo;MOST POPULAR&rdquo; badge on top. Headings/prices are big, condensed, UPPERCASE.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">2</td>
+      <td>Default content / prices</td>
+      <td>Read the three cards.</td>
+      <td>BASIC <code>$29/mo</code>, PRO <code>$59/mo</code>, ELITE <code>$99/mo</code>. CTAs read &ldquo;JOIN NOW&rdquo;, &ldquo;START FREE TRIAL&rdquo;, &ldquo;GO ELITE&rdquo;. Currency <code>$</code>, period <code>/MO</code>.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">3</td>
+      <td>Billing-cycle toggle (Monthly &rarr; Annual)</td>
+      <td>Click <b>ANNUAL</b> in the toggle above the cards.</td>
+      <td>Prices swap to the discounted annual-equivalents: BASIC <code>$22/mo</code>, PRO <code>$44/mo</code>, ELITE <code>$74/mo</code>. A warm <b>&ldquo;SAVE 25%&rdquo;</b> chip appears beside the toggle. Active segment is orange with dark text. Click back to MONTHLY to confirm it reverts.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">4</td>
+      <td>Featured (PRO) highlight</td>
+      <td>Inspect the middle card.</td>
+      <td>Filled orange-to-red gradient, near-black text/checks, warm outer glow, raised above its neighbors, top-center &ldquo;MOST POPULAR&rdquo; badge. Its CTA is a dark button with orange/white text (pops on orange). Reads clearly as the recommended plan.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">5</td>
+      <td>Benefit checklist rows</td>
+      <td>Read each card&rsquo;s feature list.</td>
+      <td>Included benefits show an orange check; not-included (BASIC: &ldquo;Group classes&rdquo;, &ldquo;Personal training sessions&rdquo;) show a muted/struck style. On the orange PRO card checks/text are dark and still legible.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">6</td>
+      <td>Content editing</td>
+      <td>Click a plan name, price, description, and a feature label; type to change them. Add/remove a feature row.</td>
+      <td>All text is editable inline; changes persist in the canvas. Adding/removing benefit rows works.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">7</td>
+      <td>CTA links</td>
+      <td>Select a plan&rsquo;s button, open the link control in the inspector, set a URL and toggle &ldquo;open in new tab&rdquo;.</td>
+      <td>Link URL and new-tab option save and apply to that plan&rsquo;s CTA.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">8</td>
+      <td>Inspector — General panel</td>
+      <td>Open the block&rsquo;s sidebar &rarr; General. Edit cycles, plans, columns, gaps, alignment.</td>
+      <td>All controls are unlocked (no upsell locks &mdash; this is the Pro block). Changes reflect live in the canvas.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">9</td>
+      <td>Inspector — Style panel</td>
+      <td>Sidebar &rarr; Style. Change card background, typography, colors, featured settings, button styling.</td>
+      <td>Deep styling controls work (card/featured backgrounds, name/price/description typo, button styles, glow/shadow, radius). No control is missing or dead.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">10</td>
+      <td>Style variations</td>
+      <td>Sidebar &rarr; Styles. Switch between <b>Basic / Standard / Ultimate</b>.</td>
+      <td>Each variation applies without errors. Default ships the bold filled-orange treatment.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">11</td>
+      <td>Oswald display font</td>
+      <td>Look at plan names &amp; prices. (If on a network-restricted machine, note it.)</td>
+      <td>Headings/prices render in a condensed heavy uppercase face (Oswald). If Google Fonts is blocked, they fall back to a system bold UPPERCASE sans &mdash; still condensed/heavy in feel (acceptable graceful degradation).</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">12</td>
+      <td>Responsive — desktop</td>
+      <td>Editor at full width / wide alignment.</td>
+      <td>3 columns side by side, equal width.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">13</td>
+      <td>Responsive — tablet</td>
+      <td>Use the editor device preview (<i>Tablet</i>) or narrow the browser to ~800px on the frontend.</td>
+      <td>2 columns. PRO card and its &ldquo;MOST POPULAR&rdquo; badge do not clip or overlap; the lift collapses cleanly.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">14</td>
+      <td>Responsive — mobile</td>
+      <td>Device preview (<i>Mobile</i>) or browser &lt; 600px.</td>
+      <td>1 column, cards stacked. Big prices, toggle, benefit rows and UPPERCASE CTAs stay legible and tappable; no badge clipping.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">15</td>
+      <td>One-featured-card safety</td>
+      <td>Toggle <code>isFeatured</code> on/off across plans in the inspector.</td>
+      <td>Exactly one card stays highlighted at a time (no flicker, never zero or two).</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">16</td>
+      <td>Save &rarr; reload &rarr; frontend render</td>
+      <td>Publish the page. Open it on the frontend (logged out, in a private window).</td>
+      <td>Frontend matches the editor: dark canvas, lit-up orange PRO card, toggle swaps prices, all content present. No console errors, no PHP errors.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">17</td>
+      <td>Pro-gated visibility (free)</td>
+      <td>If a free build is available: deactivate premium / use a free license and reopen the inserter.</td>
+      <td>Gym &amp; Fitness Membership is <b>absent</b> from the inserter; the base Pricing Table is still present and works.</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+    <tr>
+      <td class="id">18</td>
+      <td>Dashboard enable/disable</td>
+      <td>Go to the plugin&rsquo;s <b>Blocks</b> dashboard page; find the &ldquo;Gym &amp; Fitness Membership&rdquo; entry; toggle it off, then reload the editor.</td>
+      <td>For Pro it is toggleable; toggling off removes it from the inserter on the next request. Toggling on restores it. (Free users see it locked.)</td>
+      <td class="chk">&#9744;</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Regression checks (must still work)</h2>
+<table>
+  <thead><tr><th>#</th><th>Item</th><th>Check</th><th class="chk">&#9744;</th></tr></thead>
+  <tbody>
+    <tr><td class="id">R1</td><td>Base <code>bptb/pricing-table</code></td><td>Insert it on a page; edit content; publish; view on frontend.</td><td class="chk">&#9744;</td></tr>
+    <tr><td class="id">R2</td><td>Sibling Pro blocks</td><td>Confirm <code>bptb/saas-pricing</code> and <code>bptb/hosting-pricing</code> still insert and render unchanged.</td><td class="chk">&#9744;</td></tr>
+    <tr><td class="id">R3</td><td>Legacy Pro blocks</td><td>Confirm <code>pricing-comparison</code>, <code>price-list</code>, <code>pricing-slider</code>, <code>coupon-box</code> all insert/render.</td><td class="chk">&#9744;</td></tr>
+    <tr><td class="id">R4</td><td>Plugin dashboard</td><td>Open the plugin&rsquo;s admin dashboard; the new Gym entry shows; no JS/PHP errors; other entries intact.</td><td class="chk">&#9744;</td></tr>
+    <tr><td class="id">R5</td><td>Existing saved content</td><td>Any previously saved pricing-table content still renders (no data loss / no &ldquo;block recovery&rdquo; prompts).</td><td class="chk">&#9744;</td></tr>
+  </tbody>
+</table>
+
+<h2>Automated results (already verified by QA)</h2>
+<p>These were confirmed before sign-off &mdash; recorded here for reference:</p>
+<ul>
+  <li><b>Build:</b> <code>npm run build</code> &mdash; 0 errors; all bundles present in <code>build/gym-pricing/</code>.</li>
+  <li><b>Registration:</b> all 8 blocks <code>OK</code> with premium active; gym-pricing only under <code>BPTB_HAS_PRO &amp;&amp; bptbIsPremium()</code>; disable-list honored.</li>
+  <li><b>PHP fatals:</b> none &mdash; no <code>debug.log</code> written on register / render / editor / frontend loads.</li>
+  <li><b>Enqueue (live):</b> frontend <code>view.js</code>+<code>view.css</code> and editor <code>index.js</code>+<code>index.css</code> all load; wrapper + <code>data-attributes</code> + <code>data-pipecheck</code> present.</li>
+  <li><b>description:</b> 105 chars (&le; 110). <b>Free PHP:</b> 37,649 bytes (&lt; 50 KB).</li>
+</ul>
+
+<h2>Sign-off</h2>
+<table class="passfail">
+  <tbody>
+    <tr>
+      <td>Tester name</td><td>__________________________</td>
+      <td>Date</td><td>__________________________</td>
+    </tr>
+    <tr>
+      <td>Build / environment</td><td>http://localhost:8882/ &mdash; v2.8.0</td>
+      <td>Browser</td><td>__________________________</td>
+    </tr>
+    <tr>
+      <td class="verdict">Overall verdict</td>
+      <td colspan="3">&#9744; PASS &nbsp;&nbsp; &#9744; PASS w/ minor notes &nbsp;&nbsp; &#9744; FAIL (list blockers below)</td>
+    </tr>
+    <tr>
+      <td>Notes / blockers</td>
+      <td colspan="3" style="height:60px;"></td>
+    </tr>
+  </tbody>
+</table>
+
+<footer>
+  Pricing Table Block Pro &mdash; QA manual test guide for <code>bptb/gym-pricing</code> (v2.8.0).
+  Generated by the /bptb-pipeline Tester phase. Open this file directly in a browser.
+</footer>
+
+</div>
+</body>
+</html>

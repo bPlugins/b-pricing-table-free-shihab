@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Test Guide — SaaS Pricing block (bptb/saas-pricing)</title>
+<style>
+  :root { --indigo:#6366F1; --indigo-d:#4F46E5; --slate-900:#0F172A; --slate-500:#64748B; --green:#16A34A; --line:#E5E7EB; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:#1f2937; line-height:1.6; margin:0; background:#F8FAFC; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+  header.title { background: linear-gradient(135deg,#EEF2FF, #ffffff); border:1px solid var(--line); border-radius:16px; padding:28px 28px 22px; box-shadow:0 1px 2px rgba(15,23,42,.06); }
+  header.title h1 { margin:0 0 6px; font-size:28px; color:var(--slate-900); }
+  header.title .badge { display:inline-block; background:var(--indigo); color:#fff; font-size:11px; letter-spacing:.04em; text-transform:uppercase; padding:4px 10px; border-radius:999px; font-weight:700; }
+  .meta { margin-top:14px; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:6px 18px; font-size:14px; }
+  .meta b { color:var(--slate-900); }
+  h2 { color:var(--slate-900); margin-top:40px; border-bottom:2px solid var(--line); padding-bottom:8px; }
+  h3 { color:var(--indigo-d); margin-top:26px; }
+  code, kbd { background:#F1F5F9; border:1px solid var(--line); border-radius:5px; padding:1px 6px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:14px; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 1px 2px rgba(15,23,42,.06); }
+  th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
+  th { background:#F8FAFC; color:var(--slate-900); font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  td.no { width:34px; color:var(--slate-500); font-weight:700; }
+  td.chk { width:64px; text-align:center; font-size:20px; color:#cbd5e1; }
+  .note { background:#EEF2FF; border-left:4px solid var(--indigo); padding:12px 16px; border-radius:8px; margin:16px 0; font-size:14px; }
+  .warn { background:#FEF3C7; border-left:4px solid #D97706; padding:12px 16px; border-radius:8px; margin:16px 0; font-size:14px; }
+  .pill { display:inline-block; background:#DCFCE7; color:var(--green); border-radius:999px; padding:1px 9px; font-size:12px; font-weight:700; }
+  ol.setup { padding-left:20px; }
+  ol.setup li { margin:8px 0; }
+  .signoff td { height:34px; }
+  .signoff input[type=text] { width:100%; border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  footer { margin-top:50px; font-size:12px; color:var(--slate-500); text-align:center; }
+  .expect { color:#065f46; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <span class="badge">Pro-only block</span>
+  <h1>Manual Test Guide — SaaS Pricing</h1>
+  <div class="meta">
+    <div><b>Block name:</b> SaaS Pricing</div>
+    <div><b>Block slug:</b> <code>bptb/saas-pricing</code></div>
+    <div><b>Plugin:</b> Pricing Table - Block</div>
+    <div><b>Plugin version:</b> 2.6.0</div>
+    <div><b>Date:</b> 2026-06-13</div>
+    <div><b>Local site URL:</b> <code>http://localhost:8882/</code></div>
+    <div><b>Editor login:</b> <code>admin</code> / (see <code>studio site status</code>)</div>
+    <div><b>Type:</b> Industry re-skin of <code>bptb/pricing-table</code></div>
+  </div>
+</header>
+
+<div class="note">
+  <b>What this block is.</b> SaaS Pricing is a re-skinned variant of the base Pricing Table.
+  It uses the exact same content model, settings panels and styling engine, and only ships
+  different default values (indigo palette, Manrope type, "Most popular" featured plan,
+  monthly/yearly toggle with a green "Save 20%" chip, and Starter / Pro / Business sample
+  plans). It registers only when a Pro license is active.
+</div>
+
+<h2>Setup</h2>
+<ol class="setup">
+  <li>Confirm the site is running: run <code>studio site status</code> and open the printed Site URL (<code>http://localhost:8882/</code>). Use the Admin username / password it prints.</li>
+  <li>Log in to the dashboard at <code>http://localhost:8882/wp-admin/</code>.</li>
+  <li>Create a new Post or Page (<b>Posts &rarr; Add New</b>).</li>
+  <li>Click the <b>+</b> (block inserter), search for <kbd>SaaS Pricing</kbd>. It should appear in the <b>Widgets</b> category with an indigo lightning/card icon. <b>Note:</b> this block is Pro-only; on a free (unlicensed) build it will NOT appear in the inserter — only the base "Pricing Table" block does.</li>
+  <li>Insert the block. It should render finished and on-brand immediately (3 plans, middle "Pro" plan highlighted), with no further setup needed.</li>
+</ol>
+
+<h2>Test Matrix</h2>
+<p>Tick the right-hand checkbox column for each row as you confirm the expected result. Print this page or fill it in a browser.</p>
+
+<h3>A. Insert &amp; default content</h3>
+<table>
+  <tr><th class="no">#</th><th>Feature / step</th><th>Expected result</th><th class="chk">Pass</th></tr>
+  <tr><td class="no">A1</td><td>Insert the SaaS Pricing block on a fresh post.</td><td class="expect">Three plan cards appear: <b>Starter</b> ($0), <b>Pro</b> ($29, highlighted), <b>Business</b> ($79). A centered Monthly / Yearly pill toggle sits above the cards.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">A2</td><td>Look at the middle (Pro) card.</td><td class="expect">It is visually highlighted: 2px indigo border, soft Indigo-50&rarr;white gradient wash, elevation shadow, lifted slightly above its neighbors, with a top-center <b>"Most popular"</b> badge overlapping the top border.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">A3</td><td>Read the CTA buttons.</td><td class="expect">Pro CTA = <b>"Start free trial"</b> as a solid indigo button. Starter = <b>"Get started"</b> and Business = <b>"Contact sales"</b> as white/outline-indigo buttons.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">A4</td><td>Read the feature lists.</td><td class="expect">Included features show a green check; excluded features (e.g. Starter's "Advanced analytics") show a muted gray mark.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">A5</td><td>Check the palette / typography.</td><td class="expect">Indigo accent on toggle / featured / links; clean Manrope sans; large bold price amounts; muted slate description / period text.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>B. Billing-cycle toggle (inherited interaction)</h3>
+<table>
+  <tr><th class="no">#</th><th>Feature / step</th><th>Expected result</th><th class="chk">Pass</th></tr>
+  <tr><td class="no">B1</td><td>In the editor, click the <b>Yearly</b> segment of the toggle.</td><td class="expect">Each plan's price switches to the yearly amount (Pro &rarr; <b>$23</b>, Business &rarr; <b>$63</b>; Starter stays $0) and the period label updates.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">B2</td><td>Observe the toggle when Yearly is active.</td><td class="expect">A green <span class="pill">Save 20%</span> chip is shown (solid green chip, not gradient-clipped text). Active segment is indigo with white text; inactive is slate.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">B3</td><td>Click <b>Monthly</b> again.</td><td class="expect">Prices revert to monthly (Pro $29, Business $79). Toggle state and chip update accordingly.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>C. Content entry (General tab)</h3>
+<table>
+  <tr><th class="no">#</th><th>Feature / step</th><th>Expected result</th><th class="chk">Pass</th></tr>
+  <tr><td class="no">C1</td><td>Open the block's Inspector (right sidebar) &rarr; <b>General</b>.</td><td class="expect">Panels for cycles editor, plan repeater, and feature lists are present (same as the base Pricing Table).</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">C2</td><td>Edit a plan name and price in the plan repeater (or directly on the card).</td><td class="expect">The card updates live in the editor.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">C3</td><td>In a plan's feature list, toggle a feature's enabled/included state on and off.</td><td class="expect">The row's check switches between green (included) and muted gray (excluded). Add/remove a feature row works.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">C4</td><td>Set a plan's CTA link URL + label and the "open in new tab" option.</td><td class="expect">CTA label updates; saving and viewing the frontend, the link points to the URL and opens in a new tab if set.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">C5</td><td>Add a new plan, then mark a different plan as Featured.</td><td class="expect">Exactly ONE plan stays featured at a time (the "Most popular" treatment moves to the newly selected plan).</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>D. Style tab / settings panels</h3>
+<table>
+  <tr><th class="no">#</th><th>Feature / step</th><th>Expected result</th><th class="chk">Pass</th></tr>
+  <tr><td class="no">D1</td><td>Open Inspector &rarr; <b>Style</b>. Walk through each panel (card background/border/radius/shadow, paddings, name / currency / amount / period / description typography &amp; colors, feature styling, button styling, featured settings).</td><td class="expect">Every control responds and updates the preview. No panel errors or blank controls.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">D2</td><td>Change the featured plan's button color and the standard button border.</td><td class="expect">Changes apply only to the relevant buttons; featured vs standard contrast is preserved.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">D3</td><td>In the Styles panel (block toolbar / sidebar "Styles"), switch between <b>Basic / Standard / Ultimate</b> style variations.</td><td class="expect">The block accepts each variation without error.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">D4</td><td>Hover the featured CTA, then a standard CTA (on the frontend).</td><td class="expect">Featured deepens to darker indigo; standard fills to a light indigo tint.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<div class="warn">
+  <b>Known inherited behavior (not a bug):</b> the Style-tab <i>theme preview switcher</i>
+  can change the block's theme; switching themes resets attributes to that theme's defaults
+  and will drop the SaaS sample content. Leave the theme on its default for SaaS testing.
+</div>
+
+<h3>E. Responsive</h3>
+<table>
+  <tr><th class="no">#</th><th>Feature / step</th><th>Expected result</th><th class="chk">Pass</th></tr>
+  <tr><td class="no">E1</td><td>In the editor, use the device preview (Desktop).</td><td class="expect">3 plan columns side by side, equal width, generous gaps.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">E2</td><td>Switch preview to Tablet.</td><td class="expect">Columns reflow to 2 across; cards remain legible.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">E3</td><td>Switch preview to Mobile.</td><td class="expect">Single-column stack; toggle, cards and CTAs stay legible and tappable. Featured-card lift is removed (no clipping).</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">E4</td><td>Set the block alignment to Wide, then Full.</td><td class="expect">Layout widens correctly; the featured-card lift + "Most popular" badge do not clip against the wrapper edges.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>F. Save &rarr; reload &rarr; frontend render</h3>
+<table>
+  <tr><th class="no">#</th><th>Feature / step</th><th>Expected result</th><th class="chk">Pass</th></tr>
+  <tr><td class="no">F1</td><td>Publish the post, then reload the editor.</td><td class="expect">All content / styling survive the reload (no "block contains unexpected content" recovery prompt).</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">F2</td><td>Click <b>View Post</b> to see the frontend.</td><td class="expect">The full SaaS pricing table renders: cards + working Monthly/Yearly toggle + highlighted Pro plan (NOT a plain grid and NOT an upgrade-blur overlay).</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">F3</td><td>On the frontend, click the Yearly toggle.</td><td class="expect">Prices swap to yearly and the "Save 20%" chip shows — same as in the editor.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">F4</td><td>Click a plan CTA on the frontend.</td><td class="expect">Navigates to the configured link (new tab if set).</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>G. Pro-gated behavior</h3>
+<table>
+  <tr><th class="no">#</th><th>Feature / step</th><th>Expected result</th><th class="chk">Pass</th></tr>
+  <tr><td class="no">G1</td><td>(Premium active) Confirm the block is in the inserter and all inner controls are usable.</td><td class="expect">Block present; controls unlocked (no upgrade modal blocking edits).</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">G2</td><td>Open <b>Pricing Table &rarr; Blocks</b> dashboard page.</td><td class="expect">A "SaaS Pricing" card appears with its icon. Toggling it OFF disables the block (it disappears from the inserter on next load); toggling ON restores it.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">G3</td><td>(If a free/unlicensed build is available) Check the inserter.</td><td class="expect">SaaS Pricing does NOT appear in the inserter; the base "Pricing Table" block still does. The SaaS card still shows (locked) on the dashboard Blocks page.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h2>Regression checks</h2>
+<table>
+  <tr><th class="no">#</th><th>Step</th><th>Expected result</th><th class="chk">Pass</th></tr>
+  <tr><td class="no">R1</td><td>Insert the base <b>Pricing Table</b> block on a post.</td><td class="expect">Inserts and renders normally; unchanged by the new block.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">R2</td><td>Insert each existing Pro block: <b>Pricing Comparison</b>, <b>Price List</b>, <b>Pricing Slider</b>, <b>Coupon Box</b>.</td><td class="expect">All four insert and render normally; no errors.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">R3</td><td>Open the <b>Pricing Table</b> admin dashboard (Welcome / Blocks pages).</td><td class="expect">Dashboard loads without JS errors; all block cards (including SaaS Pricing) render with icons.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="no">R4</td><td>Check the browser console on the editor and frontend.</td><td class="expect">No new JavaScript errors related to bptb / pricing-table.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h2>Sign-off</h2>
+<table class="signoff">
+  <tr><th>Field</th><th>Value</th></tr>
+  <tr><td>Tester name</td><td><input type="text"></td></tr>
+  <tr><td>Date tested</td><td><input type="text"></td></tr>
+  <tr><td>Browser / OS</td><td><input type="text"></td></tr>
+  <tr><td>Plugin version</td><td><input type="text" value="2.6.0"></td></tr>
+  <tr><td>Overall result (PASS / FAIL)</td><td><input type="text"></td></tr>
+  <tr><td>Blockers found</td><td><input type="text"></td></tr>
+  <tr><td>Notes</td><td><input type="text"></td></tr>
+</table>
+
+<footer>
+  Generated by the bptb-pipeline QA phase &middot; SaaS Pricing (bptb/saas-pricing) &middot; b-pricing-table v2.6.0 &middot; 2026-06-13
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual Test Guide — Pricing Comparison Table (bptb/pricing-comparison)</title>
+<style>
+  :root { --ink:#111827; --body:#374151; --muted:#6b7280; --line:#e5e7eb; --accent:#4f46e5; --ok:#10b981; --warn:#b45309; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--body); margin: 0; background:#f9fafb; line-height:1.55; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 24px 80px; }
+  header.doc { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px 28px; margin-bottom:28px; box-shadow:0 4px 14px rgba(110,143,175,.12); }
+  h1 { color:var(--ink); font-size:26px; margin:0 0 6px; }
+  h2 { color:var(--ink); font-size:20px; margin:36px 0 12px; border-bottom:2px solid var(--line); padding-bottom:6px; }
+  h3 { color:var(--ink); font-size:16px; margin:24px 0 8px; }
+  .meta { color:var(--muted); font-size:14px; }
+  .meta strong { color:var(--body); }
+  .pill { display:inline-block; background:#eef2ff; color:var(--accent); font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px; margin-left:8px; vertical-align:middle; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; font-size:14px; margin:12px 0 8px; }
+  th { background:#f3f4f6; color:var(--ink); text-align:left; padding:10px 12px; font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+  td { padding:10px 12px; border-top:1px solid var(--line); vertical-align:top; }
+  td.num { width:36px; color:var(--muted); font-weight:700; }
+  td.chk { width:70px; text-align:center; font-size:18px; color:var(--muted); }
+  code { background:#f3f4f6; border:1px solid var(--line); border-radius:4px; padding:1px 6px; font-size:13px; color:#111827; }
+  .note { background:#fffbeb; border:1px solid #fde68a; color:var(--warn); border-radius:8px; padding:12px 16px; font-size:14px; margin:12px 0; }
+  .info { background:#eef2ff; border:1px solid #c7d2fe; color:#3730a3; border-radius:8px; padding:12px 16px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0; padding-left:22px; }
+  ol.steps li { margin:4px 0; }
+  .signoff { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 24px; margin-top:32px; }
+  .signoff label { display:block; margin:10px 0; font-size:15px; }
+  .signoff input[type=text] { border:1px solid var(--line); border-radius:6px; padding:6px 10px; width:280px; font-size:14px; }
+  .legend { font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <h1>Manual Test Guide — Pricing Comparison Table <span class="pill">PRO</span></h1>
+  <p class="meta">
+    <strong>Block:</strong> <code>bptb/pricing-comparison</code> &nbsp;|&nbsp;
+    <strong>Plugin:</strong> Pricing Table Block Pro (b-pricing-table) v2.2.0 &nbsp;|&nbsp;
+    <strong>Date:</strong> 2026-06-12<br>
+    <strong>Local site:</strong> <a href="http://localhost:8882/">http://localhost:8882/</a>
+    (admin user: <code>admin</code> — get the current URL/password with <code>studio site status</code>)
+  </p>
+</header>
+
+<h2>1. Setup</h2>
+<ol class="steps">
+  <li>Start the site: <code>studio site start --skip-browser</code>, then run <code>studio site status</code> and open the Site URL.</li>
+  <li>Log in at <code>/wp-admin</code> (or use the Auto-login URL from <code>studio site status</code>).</li>
+  <li><strong>Pro-only:</strong> the block registers only with an active premium license (<code>bptbIsPremium()</code> true). Activate a license under the plugin's account page first. Without it, the block must NOT appear anywhere — that is correct behavior, not a bug.</li>
+  <li>Go to <strong>Pages → Add New Page</strong>. Open the block inserter (+) and search for <em>"Pricing Comparison Table"</em> (also findable via keywords: <em>comparison table, feature matrix, compare plans</em>).</li>
+  <li>Insert the block. It should immediately render a polished 3-plan sample (Basic / Growth / Enterprise) with the Growth column highlighted by an indigo→violet gradient header, 3 feature groups, and green check pills — with zero configuration.</li>
+</ol>
+<div class="info">The block is dynamic: the editor shows a live React preview; the frontend hydrates via <code>view.js</code>. Always finish a test area by checking <strong>both</strong> editor preview and the published page.</div>
+
+<h2>2. Test matrix</h2>
+<p class="legend">Mark each row ☐ → ☑ when the expected result is observed. Settings live in the block sidebar (Inspector) under the <strong>General</strong> and <strong>Style</strong> tabs.</p>
+
+<h3>A. Insertion &amp; defaults</h3>
+<table>
+  <tr><th></th><th>Test</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+  <tr><td class="num">1</td><td>Default sample</td><td>Insert the block on a fresh page.</td><td>3 plans, Growth highlighted with gradient header + "RECOMMENDED" badge, 3 collapsible groups, 12 feature rows mixing checks/crosses/text, cycle switcher (Monthly/Yearly), CTA buttons. Looks premium with no setup.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">2</td><td>Save &amp; reload</td><td>Publish, reload the editor, then view the page on the frontend.</td><td>No block validation error in the editor; frontend renders the identical table (hydrated by view.js, no flash of raw JSON).</td><td class="chk">☐</td></tr>
+  <tr><td class="num">3</td><td>Alignment</td><td>Toolbar → change align: none / wide / full.</td><td>Default is wide; all three widths render correctly in editor and frontend.</td><td class="chk">☐</td></tr>
+</table>
+
+<h3>B. General tab — Plans</h3>
+<table>
+  <tr><th></th><th>Test</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+  <tr><td class="num">4</td><td>Edit plan fields</td><td>Plans panel → open a plan → change name, description, currency, per-cycle price amount/label.</td><td>Header column updates live; price changes follow the selected billing cycle.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">5</td><td>Custom price text</td><td>On Enterprise, set Custom price text to "Let's talk".</td><td>The text replaces the numeric price for every cycle.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">6</td><td>Badge</td><td>Toggle badge on/off, edit badge text.</td><td>Badge appears/disappears on that plan's header; text updates.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">7</td><td>Button</td><td>Edit CTA label/link, toggle "open in new tab", disable the button.</td><td>Label/href update on frontend; new-tab adds <code>target="_blank"</code>; disabling removes the button for that plan only.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">8</td><td>Highlight exclusivity</td><td>Toggle "Highlighted" on Basic.</td><td>Basic gains the gradient header/ring/badge styling; Growth loses it (only one plan highlighted at a time).</td><td class="chk">☐</td></tr>
+  <tr><td class="num">9</td><td>Accent color</td><td>Set a per-plan accent color.</td><td>That plan's accent (e.g. button/highlight tint) changes without affecting other plans.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">10</td><td><strong>Add/remove/duplicate keeps cells aligned</strong></td><td>Note a row with distinct text values per column (e.g. "5 / 50 / Unlimited"). Add a plan, duplicate a plan, remove a middle plan, reorder.</td><td>Every feature row gains/loses/keeps its value <em>in the matching column</em> — text values never shift to the wrong plan.</td><td class="chk">☐</td></tr>
+</table>
+
+<h3>C. General tab — Billing Cycles</h3>
+<table>
+  <tr><th></th><th>Test</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+  <tr><td class="num">11</td><td>Switcher updates prices</td><td>On the frontend, click Monthly / Yearly.</td><td>All plan prices and period labels update together; Yearly shows its discount badge text.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">12</td><td>Enable/disable cycles</td><td>Enable Lifetime; then disable cycles until only one remains; toggle the master "Enable cycles" off.</td><td>Only enabled cycles render as tabs; with fewer than 2 enabled the switcher hides itself; master toggle removes the switcher row entirely.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">13</td><td>Default cycle</td><td>Set Yearly as default, save, view frontend. Then disable Yearly.</td><td>Page loads showing Yearly prices. When the default cycle is disabled, the default moves to an enabled cycle (no blank prices).</td><td class="chk">☐</td></tr>
+</table>
+
+<h3>D. General tab — Feature Groups &amp; Rows</h3>
+<table>
+  <tr><th></th><th>Test</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+  <tr><td class="num">14</td><td>Group CRUD</td><td>Add, duplicate, remove a group; rename a group label.</td><td>Group band rows update; duplicating copies all its rows.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">15</td><td>Collapsible groups</td><td>Toggle "collapsible" and "open by default" per group; on the frontend click a group header; test with keyboard (Tab + Enter).</td><td>Chevron rotates, rows expand/collapse with animation; closed-by-default groups start collapsed; header is keyboard-operable with <code>aria-expanded</code>.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">16</td><td>Expand all</td><td>Enable the "Expand all" button option; collapse some groups; click Expand all on the frontend.</td><td>All groups open at once.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">17</td><td>Row CRUD + reorder</td><td>Add a row, edit its label, move it up/down, remove it.</td><td>Matrix updates accordingly; new row gets one value cell per plan.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">18</td><td>Value types</td><td>For one row, set each plan's value to: check, cross, dash, text ("Priority"), text-with-check.</td><td>Check renders as green pill icon, cross/dash as muted marks, text as plain text, text-with-check as check + text.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">19</td><td>Tooltips</td><td>Add tooltip text to a row; on the frontend hover the "i" icon, then Tab to it with the keyboard.</td><td>Styled tooltip bubble appears on hover AND on keyboard focus; rows without tooltip text show no icon.</td><td class="chk">☐</td></tr>
+</table>
+
+<h3>E. General tab — Table Layout, Sticky &amp; Mobile</h3>
+<table>
+  <tr><th></th><th>Test</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+  <tr><td class="num">20</td><td>Layout options</td><td>Change first column width (try % and px, per device), cell alignment, first column alignment; toggle zebra stripes, row hover, column hover, group headers, footer CTA row.</td><td>Each option visibly changes the table. Footer CTA row repeats the plan buttons under the last row. Hovering a cell on the frontend washes its row and/or column when enabled.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">21</td><td><strong>Sticky header (frontend only)</strong></td><td>Enable sticky header, publish, scroll a long matrix on the frontend. Then set a sticky offset (e.g. 64px) to simulate a fixed site header.</td><td>The plan header row pins to the top while scrolling, gains a "stuck" shadow/compact state (plan descriptions hide), and respects the offset. <strong>In the editor canvas the header is intentionally NOT sticky</strong> — do not log that as a bug.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">22</td><td>Mobile mode: Selector</td><td>Set mobile mode = Selector, visible plans = 2; narrow the browser below the breakpoint (default 768px).</td><td>Matrix collapses to 2 plan columns, each topped by a dropdown to pick the plan; <strong>no horizontal scrolling</strong>.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">23</td><td>Mobile mode: Scroll</td><td>Switch to Scroll mode below the breakpoint.</td><td>Full table is preserved and scrolls horizontally within its container.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">24</td><td>Mobile mode: Accordion</td><td>Switch to Accordion mode below the breakpoint.</td><td>Plans stack vertically as cards, each expandable to show its feature values.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">25</td><td>Custom breakpoint</td><td>Change the mobile breakpoint (e.g. 980px) and resize across it.</td><td>The mobile layout activates at the configured width.</td><td class="chk">☐</td></tr>
+</table>
+
+<h3>F. Style tab</h3>
+<table>
+  <tr><th></th><th>Test</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+  <tr><td class="num">26</td><td>Table Container</td><td>Change background, border, radius, shadow, padding (test Desktop/Tablet/Mobile via the device switcher), width.</td><td>Container updates live; per-device values apply only at their breakpoint (use editor device preview and frontend resize).</td><td class="chk">☐</td></tr>
+  <tr><td class="num">27</td><td>Plan Header</td><td>Change header bg, name/description/price typography &amp; colors, padding; sticky bg/shadow.</td><td>Header cells restyle; sticky bg/shadow apply in the stuck state on the frontend.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">28</td><td>Highlighted Plan</td><td>Change the gradient, ring color/width, column wash, badge colors/typography/radius.</td><td>Only the highlighted column changes; gradient renders correctly (no broken/blank header background).</td><td class="chk">☐</td></tr>
+  <tr><td class="num">29</td><td>Cells, zebra &amp; hover</td><td>Change cell typography/color/padding, row border, zebra color, hover wash.</td><td>Body cells restyle; zebra and hover use the chosen colors.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">30</td><td>Check/Cross icons</td><td>Change check color/pill background/size, cross color/size, dash color.</td><td>All value icons restyle across the matrix.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">31</td><td>Group rows &amp; labels</td><td>Change group row bg/typography/chevron color; feature label typography/color and tooltip icon size.</td><td>Group bands and first-column labels restyle.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">32</td><td>Tooltips</td><td>Change tooltip bg, text color, typography, radius, max width, trigger color.</td><td>Tooltip bubble (including its arrow color matching the bg) and "i" trigger restyle.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">33</td><td>Buttons</td><td>Change normal button typo/colors/hover/padding/radius/border/shadow; then the separate highlighted-plan button colors.</td><td>Normal CTAs and the highlighted plan's CTA can be styled independently; hover states work on the frontend.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">34</td><td>Cycle switcher styles</td><td>Change normal/active/inactive/discount styling.</td><td>Switcher tabs and discount badge restyle (same control set as the base block).</td><td class="chk">☐</td></tr>
+  <tr><td class="num">35</td><td>Reduced motion</td><td>Enable "Reduce motion" in OS settings (macOS: System Settings → Accessibility → Display) and toggle a group on the frontend.</td><td>Groups still open/close but without the collapse animation.</td><td class="chk">☐</td></tr>
+</table>
+
+<h3>G. Pro gating</h3>
+<table>
+  <tr><th></th><th>Test</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+  <tr><td class="num">36</td><td>Free / unlicensed</td><td>Deactivate the premium license (or test on a free install). Reload the editor.</td><td>The block does NOT appear in the inserter and is not registered. Pages that contained it show the standard "block unavailable" placeholder rather than a crash. The dashboard Blocks page shows it as a locked Premium block.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">37</td><td>Dashboard disable toggle</td><td>With premium active, open the plugin dashboard → Blocks; toggle Pricing Comparison Table off; reload the editor. Toggle back on.</td><td>Off: block disappears from the inserter (removed from registration via <code>bptbDisabledBlocks</code>). On: it returns.</td><td class="chk">☐</td></tr>
+</table>
+
+<h3>H. Regression checks (must still pass)</h3>
+<table>
+  <tr><th></th><th>Test</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+  <tr><td class="num">38</td><td>Base block intact</td><td>Insert the original <strong>Pricing Table</strong> (<code>bptb/pricing-table</code>) block; edit a plan, switch billing cycle, publish, view frontend.</td><td>Base block inserts, edits, saves and renders exactly as before the 2.2.0 update.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">39</td><td>Existing content</td><td>Open a page created with the base block before this update.</td><td>No block validation errors; frontend unchanged.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">40</td><td>Plugin dashboard</td><td>Open the plugin's admin dashboard pages.</td><td>Dashboard loads without JS console errors; the Blocks list now includes Pricing Comparison Table marked Premium.</td><td class="chk">☐</td></tr>
+  <tr><td class="num">41</td><td>No PHP errors</td><td>Run <code>studio site set --debug-log</code>, browse editor + frontend, then check <code>wp-content/debug.log</code>.</td><td>No new PHP warnings/notices/fatals attributable to b-pricing-table.</td><td class="chk">☐</td></tr>
+</table>
+
+<h2>3. Sign-off</h2>
+<div class="signoff">
+  <label>Tester name: <input type="text"></label>
+  <label>Date: <input type="text"></label>
+  <label><input type="checkbox"> All BLOCKER-level rows (1, 2, 10, 11, 21–24, 36–39) pass</label>
+  <label><input type="checkbox"> All remaining rows pass or have logged issues</label>
+  <label>Overall verdict:
+    <label style="display:inline; margin-left:12px;"><input type="radio" name="verdict"> PASS</label>
+    <label style="display:inline; margin-left:12px;"><input type="radio" name="verdict"> FAIL (file issues in bug-report.md)</label>
+  </label>
+</div>
+
+</div>
+</body>
+</html>

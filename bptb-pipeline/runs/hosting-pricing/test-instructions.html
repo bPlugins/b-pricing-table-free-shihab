@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Test Guide — Web Hosting Pricing (bptb/hosting-pricing)</title>
+<style>
+  :root { --ink:#0B1120; --muted:#475569; --line:#e2e8f0; --cyan:#0891b2; --ok:#16a34a; --warn:#b45309; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); line-height: 1.55; margin: 0; background: #f8fafc; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+  header { background: linear-gradient(90deg,#0B1120,#0F1B2D); color:#fff; border-radius: 14px; padding: 28px 28px; box-shadow: 0 0 0 1px rgba(34,211,238,0.35), 0 24px 48px -16px rgba(34,211,238,0.30); }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header .accent { color:#22D3EE; }
+  header .meta { color:#94A3B8; font-size: 14px; margin-top: 10px; display:flex; flex-wrap:wrap; gap: 6px 22px; }
+  header .meta b { color:#E2E8F0; font-weight:600; }
+  h2 { margin-top: 38px; font-size: 20px; border-bottom: 2px solid var(--line); padding-bottom: 8px; }
+  h3 { margin-top: 26px; font-size: 16px; }
+  p, li { font-size: 15px; }
+  code { background:#eef2f7; padding: 1px 6px; border-radius: 5px; font-size: 13px; color:#0f172a; }
+  pre { background:#0B1120; color:#E2E8F0; padding: 14px 16px; border-radius: 10px; overflow:auto; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 8px; background:#fff; border-radius: 10px; overflow:hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+  th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  th { background:#0B1120; color:#fff; font-weight:600; }
+  tr:last-child td { border-bottom: none; }
+  td.id { font-weight:700; color:var(--cyan); white-space:nowrap; }
+  .chk { font-size: 18px; color: var(--muted); }
+  .note { background:#ecfeff; border-left: 4px solid #22D3EE; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+  .warn { background:#fffbeb; border-left: 4px solid var(--warn); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+  .pill { display:inline-block; background:#22D3EE; color:#0B1120; font-weight:700; font-size: 11px; letter-spacing:.05em; text-transform:uppercase; padding: 3px 9px; border-radius: 999px; }
+  .signoff td { height: 34px; }
+  .signoff input { width: 100%; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+  ol.steps { margin: 6px 0; padding-left: 20px; }
+  ol.steps li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Manual Test Guide — <span class="accent">Web Hosting Pricing</span></h1>
+  <div>Block: <code style="background:rgba(255,255,255,.1);color:#E2E8F0">bptb/hosting-pricing</code> &nbsp; <span class="pill">Pro only</span></div>
+  <div class="meta">
+    <span><b>Plugin:</b> Pricing Table - Block</span>
+    <span><b>Version:</b> 2.7.0</span>
+    <span><b>Date:</b> 2026-06-13</span>
+    <span><b>Local site:</b> http://localhost:8882/</span>
+    <span><b>Admin:</b> admin</span>
+  </div>
+</header>
+
+<div class="note">
+  <b>What this block is:</b> an industry re-skin of the base <code>bptb/pricing-table</code>. It reuses the base block's components verbatim and differs only in default attribute values and sample content — a dark-slate / electric-cyan hosting design with a "MOST POPULAR" middle tier, hosting specs as feature rows, and a discounted intro price plus a "Renews at $X/mo" note folded into each plan description. It registers <b>only</b> when a Pro license is active, so free users never see it.
+</div>
+
+<h2>Setup</h2>
+<ol class="steps">
+  <li>Confirm the Pro plugin is active and licensed: <code>studio wp plugin list</code> should show <code>b-pricing-table</code> active at <code>2.7.0</code>.</li>
+  <li>Open the editor: log in at <code>http://localhost:8882/wp-admin/</code> (user <code>admin</code>), then create a new Page or Post.</li>
+  <li>Click the inserter (<b>+</b>), search for <b>"Web Hosting Pricing"</b>. It appears in the <b>Widgets</b> category. (Reminder: it is Pro-only — if you log in as a free/unlicensed user it must NOT appear.)</li>
+  <li>Insert the block. It should look finished immediately (3 dark cards, cyan "MOST POPULAR" middle plan) with no setup required.</li>
+</ol>
+
+<h2>Test Matrix</h2>
+<p>Tick each row. "Expected" describes a pass.</p>
+
+<h3>A. Insert &amp; default appearance</h3>
+<table>
+  <tr><th style="width:34px">#</th><th>Feature / Option</th><th>Steps</th><th>Expected result</th><th style="width:42px">Pass</th></tr>
+  <tr><td class="id">A1</td><td>Block in inserter (Pro)</td><td>Open inserter, search "Web Hosting Pricing".</td><td>Block listed under Widgets with its server-stack icon and title "Web Hosting Pricing".</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">A2</td><td>Dark canvas + 3 cards</td><td>Insert the block.</td><td>Deep slate background; three plan columns: Starter, Business (middle), Cloud Pro.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">A3</td><td>Featured "MOST POPULAR" plan</td><td>Look at the middle (Business) card.</td><td>It is lifted (sits proud of neighbours), has a 2px electric-cyan border + cyan outer glow, and a top-center gradient badge reading <b>MOST POPULAR</b> (uppercased).</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">A4</td><td>Standard cards</td><td>Look at Starter and Cloud Pro cards.</td><td>Slate-900 fill with a hairline border, no glow, no lift.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>B. Pricing, renewal note &amp; billing toggle</h3>
+<table>
+  <tr><th style="width:34px">#</th><th>Feature / Option</th><th>Steps</th><th>Expected result</th><th style="width:42px">Pass</th></tr>
+  <tr><td class="id">B1</td><td>Default monthly prices</td><td>Read each card's price.</td><td>Starter <b>$2.99/mo</b>, Business <b>$5.99/mo</b>, Cloud Pro <b>$11.99/mo</b>. Currency <code>$</code> shown; period "/mo".</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">B2</td><td>Renewal note</td><td>Read the line directly under each price (start of the description).</td><td>Muted (Slate-400) note reads "Renews at $7.99/mo." / "Renews at $12.99/mo." / "Renews at $24.99/mo." respectively, followed by the plan description.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">B3</td><td>Billing-cycle toggle (swap prices)</td><td>Click the <b>Yearly</b> segment of the pill toggle above the cards.</td><td>Active segment fills cyan with dark text; prices swap to the discounted yearly-equivalent amounts (approx <b>$2.39 / $4.79 / $9.59</b> per mo).</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">B4</td><td>Savings chip</td><td>With Yearly active, look beside the toggle.</td><td>A green "SAVE 20%" chip is shown.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">B5</td><td>Toggle back to Monthly</td><td>Click <b>Monthly</b>.</td><td>Prices revert to $2.99 / $5.99 / $11.99; chip hides.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>C. Feature / spec checklist</h3>
+<table>
+  <tr><th style="width:34px">#</th><th>Feature / Option</th><th>Steps</th><th>Expected result</th><th style="width:42px">Pass</th></tr>
+  <tr><td class="id">C1</td><td>Spec rows render</td><td>Read each card's checklist.</td><td>Hosting specs (websites, NVMe storage, bandwidth, free SSL/domain, backups, support, uptime). Included = cyan check; excluded/limited = muted icon + muted text.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">C2</td><td>Per-plan spec counts</td><td>Compare cards.</td><td>Starter shows some specs as excluded (e.g. daily backups, priority support); Business and Cloud Pro show all enabled.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">C3</td><td>Edit a spec label</td><td>In the editor, select the block, open the feature/plan editor in the Inspector, change a spec label.</td><td>Label updates live; renewal note in the description is unaffected.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>D. CTAs / links</h3>
+<table>
+  <tr><th style="width:34px">#</th><th>Feature / Option</th><th>Steps</th><th>Expected result</th><th style="width:42px">Pass</th></tr>
+  <tr><td class="id">D1</td><td>Featured CTA (gradient)</td><td>Look at the Business card's button.</td><td>"Choose plan" button renders the cyan&rarr;blue gradient fill with dark text, full card width.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">D2</td><td>Standard CTAs (outline)</td><td>Look at Starter ("Get started") and Cloud Pro buttons.</td><td>Transparent fill with a thin outline border; on hover they fill with a faint cyan tint.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">D3</td><td>CTA links</td><td>On the frontend (after save), hover/click a CTA.</td><td>Links resolve to the configured URL (default <code>#</code>); editable in the plan editor (URL, label, new-tab, link icon).</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>E. Inspector controls (parity with base block)</h3>
+<table>
+  <tr><th style="width:34px">#</th><th>Feature / Option</th><th>Steps</th><th>Expected result</th><th style="width:42px">Pass</th></tr>
+  <tr><td class="id">E1</td><td>All panels present</td><td>Open the block's Inspector (Settings sidebar).</td><td>Same panels as the base block: cycles editor, plan editor, feature editor, columns, typography, colors, featured settings, button styling. All controls unlocked (no upsell locks).</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">E2</td><td>Featured text</td><td>Change the "Most popular" badge text.</td><td>Badge text updates (still uppercased by CSS).</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">E3</td><td>Color / typography overrides</td><td>Change an amount color or a font size.</td><td>Change reflects live in the canvas.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">E4</td><td>Style variations</td><td>In the block Styles tab, switch Basic / Standard / Ultimate.</td><td>All three variations are listed and apply without error (Basic is default).</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>F. Responsive</h3>
+<table>
+  <tr><th style="width:34px">#</th><th>Feature / Option</th><th>Steps</th><th>Expected result</th><th style="width:42px">Pass</th></tr>
+  <tr><td class="id">F1</td><td>Desktop</td><td>Editor preview / frontend at full width.</td><td>3 columns side by side, ~24px gap.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">F2</td><td>Tablet</td><td>Resize to tablet width (or use editor device preview).</td><td>2 columns.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">F3</td><td>Mobile</td><td>Resize to mobile width.</td><td>1 column stacked; featured lift collapses (cards stack cleanly at &le;768px); toggle, prices, renewal notes and CTAs remain legible/tappable on the dark canvas.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>G. Save &rarr; reload &rarr; frontend</h3>
+<table>
+  <tr><th style="width:34px">#</th><th>Feature / Option</th><th>Steps</th><th>Expected result</th><th style="width:42px">Pass</th></tr>
+  <tr><td class="id">G1</td><td>Save &amp; reload editor</td><td>Save the page, reload the editor.</td><td>Block re-renders with all edits intact (no validation/recovery prompt).</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">G2</td><td>Frontend render</td><td>View the published page.</td><td>The block hydrates: an empty <code>&lt;div class="wp-block-bptb-hosting-pricing"&gt;</code> is replaced by the React-rendered table; gradient/glow appear (injected at runtime).</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">G3</td><td>Frontend toggle works</td><td>On the frontend, click Yearly / Monthly.</td><td>Prices swap as in the editor; no console errors.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h2>Regression Checks</h2>
+<table>
+  <tr><th style="width:34px">#</th><th>Area</th><th>Steps</th><th>Expected result</th><th style="width:42px">Pass</th></tr>
+  <tr><td class="id">R1</td><td>Base <code>bptb/pricing-table</code></td><td>Insert the base Pricing Table block on a page; edit and save.</td><td>Renders and behaves exactly as before; no visual or console regression.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">R2</td><td><code>bptb/saas-pricing</code></td><td>Insert the SaaS Pricing block; edit and save.</td><td>Unchanged (shared components untouched).</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">R3</td><td>Legacy Pro blocks</td><td>Insert Pricing Comparison, Price List, Pricing Slider, Coupon Box.</td><td>All four insert and render normally.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">R4</td><td>Dashboard Blocks page</td><td>Open the plugin's admin dashboard &rarr; Blocks.</td><td>"Web Hosting Pricing" appears (Pro, published) with a working enable/disable toggle; disabling it removes the block from the inserter.</td><td class="chk">&#9744;</td></tr>
+  <tr><td class="id">R5</td><td>Free user gating</td><td>(If testable) deactivate the Pro license.</td><td>Web Hosting Pricing and the other Pro blocks disappear; base <code>bptb/pricing-table</code> remains.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<div class="warn">
+  <b>Known/accepted behaviour (not a bug):</b> in the <code>switchable</code> theme the currency symbol <code>$</code> uses the same <code>amountColor</code> (white) as the price — there is no separate currency colour in this layout. The <code>$</code> is white (just smaller), not muted Slate-400. Flag only if the design owner rejects it.
+</div>
+
+<h2>Sign-off</h2>
+<table class="signoff">
+  <tr><th style="width:40%">Item</th><th>Result (PASS / FAIL)</th><th>Notes</th></tr>
+  <tr><td>Editor: insert &amp; appearance (A)</td><td></td><td></td></tr>
+  <tr><td>Pricing / renewal note / toggle (B)</td><td></td><td></td></tr>
+  <tr><td>Spec checklist (C)</td><td></td><td></td></tr>
+  <tr><td>CTAs / links (D)</td><td></td><td></td></tr>
+  <tr><td>Inspector parity (E)</td><td></td><td></td></tr>
+  <tr><td>Responsive (F)</td><td></td><td></td></tr>
+  <tr><td>Save / reload / frontend (G)</td><td></td><td></td></tr>
+  <tr><td>Regression (R1&ndash;R5)</td><td></td><td></td></tr>
+  <tr><td><b>Overall verdict</b></td><td></td><td></td></tr>
+  <tr><td>Tester name / date</td><td></td><td></td></tr>
+</table>
+
+<footer>Generated for /bptb-pipeline Phase 3 (QA) &middot; b-pricing-table 2.7.0 &middot; bptb/hosting-pricing</footer>
+
+</div>
+</body>
+</html>

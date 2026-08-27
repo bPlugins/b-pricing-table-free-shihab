@@ -1,0 +1,40 @@
+{
+  "name": "b-pricing-table",
+  "version": "2.1.4",
+  "description": "Display product prices as a table.",
+  "scripts": {
+    "packages-update": "wp-scripts packages-update",
+    "lint": "eslint src",
+    "lint:css": "wp-scripts lint-style",
+    "lint:js": "wp-scripts lint-js",
+    "format": "wp-scripts format",
+    "start": "wp-scripts start --webpack-copy-php",
+    "build": "wp-scripts build --webpack-copy-php",
+    "i18n-pot": "wp i18n make-pot . languages/b-pricing-table.pot --exclude=\"src\" && cp ./languages/b-pricing-table.pot ./languages/b-pricing-table-en_US.po",
+    "i18n-json": "wp i18n make-json languages/ --no-purge",
+    "i18n-mo": "wp i18n make-mo languages/",
+    "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
+    "plugin-zip": "wp-scripts plugin-zip",
+    "deploy": "gulp deploy",
+    "bundle": "npm run lint && npm run build && npm run i18n && npm run plugin-zip"
+  },
+  "author": "Wasek Bellah",
+  "license": "ISC",
+  "dependencies": {
+    "immer": "^10.1.1",
+    "react-router-dom": "^7.8.1"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^27.9.0",
+    "crypto-js": "^4.2.0",
+    "eslint-webpack-plugin": "^4.2.0",
+    "gulp": "^5.0.1",
+    "needle": "^3.5.0"
+  },
+  "files": [
+    "build",
+    "languages",
+    "index.php",
+    "readme.txt"
+  ]
+}

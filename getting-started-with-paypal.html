@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting Started with PayPal — Pricing Table Block</title>
+<style>
+	:root {
+		--brand: #0552f7;
+		--ink: #1f2937;
+		--muted: #6b7280;
+		--bg: #f8fafc;
+		--card: #ffffff;
+		--border: #e5e7eb;
+		--warn-bg: #fffbeb;
+		--warn-border: #f59e0b;
+		--ok-bg: #ecfdf5;
+		--ok-border: #10b981;
+	}
+	* { box-sizing: border-box; }
+	body {
+		margin: 0;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		color: var(--ink);
+		background: var(--bg);
+		line-height: 1.65;
+	}
+	.wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 80px; }
+	header.hero {
+		background: linear-gradient(135deg, #0552f7, #3b82f6);
+		color: #fff;
+		border-radius: 12px;
+		padding: 36px 32px;
+		margin-bottom: 32px;
+	}
+	header.hero h1 { margin: 0 0 8px; font-size: 1.9rem; }
+	header.hero p { margin: 0; opacity: .92; font-size: 1.05rem; }
+	h2 { margin: 40px 0 12px; font-size: 1.35rem; }
+	h3 { margin: 24px 0 8px; font-size: 1.05rem; }
+	.card {
+		background: var(--card);
+		border: 1px solid var(--border);
+		border-radius: 10px;
+		padding: 20px 24px;
+		margin: 16px 0;
+	}
+	.step {
+		display: flex;
+		gap: 16px;
+		align-items: flex-start;
+	}
+	.step-num {
+		flex: 0 0 auto;
+		width: 34px; height: 34px;
+		border-radius: 50%;
+		background: var(--brand);
+		color: #fff;
+		font-weight: 700;
+		display: flex; align-items: center; justify-content: center;
+		margin-top: 2px;
+	}
+	code, pre {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: .88em;
+	}
+	code { background: #eef2ff; padding: 2px 6px; border-radius: 4px; }
+	pre {
+		background: #0f172a;
+		color: #e2e8f0;
+		padding: 16px 18px;
+		border-radius: 8px;
+		overflow-x: auto;
+		line-height: 1.5;
+	}
+	pre code { background: none; padding: 0; }
+	.note {
+		border-left: 4px solid var(--warn-border);
+		background: var(--warn-bg);
+		padding: 12px 16px;
+		border-radius: 0 8px 8px 0;
+		margin: 16px 0;
+	}
+	.tip {
+		border-left: 4px solid var(--ok-border);
+		background: var(--ok-bg);
+		padding: 12px 16px;
+		border-radius: 0 8px 8px 0;
+		margin: 16px 0;
+	}
+	table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+	th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+	th { background: #f1f5f9; }
+	ul { padding-left: 22px; }
+	.muted { color: var(--muted); font-size: .92em; }
+	a { color: var(--brand); }
+	footer { margin-top: 48px; color: var(--muted); font-size: .9em; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+	<header class="hero">
+		<h1>Getting Started with PayPal</h1>
+		<p>Replace any plan's button with your own PayPal "Buy Now" button — Pricing Table Block Pro</p>
+	</header>
+
+	<p>
+		The <strong>Custom Button Code</strong> feature (Pro) lets you replace the standard button
+		("Enroll&nbsp;Now", "Buy&nbsp;Now", etc.) on any pricing column with your own HTML — most
+		commonly a <strong>PayPal hosted payment button</strong>. Each column has its own setting, so
+		one plan can use PayPal while the others keep the standard button.
+	</p>
+
+	<h2>Step 1 — Create your PayPal button</h2>
+	<div class="card step">
+		<div class="step-num">1</div>
+		<div>
+			<p>
+				Log in to your PayPal Business account and open the button generator at
+				<a href="https://www.paypal.com/buttons" target="_blank" rel="noopener">paypal.com/buttons</a>.
+				Choose <strong>Buy Now</strong> (or Add to Cart / Donate), set your item name and price,
+				and click <strong>Copy Code</strong> when PayPal shows you the finished button.
+			</p>
+			<p class="muted">The code PayPal gives you looks something like this:</p>
+<pre><code>&lt;form action="https://www.paypal.com/ncp/payment/YOUR-BUTTON-ID" method="post" target="_blank"&gt;
+  &lt;input type="submit" value="Buy Now" style="…" /&gt;
+  &lt;img src="https://www.paypalobjects.com/images/Debit_Credit_APM.svg" alt="cards" /&gt;
+&lt;/form&gt;</code></pre>
+		</div>
+	</div>
+
+	<h2>Step 2 — Paste it into the Pricing Table</h2>
+	<div class="card step">
+		<div class="step-num">2</div>
+		<div>
+			<p>In the WordPress editor, click your <strong>Pricing Table</strong> block, then open the block settings sidebar (the gear icon, top right).</p>
+			<p>Where to find the setting depends on the style you're using:</p>
+			<table>
+				<tr><th>Style</th><th>Where the setting lives</th></tr>
+				<tr>
+					<td><strong>Default</strong> (Basic / Standard / Ultimate)</td>
+					<td>Click the price column you want to edit, then open the <strong>Add or Remove Prices</strong> panel. The <strong>Use Custom Button Code</strong> toggle is just below the <em>Link</em> field.</td>
+				</tr>
+				<tr>
+					<td><strong>Horizontal, Minimal, Dark, Switchable, Dark&nbsp;Minimalist</strong></td>
+					<td>Open the <strong>Pricing Table Columns</strong> (or <em>Rows</em>) panel, select the column, and find the <strong>Use Custom Button Code</strong> toggle below the button settings.</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<div class="card step">
+		<div class="step-num">3</div>
+		<div>
+			<p>
+				Switch <strong>Use Custom Button Code</strong> on, then paste the code you copied from
+				PayPal into the <strong>Custom Button HTML</strong> box. The PayPal button appears
+				immediately in the editor preview, exactly where the standard button was — and that's
+				also how it will look on your live page. Save/update the page and you're done.
+			</p>
+		</div>
+	</div>
+
+	<h2>How it behaves</h2>
+	<div class="card">
+		<ul>
+			<li><strong>Per column.</strong> Only the column with the toggle switched on shows the PayPal button. Other columns keep their standard button.</li>
+			<li><strong>Replaces the standard button.</strong> While the toggle is on, the <em>Button Text</em> / <em>Button URL</em> settings for that column are not used. Switch the toggle off at any time to bring the standard button back — your old settings are kept.</li>
+			<li><strong>Works with every style</strong> — Default, Horizontal, Minimal, Dark, Switchable, and Dark Minimalist.</li>
+			<li><strong>Safe by design.</strong> For your site's security, <code>&lt;script&gt;</code> tags, iframes, and inline event handlers (like <code>onclick</code>) are removed automatically. PayPal's standard hosted button code needs none of these, so it works as-is.</li>
+		</ul>
+	</div>
+
+	<div class="tip">
+		<strong>Tip:</strong> This works for more than PayPal. Any button that is plain HTML — a Stripe
+		Payment Link (<code>&lt;a href="https://buy.stripe.com/…"&gt;</code>), a Gumroad link, or a
+		classic PayPal <code>_xclick</code> form — can be pasted the same way.
+	</div>
+
+	<div class="note">
+		<strong>Note on PayPal "Smart Buttons":</strong> PayPal also offers JavaScript-SDK "Smart
+		Payment Buttons" that load through a <code>&lt;script&gt;</code> tag. Script tags are stripped
+		for security, so use PayPal's <strong>hosted button</strong> code from
+		<a href="https://www.paypal.com/buttons" target="_blank" rel="noopener">paypal.com/buttons</a>
+		instead — it's the standard copy-paste button code and requires no scripts.
+	</div>
+
+	<h2>Troubleshooting</h2>
+	<div class="card">
+		<table>
+			<tr><th>Problem</th><th>What to check</th></tr>
+			<tr>
+				<td>The button doesn't appear</td>
+				<td>Make sure the <strong>Use Custom Button Code</strong> toggle is on for that specific column, and that the pasted code starts with <code>&lt;form</code> or <code>&lt;a</code>. Code consisting only of a <code>&lt;script&gt;</code> tag will render nothing — see the note above.</td>
+			</tr>
+			<tr>
+				<td>Clicking does nothing in the editor</td>
+				<td>That's intentional — buttons are inactive inside the editor preview so you don't accidentally trigger a payment while designing. View the published page to test the real button.</td>
+			</tr>
+			<tr>
+				<td>The button looks unstyled</td>
+				<td>Paste PayPal's code exactly as copied — the styling is included in the code itself (the <code>style="…"</code> attributes). Re-copy from PayPal if it was pasted through an editor that stripped formatting.</td>
+			</tr>
+			<tr>
+				<td>The setting shows a "Pro" badge and won't switch on</td>
+				<td>Custom Button Code is a Pro feature. Make sure Pricing Table Block Pro is installed and your license is activated under <em>Pricing Table → Account</em>.</td>
+			</tr>
+		</table>
+	</div>
+
+	<h2>Need help?</h2>
+	<p>
+		If anything doesn't work the way you expect, contact us at
+		<a href="https://bplugins.com/support/" target="_blank" rel="noopener">bplugins.com/support</a> —
+		include the page URL and the button code you pasted, and we'll take a look.
+	</p>
+
+	<footer>
+		Pricing Table Block — bPlugins ·
+		<a href="https://bplugins.com" target="_blank" rel="noopener">bplugins.com</a>
+	</footer>
+
+</div>
+</body>
+</html>

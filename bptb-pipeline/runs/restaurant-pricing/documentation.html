@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant &amp; Catering Pricing Block — Documentation | Pricing Table Block Pro</title>
+<style>
+  :root{
+    --gold:#D6B26E; --gold-deep:#B58A3E; --gold-soft:#FBF5E9;
+    --espresso:#1A1614; --espresso2:#211B18; --card:#262019;
+    --cream:#F7F2E9; --burgundy:#6E2B2B;
+    --ink:#26201A; --char:#3A2F25; --graphite:#6B6256; --parchment:#8E826E;
+    --line:#E6DDCD; --canvas:#FAF6EE; --offwhite:#FFFDF8;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Manrope,Helvetica,Arial,sans-serif;
+    color:var(--char); background:#fff; line-height:1.65; margin:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:40px 24px 96px;}
+  .breadcrumb{font-size:13px; color:var(--graphite); margin-bottom:8px;}
+  .breadcrumb a{color:var(--graphite); text-decoration:none;}
+  h1{font-family:"Playfair Display",Georgia,"Times New Roman",serif; font-size:36px; line-height:1.15; color:var(--ink); margin:.2em 0 .15em; font-weight:700; letter-spacing:-0.01em;}
+  .lede{font-size:17px; color:var(--graphite); margin:0 0 8px;}
+  .pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink); background:var(--gold); padding:4px 12px; border-radius:999px; vertical-align:middle;}
+  h2{font-family:"Playfair Display",Georgia,serif; font-size:25px; color:var(--ink); margin:48px 0 12px; padding-top:8px; border-top:1px solid var(--line); font-weight:700; letter-spacing:-0.01em;}
+  h3{font-size:19px; color:var(--ink); margin:30px 0 8px; font-weight:700;}
+  h4{font-size:16px; color:var(--ink); margin:22px 0 6px; font-weight:700;}
+  p{margin:0 0 14px;}
+  ul,ol{margin:0 0 16px; padding-left:22px;}
+  li{margin:5px 0;}
+  code{background:var(--gold-soft); color:var(--gold-deep); padding:1px 6px; border-radius:5px; font-size:.9em;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+  a{color:var(--gold-deep);}
+  table{border-collapse:collapse; width:100%; margin:16px 0 24px; font-size:14.5px;}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top;}
+  th{background:var(--canvas); color:var(--ink); font-weight:700;}
+  td code{white-space:nowrap;}
+  .toc{background:var(--canvas); border:1px solid var(--line); border-radius:12px; padding:18px 22px 18px 40px; margin:28px 0;}
+  .toc h2{border:0; margin:0 0 8px; padding:0; font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--graphite); font-family:inherit;}
+  .toc ol{margin:0; padding-left:18px;}
+  .toc a{text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+  .note,.tip,.pro{border-radius:10px; padding:14px 18px; margin:18px 0; font-size:14.5px;}
+  .note{background:#FFFBEB; border:1px solid #FDE68A;}
+  .tip{background:var(--gold-soft); border:1px solid #E7D9B4;}
+  .pro{background:#FAF8F3; border:1px solid #E0D6BF;}
+  .note strong,.tip strong,.pro strong{color:var(--ink);}
+  .shot{background:var(--offwhite); border:1px dashed #B7AE9F; border-radius:10px; padding:22px; margin:18px 0; text-align:center;
+    color:var(--graphite); font-size:14px;}
+  .shot .cap{display:block; margin-top:6px; font-style:italic; font-size:13px;}
+  .swatch{display:inline-block; width:12px; height:12px; border-radius:3px; border:1px solid rgba(0,0,0,.12); vertical-align:middle; margin-right:5px;}
+  footer{margin-top:64px; padding-top:20px; border-top:1px solid var(--line); font-size:13px; color:var(--graphite);}
+  .docnav{display:flex; justify-content:space-between; gap:16px; margin-top:36px; font-size:14px;}
+  .docnav a{text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="breadcrumb"><a href="https://bplugins.com/">Home</a> &rsaquo; <a href="https://bplugins.com/docs/">Docs</a> &rsaquo; Pricing Table &rsaquo; Restaurant &amp; Catering Pricing</div>
+
+  <h1>Restaurant &amp; Catering Pricing <span class="pill">Pro</span></h1>
+  <p class="lede">Welcome to the official documentation for the <strong>Restaurant &amp; Catering Pricing</strong> block — the restaurant- and catering-styled pricing table from <em>Pricing Table Block Pro</em>.</p>
+  <p>This guide walks you through every part of the block with suggested screenshots and tips straight from the plugin authors. Restaurant &amp; Catering Pricing drops a moody, "fine-dining dark-mode" catering table onto any page &mdash; a deep espresso canvas, dark plum-charcoal plan cards, a warm champagne-gold accent, a single warm-cream "Chef&rsquo;s Choice" featured card with a burgundy badge, a Buffet &harr; Plated service toggle, menu &amp; service checklists, and "Reserve"/"Request a Quote"-style call-to-action buttons. It ships finished and on-brand the moment you insert it, and you can fine-tune every detail afterwards.</p>
+
+  <nav class="toc">
+    <h2>Table of contents</h2>
+    <ol>
+      <li><a href="#intro">What is the Restaurant &amp; Catering Pricing block?</a></li>
+      <li><a href="#add">How to add the block</a></li>
+      <li><a href="#defaults">The fine-dining look out of the box</a></li>
+      <li><a href="#content">Content settings (General tab)</a></li>
+      <li><a href="#general">General settings &amp; layout</a></li>
+      <li><a href="#style">Style settings</a></li>
+      <li><a href="#toggle">The service-style toggle (Buffet &harr; Plated)</a></li>
+      <li><a href="#variations">Block style variations</a></li>
+      <li><a href="#pro">Pro vs Free</a></li>
+      <li><a href="#faq">Tips, FAQ &amp; troubleshooting</a></li>
+      <li><a href="#related">Related links</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="intro">1. What is the Restaurant &amp; Catering Pricing block?</h2>
+  <p>Restaurant &amp; Catering Pricing is a ready-to-use pricing table designed for food businesses that sell tiered <strong>per-guest catering and private-dining packages</strong> &mdash; caterers, private chefs, banquet and buffet services, wedding and corporate event catering, and upscale restaurants that quote menus by the head. Instead of a self-serve checkout, it frames each tier as a per-guest package and routes diners to a sales conversation ("Request a Quote", "Reserve This Menu", "Book a Tasting").</p>
+  <p>It is an <strong>industry-styled variant of the core Pricing Table block</strong>: it shares the exact same content model, settings, and deep styling engine, but ships with restaurant-tuned design defaults and sample catering packages so it looks finished instantly. The look is deliberately <em>moody and appetizing</em> &mdash; a dim, candle-lit "fine-dining dark-mode" feel with glowing gold accents and one bright cream "plated" card &mdash; rather than the lighter, color-forward look of the other variants. (It is, in fact, the visual inverse of the Agency Pricing block: a dark canvas with a light featured card, rather than a light canvas with a dark featured card.)</p>
+  <p>Who it&rsquo;s for:</p>
+  <ul>
+    <li>Caterers and private chefs who present good / better / best per-guest packages (e.g. The Social / The Signature / The Grand).</li>
+    <li>Event-food and banquet services that list menu courses and service level (buffet vs. plated, on-site servers, wine pairing) rather than software feature specs.</li>
+    <li>Anyone who wants a warm, premium "fine-dining" pricing layout with a service-style toggle and a clearly recommended menu.</li>
+  </ul>
+  <p>Out of the box you get three plan columns, a centered Buffet &harr; Plated toggle, single-column menu/service checklists with gold check icons, full-width call-to-action buttons, and a lifted warm-cream featured card with a burgundy "CHEF&rsquo;S CHOICE" badge &mdash; all fully responsive (3 columns on desktop, 2 on tablet, 1 on mobile).</p>
+
+  <div class="shot">[screenshot: the Restaurant &amp; Catering Pricing block on the front end]
+    <span class="cap">Capture the rendered block on the deep espresso gradient canvas: Buffet toggle active, two dark plum-charcoal cards (The Social and The Grand) flanking the warm-cream "The Signature" card, which is lifted, has a 2px champagne-gold border, a burgundy "CHEF&rsquo;S CHOICE" badge, and a solid-gold "Reserve This Menu" button.</span>
+  </div>
+
+  <h2 id="add">2. How to add the block</h2>
+  <ol>
+    <li>Open the page or post where you want the pricing table in the WordPress block editor.</li>
+    <li>Click the <strong>+</strong> (block inserter) button.</li>
+    <li>Search for <strong>"Restaurant"</strong> or <strong>"Catering"</strong> (or "pricing", "menu", "event", "fine dining", "packages", "billing toggle").</li>
+    <li>Click the <strong>Restaurant &amp; Catering Pricing</strong> result (a serving-cloche icon) to insert it. The block appears immediately with its sample catering packages and fine-dining styling already applied.</li>
+  </ol>
+  <div class="pro"><strong>This is a Pro block.</strong> Restaurant &amp; Catering Pricing only appears in the inserter when <em>Pricing Table Block Pro</em> is installed with an active license. On free installs you will see only the core <strong>Pricing Table</strong> block. (See <a href="#pro">Pro vs Free</a> below.)</div>
+
+  <div class="shot">[screenshot: block inserter showing the Restaurant &amp; Catering Pricing result]
+    <span class="cap">Capture the inserter search panel with "Restaurant" typed and the block result with its serving-cloche icon highlighted.</span>
+  </div>
+
+  <p>Once inserted, select the block to reveal its settings in the right-hand sidebar (the Inspector), organised into a <strong>General</strong> tab and a <strong>Style</strong> tab. The block defaults to wide alignment; you can switch to full-width from the toolbar if you want the table to span the content area edge to edge.</p>
+
+  <h2 id="defaults">3. The fine-dining look out of the box</h2>
+  <p>Everything below is configurable, but here is what ships by default so you understand the starting point before you change anything.</p>
+
+  <h3>Sample catering packages</h3>
+  <table>
+    <thead><tr><th>Package</th><th>Buffet</th><th>Plated</th><th>Button</th><th>Featured</th></tr></thead>
+    <tbody>
+      <tr><td><strong>The Social</strong></td><td>$32 / guest</td><td>$46 / guest</td><td>Request a Quote</td><td>&mdash;</td></tr>
+      <tr><td><strong>The Signature</strong></td><td>$58 / guest</td><td>$74 / guest</td><td>Reserve This Menu</td><td>CHEF&rsquo;S CHOICE</td></tr>
+      <tr><td><strong>The Grand</strong></td><td>$89 / guest</td><td>$118 / guest</td><td>Book a Tasting</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+  <p>Each package has a short positioning description and a menu/service checklist. The included rows show a gold check in a soft gold-tint chip; not-yet-included rows show a muted, dim-parchment style so diners can see what the next tier up adds (The Social has 2 excluded rows, The Signature 1, The Grand none). The currency is <code>$</code> and the period reads <code>/ guest</code> to reinforce the per-head pricing model. Sample menu rows include items such as "Two seasonal mains", "Dedicated on-site servers", "Plated table service", "Sommelier wine pairing", and "Event styling &amp; linens".</p>
+  <p>The sample prices are illustrative placeholders grounded in typical 2026 catering ranges &mdash; replace them with your own.</p>
+
+  <h3>Service-style cycles (the Buffet &harr; Plated toggle)</h3>
+  <ul>
+    <li><strong>Buffet</strong> &mdash; enabled, set as the default cycle (internally the <code>monthly</code> cycle, relabelled).</li>
+    <li><strong>Plated</strong> &mdash; enabled (internally the <code>annual</code> cycle, relabelled), with a gold-tint "Chef Plated" chip and the higher per-guest prices for full plated service.</li>
+    <li><strong>Lifetime</strong> &mdash; disabled by default (you can switch it on and relabel it if you want a third service tier on the toggle).</li>
+  </ul>
+  <div class="note"><strong>Note:</strong> The toggle reuses the base block&rsquo;s three underlying cycle keys (<code>monthly</code>, <code>annual</code>, <code>lifetime</code>). Restaurant &amp; Catering Pricing simply relabels them as "Buffet" and "Plated" &mdash; the keys themselves do not change, so all prices and styling map cleanly onto the shared engine.</div>
+
+  <h3>Design defaults</h3>
+  <table>
+    <thead><tr><th>Element</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td>Display typography</td><td>Playfair Display (a high-contrast editorial serif) for plan names and price amounts, with a system-serif fallback (Georgia / Times) if Google Fonts are unavailable</td></tr>
+      <tr><td>Body typography</td><td>Manrope (a clean geometric sans) for descriptions, features, period labels, the toggle, and buttons</td></tr>
+      <tr><td>Section canvas</td><td>Deep espresso gradient <span class="swatch" style="background:#1A1614"></span><code>#1A1614</code> &rarr; <span class="swatch" style="background:#211B18"></span><code>#211B18</code> (a warm near-black, not a cool slate) for a candle-lit, fine-dining feel</td></tr>
+      <tr><td>Standard card</td><td><span class="swatch" style="background:#262019"></span>Dark plum-charcoal <code>#262019</code>, a faint champagne-gold hairline border <code>rgba(214,178,110,0.18)</code>, 14px radius, a subtle dark-on-dark lift, roomy 38px padding</td></tr>
+      <tr><td>Featured (The Signature) card</td><td>Warm-cream <span class="swatch" style="background:#F7F2E9"></span><code>#F7F2E9</code> &mdash; the single bright "plated dish under the light" &mdash; with a 2px champagne-gold <span class="swatch" style="background:#D6B26E"></span><code>#D6B26E</code> border, 16px radius, a soft warm elevation shadow, and a slight vertical lift</td></tr>
+      <tr><td>"CHEF&rsquo;S CHOICE" badge</td><td>Burgundy <span class="swatch" style="background:#6E2B2B"></span><code>#6E2B2B</code> pill, cream uppercase text, anchored to the top of the featured card</td></tr>
+      <tr><td>Text on standard cards</td><td>Warm off-white headings <span class="swatch" style="background:#F1E9DC"></span><code>#F1E9DC</code>, muted parchment body <span class="swatch" style="background:#C7BCA9"></span><code>#C7BCA9</code></td></tr>
+      <tr><td>Text on the cream card</td><td>Espresso headings/price <span class="swatch" style="background:#26201A"></span><code>#26201A</code>, warm-taupe body <span class="swatch" style="background:#5E5246"></span><code>#5E5246</code></td></tr>
+      <tr><td>Standard CTAs</td><td>Gold-outline button (transparent fill, gold border &amp; text) that <em>fills gold</em> on hover with espresso text</td></tr>
+      <tr><td>Featured CTA</td><td>Solid champagne-gold <code>#D6B26E</code> button with espresso text, shifting to burgundy <code>#6E2B2B</code> with cream text on hover</td></tr>
+      <tr><td>Feature checks</td><td>Gold <code>#D6B26E</code> included, in a soft gold-tint chip; dim-parchment <span class="swatch" style="background:#8E826E"></span><code>#8E826E</code> excluded (never harsh red)</td></tr>
+      <tr><td>"Chef Plated" chip</td><td>Gold-tint chip beside the toggle when Plated is active</td></tr>
+      <tr><td>Active toggle segment</td><td>Gold fill / espresso text; inactive segment is parchment on a faint gold track</td></tr>
+      <tr><td>Feature list</td><td>Single column (one item per row) for a scannable menu feel</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip"><strong>Why a serif?</strong> The serif-plus-sans pairing (Playfair Display headings + Manrope body) is the canonical "old-meets-new" fine-dining combination &mdash; it makes the table read as an intentional, upscale menu rather than a bargain grid. If your site blocks Google Fonts, the block falls back to your system serif (Georgia / Times) and still reads premium thanks to the weight and letter-spacing settings; no external font is bundled with the plugin.</div>
+
+  <h2 id="content">4. Content settings (General tab)</h2>
+  <p>Select the block and open the <strong>General</strong> tab in the Inspector. This is where you edit the service cycles, packages, and features. You can also edit plan names, prices, descriptions, and button labels directly inside the block on the canvas.</p>
+
+  <h3>Choose Style</h3>
+  <p>At the top of the General tab is a <strong>Choose Style</strong> dropdown that selects the table layout/theme. Restaurant &amp; Catering Pricing ships on the <strong>Switchable</strong> layout (the cards + service-style-toggle pattern) &mdash; this is what gives the fine-dining look and makes the Buffet/Plated toggle visible on insert.</p>
+  <div class="note"><strong>Heads up:</strong> Switching this dropdown to a different layout resets the block&rsquo;s settings to that layout&rsquo;s defaults, which drops the restaurant palette and sample packages. Leave it on the default Switchable layout to keep the fine-dining design. (Your saved data is restored on page reload if you switch back &mdash; but the cleanest path is simply to leave it untouched.)</div>
+
+  <h3>Plan Settings (service-style cycles)</h3>
+  <p>The <strong>Plan Settings</strong> panel controls the cycles shown on the toggle above the cards. Each cycle has a toggle and, when enabled, the following options:</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Cycle toggle (Buffet / Plated / Lifetime)</td><td>Enables or disables that cycle. At least one cycle must stay enabled. By default Buffet and Plated are on, Lifetime is off.</td></tr>
+      <tr><td>Toggle Name</td><td>The label text shown on the toggle segment (e.g. rename "Plated" to "Plated Service").</td></tr>
+      <tr><td>Default cycle</td><td>The cycle shown when the page first loads (Buffet by default).</td></tr>
+      <tr><td>Discount for &lt;cycle&gt;</td><td>Shows a chip on that cycle. Available when more than one cycle is enabled.</td></tr>
+      <tr><td>Discount Text</td><td>The chip text, e.g. <code>Chef Plated</code>.</td></tr>
+    </tbody>
+  </table>
+  <p>Per-plan prices for each enabled cycle (the Buffet / Plated amount and its period label) are edited in the plan repeater below.</p>
+
+  <div class="shot">[screenshot: General tab &gt; Plan Settings panel]
+    <span class="cap">Capture the expanded Plan Settings panel showing the Buffet / Plated / Lifetime toggles, the Toggle Name field, and the Discount toggle + Discount Text field ("Chef Plated") for Plated.</span>
+  </div>
+
+  <h3>Pricing Table Columns (the package editor)</h3>
+  <p>The <strong>Pricing Table Columns</strong> panel is the repeater that holds your menu cards. Use it to add, remove, duplicate, and reorder packages (drag to sort). Open any package to edit its fields:</p>
+  <table>
+    <thead><tr><th>Field</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Popular Name</strong></td><td>Shown only for the featured package &mdash; the badge text (default <code>CHEF&rsquo;S CHOICE</code>).</td></tr>
+      <tr><td><strong>Name</strong></td><td>The package title (e.g. The Social, The Signature, The Grand).</td></tr>
+      <tr><td><strong>Name Icon</strong></td><td>An optional line icon shown next to the plan name (defaults: serving cloche, crossed fork &amp; knife, chef&rsquo;s hat). You can toggle it off or replace it.</td></tr>
+      <tr><td><strong>Currency</strong></td><td>The currency symbol shown before the amount (default <code>$</code>).</td></tr>
+      <tr><td><strong>Price</strong> &amp; per-cycle amounts</td><td>The amount shown for each enabled cycle (Buffet / Plated), plus each cycle&rsquo;s period label (default "guest").</td></tr>
+      <tr><td><strong>Period</strong></td><td>The period text shown next to the price (default <code>guest</code>, rendered as "/ guest").</td></tr>
+      <tr><td><strong>Description</strong></td><td>A short positioning line under the price (e.g. "Our most-booked menu &mdash; elevated dishes with full table service.").</td></tr>
+      <tr><td><strong>Features</strong> (menu &amp; service items)</td><td>The checklist. Each row has an include/exclude toggle (gold check vs. dim-parchment) and a label describing a menu course or service. Add or remove rows freely. The panel also lets you set the Icon Color and UnCheck Icon Color and replace each row&rsquo;s icon.</td></tr>
+      <tr><td><strong>Button Icon</strong></td><td>Optional trailing icon on the CTA (a right-arrow by default).</td></tr>
+      <tr><td><strong>Button Text</strong></td><td>The CTA label (e.g. "Request a Quote", "Reserve This Menu", "Book a Tasting").</td></tr>
+      <tr><td><strong>Button URL</strong></td><td>The CTA destination &mdash; point this at your booking/quote-request or contact page.</td></tr>
+      <tr><td><strong>Open In New Tab</strong></td><td>Opens the CTA link in a new browser tab.</td></tr>
+      <tr><td><strong>Featured</strong></td><td>Marks the package as "CHEF&rsquo;S CHOICE". Exactly one package is featured at a time &mdash; marking a new one moves the highlight (and the warm-cream lifted treatment) to it.</td></tr>
+      <tr><td><strong>Custom style (per package)</strong></td><td>Optional per-card colour overrides for background, name, price, period, description, features, check/uncheck, and button (including hover) &mdash; useful when one menu needs a unique look.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="shot">[screenshot: General tab &gt; Pricing Table Columns panel, the Signature package expanded]
+    <span class="cap">Capture the package repeater with "The Signature" open, showing Popular Name, Name, Name Icon, Currency, Price, Period, the features checklist with check/uncheck toggles, Button Text, Button URL, and the Featured control.</span>
+  </div>
+
+  <div class="tip"><strong>Tip:</strong> Keep one package featured to steer diners toward your recommended menu. The Signature is featured by default. Write feature rows as courses/service outcomes ("Five chef sides &amp; salads", "Dedicated on-site servers") rather than technical specs, and use the exclude toggle on a higher-tier item to nudge upgrades.</div>
+
+  <h2 id="general">5. General settings &amp; layout</h2>
+  <h3>Layout Settings</h3>
+  <p>Still in the General tab, the <strong>Layout Settings</strong> panel controls how the columns are arranged. These settings are responsive &mdash; use the device switcher (desktop / tablet / mobile) at the top of each control to set a different value per breakpoint.</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Width</strong></td><td>Optional fixed/max width per device.</td><td>Auto</td></tr>
+      <tr><td><strong>Columns</strong></td><td>Number of package columns per device (range 1&ndash;4).</td><td>Desktop 3 &middot; Tablet 2 &middot; Mobile 1</td></tr>
+      <tr><td><strong>Columns Gap</strong></td><td>Horizontal space between columns.</td><td>30px (desktop) &middot; 22px (tablet) &middot; 16px (mobile)</td></tr>
+      <tr><td><strong>Row Gap</strong></td><td>Vertical space between rows of cards when they wrap.</td><td>22px (desktop)</td></tr>
+    </tbody>
+  </table>
+  <p>The generous column gap reinforces the upscale, whitespace-forward feel. The responsive defaults mean the table automatically stacks to a single column on phones, where the featured-card vertical lift is removed so the stacked cards line up cleanly.</p>
+
+  <div class="shot">[screenshot: General tab &gt; Layout Settings with the device switcher]
+    <span class="cap">Capture the Layout Settings panel showing the Columns range slider, Columns Gap and Row Gap fields, with the desktop/tablet/mobile device tabs.</span>
+  </div>
+
+  <h2 id="style">6. Style settings</h2>
+  <p>Open the <strong>Style</strong> tab in the Inspector to control colours, typography, spacing, borders, and shadows. The controls are grouped into the panels below. Every typography and spacing control is responsive via the device switcher.</p>
+
+  <h3>Plan Toggle Styles</h3>
+  <p>Styles the Buffet/Plated service-style toggle.</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Background Color</td><td>The toggle track (the pill behind the segments). Default faint gold-tint <code>rgba(214,178,110,0.06)</code>.</td></tr>
+      <tr><td>Active Background Color</td><td>Fill of the selected segment (default gold <code>#D6B26E</code>).</td></tr>
+      <tr><td>Active Text Typography / Color</td><td>Font and colour of the selected segment&rsquo;s label (default espresso <code>#1A1614</code>).</td></tr>
+      <tr><td>Active Button Shadow</td><td>Shadow behind the active segment (a soft gold glow by default).</td></tr>
+      <tr><td>Inactive Background Color</td><td>Fill of the unselected segment(s).</td></tr>
+      <tr><td>Inactive Text Typography / Color</td><td>Font and colour of unselected segment labels (default parchment <code>#C7BCA9</code>).</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Discount Style (nested)</h4>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Discount Typography</td><td>Font of the chip text (uppercase, tracked, by default).</td></tr>
+      <tr><td>Discount Color</td><td>The chip colour/background (the gold-tint "Chef Plated" chip).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="shot">[screenshot: Style tab &gt; Plan Toggle Styles + Discount Style panels]
+    <span class="cap">Capture the Plan Toggle Styles panel expanded with the nested Discount Style panel showing the chip typography and colour controls.</span>
+  </div>
+
+  <h3>Pricing Table Column (standard cards)</h3>
+  <p>Styles every non-featured package card. Controls include:</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Background Color</td><td>Card background (default dark plum-charcoal <code>#262019</code>).</td></tr>
+      <tr><td>Radius</td><td>Card corner rounding (default 14px).</td></tr>
+      <tr><td>Title Color / Typography</td><td>Package name colour and font (default off-white <code>#F1E9DC</code>, Playfair Display serif), plus the name-icon size and colour (default gold <code>#D6B26E</code>).</td></tr>
+      <tr><td>Price Color / Typography</td><td>Amount colour and font (large Playfair Display serif by default), plus the currency typography.</td></tr>
+      <tr><td>Margin</td><td>Spacing around the price/period block.</td></tr>
+      <tr><td>Period Gap / Color / Typography</td><td>The "/ guest" period label spacing, colour (default gold), and font.</td></tr>
+      <tr><td>Description Color / Typography / Margin</td><td>The positioning line under the price (default parchment <code>#C7BCA9</code>).</td></tr>
+      <tr><td>Features</td><td>Text colour and typography, check icon colour (gold) and width, uncheck icon colour (dim parchment <code>#8E826E</code>) and height, the gold-tint icon chip, the icon-to-label gap, and the spacing between list rows.</td></tr>
+      <tr><td>Card / Feature Padding</td><td>Inner spacing of the card and the feature list.</td></tr>
+      <tr><td>Border &amp; Shadow</td><td>The faint gold hairline border and the soft dark card shadow.</td></tr>
+      <tr><td>Button Padding</td><td>Inner spacing of the CTA button.</td></tr>
+      <tr><td>Button Bg Color / Bg Hover Color</td><td>CTA background and its hover colour (default transparent fill &rarr; gold fill).</td></tr>
+      <tr><td>Button Text / Hover Text Color</td><td>CTA label colour and its hover colour (default gold text &rarr; espresso on the gold-fill hover).</td></tr>
+      <tr><td>Button Border</td><td>CTA border width, style, colour, sides, and radius (default gold outline, 10px radius).</td></tr>
+      <tr><td>Button Shadow</td><td>CTA drop shadow.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Popular Pricing Table Column (featured card)</h3>
+  <p>A parallel set of controls that style <em>only</em> the featured ("CHEF&rsquo;S CHOICE") package, so it can stand apart from the standard cards. These mirror the standard-card controls &mdash; background, gradient/fill, border, radius, shadow, padding, the title / price / period / description typography and colours, the feature list, and a dedicated featured button (background, hover, text, icon, border, radius, padding, shadow). This is how the default featured card gets its warm-cream fill, 2px gold border, elevation, espresso/taupe text, gold check icons, and solid-gold &rarr; burgundy CTA.</p>
+
+  <div class="shot">[screenshot: Style tab &gt; Pricing Table Column and Popular Pricing Table Column panels]
+    <span class="cap">Capture both card-style panels in the Style tab, expanded enough to show the background, border, typography, feature, and button controls &mdash; note the dark fill on the standard panel and the warm-cream fill + gold accents on the Popular panel.</span>
+  </div>
+
+  <h3>"CHEF&rsquo;S CHOICE" badge styling</h3>
+  <p>The featured-package badge text (default <code>CHEF&rsquo;S CHOICE</code>) and its styling &mdash; typography, background colour (burgundy <code>#6E2B2B</code>), text colour (cream <code>#F7F2E9</code>), corner radius, padding, and margin &mdash; are part of the block&rsquo;s options. You can change the badge wording (set the <strong>Popular Name</strong> field on the featured package) and restyle the burgundy pill to match your brand.</p>
+
+  <h2 id="toggle">7. The service-style toggle (interaction)</h2>
+  <p>The headline interaction in Restaurant &amp; Catering Pricing is the <strong>Buffet &harr; Plated toggle</strong>. On the front end, clicking a segment swaps every package&rsquo;s price between its Buffet and Plated amounts and updates the period label &mdash; all instantly, with no page reload.</p>
+  <p>To set it up:</p>
+  <ol>
+    <li>In <strong>General &rsaquo; Plan Settings</strong>, enable the cycles you want (Buffet and Plated are on by default; enable Lifetime only if you offer a third service tier).</li>
+    <li>Pick which cycle is the default (the one shown when the page first loads &mdash; Buffet by default).</li>
+    <li>For each package in <strong>Pricing Table Columns</strong>, set the price for each enabled cycle (the Plated amount is typically higher, reflecting full plated service).</li>
+    <li>Turn on <strong>Discount</strong> for the cycle you want to flag (e.g. Plated) and set the <strong>Discount Text</strong> (e.g. "Chef Plated").</li>
+  </ol>
+  <p>With the defaults, clicking Plated swaps the prices $32&rarr;$46, $58&rarr;$74, and $89&rarr;$118 per guest. The CTA hover states (gold-outline &rarr; gold-fill on standard cards, solid-gold &rarr; burgundy on the cream card) are configured under the Style tab&rsquo;s button controls described above.</p>
+
+  <div class="shot">[screenshot: front-end toggle in the Plated state]
+    <span class="cap">Capture the rendered block with the Plated segment active, the gold "Chef Plated" chip visible, and The Signature card showing the $74 / guest Plated price.</span>
+  </div>
+
+  <h2 id="variations">8. Block style variations</h2>
+  <p>Like the core Pricing Table, Restaurant &amp; Catering Pricing registers three block style variations you can pick from the editor&rsquo;s <strong>Styles</strong> panel:</p>
+  <ul>
+    <li><strong>Basic</strong> (default)</li>
+    <li><strong>Standard</strong></li>
+    <li><strong>Ultimate</strong></li>
+  </ul>
+  <p>The fine-dining design is baked in as the block&rsquo;s default attributes, so you do <em>not</em> need to apply a variation to get the moody dark-mode look &mdash; it is already applied on insert. The variations are available for parity with the base block.</p>
+
+  <h2 id="pro">9. Pro vs Free</h2>
+  <div class="pro"><strong>Restaurant &amp; Catering Pricing is a Pro-only block.</strong> It requires an active <em>Pricing Table Block Pro</em> license to register and appear in the inserter.</div>
+  <table>
+    <thead><tr><th></th><th>Free</th><th>Pro</th></tr></thead>
+    <tbody>
+      <tr><td>Core Pricing Table block</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Restaurant &amp; Catering Pricing block in the inserter</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Service-style toggle, featured package, feature lists</td><td>&mdash;</td><td>Yes</td></tr>
+      <tr><td>Deep style controls (typography, colours, borders, shadows, spacing, per-package overrides)</td><td>&mdash;</td><td>Yes, all unlocked</td></tr>
+    </tbody>
+  </table>
+  <p>If you do not have an active Pro license, the Restaurant &amp; Catering Pricing block will not appear in the editor; it can still be seen (locked) on the plugin&rsquo;s Blocks dashboard. Site administrators can also disable individual Pro blocks from that dashboard, in which case Restaurant &amp; Catering Pricing will not register even with Pro active.</p>
+
+  <h2 id="faq">10. Tips, FAQ &amp; troubleshooting</h2>
+
+  <h4>The block isn&rsquo;t in my inserter — where is it?</h4>
+  <p>Restaurant &amp; Catering Pricing is Pro-only. Confirm that Pricing Table Block Pro is installed and your license is active, and that the block hasn&rsquo;t been disabled on the plugin&rsquo;s Blocks dashboard.</p>
+
+  <h4>My toggle or cards disappeared after I changed "Choose Style".</h4>
+  <p>Changing the layout in the <strong>Choose Style</strong> dropdown switches to a different table theme and resets its settings. Switch it back to the default Switchable layout to restore the restaurant cards and toggle. Reloading the page also restores previously saved settings.</p>
+
+  <h4>The plan names and prices look like a plain sans-serif, not the elegant serif in the screenshots.</h4>
+  <p>The display serif is Playfair Display, loaded via Google Fonts. If your site blocks external fonts (or a privacy plugin disables Google Fonts), the block falls back to your system serif (Georgia / Times). The layout still reads premium because of the weight and letter-spacing settings; if you need the exact look, allow the Google Fonts request or pick another serif from the typography control on the name and price fields.</p>
+
+  <h4>The "CHEF&rsquo;S CHOICE" badge shows a strange code like <code>&amp;#039;</code> instead of an apostrophe.</h4>
+  <p>It shouldn&rsquo;t &mdash; the badge text is stored as a normal apostrophe and rendered by the block&rsquo;s front-end script. If you see an HTML entity, you most likely typed it manually into the <strong>Popular Name</strong> field; retype the badge label using a plain apostrophe.</p>
+
+  <h4>How do I change which package is "CHEF&rsquo;S CHOICE"?</h4>
+  <p>Open the package you want in <strong>Pricing Table Columns</strong> and mark it as <strong>Featured</strong>. Only one package can be featured at a time, so the warm-cream lifted highlight automatically moves off the previous package.</p>
+
+  <h4>How do I add a fourth (or more) package?</h4>
+  <p>Use the <strong>Add New Price</strong> / add-item button in the Pricing Table Columns panel. Then increase the <strong>Columns</strong> count under Layout Settings so all cards fit in one row on desktop.</p>
+
+  <h4>How do I change the prices shown for Plated vs Buffet?</h4>
+  <p>Each package stores a separate amount for every enabled cycle. Edit them in the package&rsquo;s fields; the front-end toggle swaps between them automatically.</p>
+
+  <h4>Can I relabel the Buffet/Plated toggle?</h4>
+  <p>Yes. In <strong>General &rsaquo; Plan Settings</strong>, edit each cycle&rsquo;s <strong>Toggle Name</strong> (for example "Family-Style" and "Plated", or "Standard" and "Premium Menu"). The underlying cycle keys stay the same, so your prices follow the relabelled toggle.</p>
+
+  <h4>Can I match the table to my brand colour?</h4>
+  <p>Yes. Replace the gold accents in the Style tab: the active toggle background, the featured card border, the feature check colour, the standard CTA outline, and the featured button background. The dark canvas and cream featured card live in the standard and Popular Pricing Table Column panels. For one-off packages, use the per-package custom-style overrides in the package editor.</p>
+
+  <h4>The CTAs go to "#" — how do I link them to my booking page?</h4>
+  <p>Each CTA defaults to a placeholder link. Open each package in <strong>Pricing Table Columns</strong> and set <strong>Button URL</strong> to your quote-request, reservation, or contact page; enable <strong>Open In New Tab</strong> if you prefer.</p>
+
+  <h4>Will it look right on mobile?</h4>
+  <p>Yes. The table is responsive (3 / 2 / 1 columns by default) and the featured-package lift is removed on small screens so the stacked cards stay tidy. Use the device switcher on each control to fine-tune per breakpoint.</p>
+
+  <div class="tip"><strong>Tip:</strong> Keep CTA labels conversation-oriented and distinct per tier &mdash; e.g. "Request a Quote" (entry), "Reserve This Menu" (recommended), and "Book a Tasting" (top tier). The defaults already follow this pattern, which suits a catering enquiry flow better than a self-serve "Buy now".</div>
+
+  <h2 id="related">11. Related links</h2>
+  <ul>
+    <li><a href="https://bplugins.com/docs/">bPlugins Documentation</a></li>
+    <li><a href="https://bplugins.com/products/pricing-table-block/">Pricing Table Block product page</a></li>
+    <li>Core <strong>Pricing Table</strong> block documentation (Restaurant &amp; Catering Pricing shares its content model and controls)</li>
+    <li><a href="https://bplugins.com/support/">bPlugins Support</a></li>
+  </ul>
+
+  <div class="docnav">
+    <a href="#">&larr; Wellness Pricing</a>
+    <a href="#">Pricing Table &rarr;</a>
+  </div>
+
+  <footer>
+    <p>Restaurant &amp; Catering Pricing is part of <strong>Pricing Table Block Pro</strong> (block name <code>bptb/restaurant-pricing</code>, plugin v2.13.0). It is an industry-styled variant of the core Pricing Table block and shares its full feature set; only the design defaults and sample packages differ.</p>
+    <p>Was this article helpful? For questions the docs don&rsquo;t cover, reach out to the bPlugins support team.</p>
+  </footer>
+
+</div>
+</body>
+</html>

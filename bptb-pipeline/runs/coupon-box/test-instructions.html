@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Test Guide — Coupon Box Block (bptb/coupon-box)</title>
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --accent:#6366f1; --line:#e2e8f0; --bg:#f8fafc; --pass:#10b981; --warn:#f59e0b; }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:32px 16px; line-height:1.55; }
+  main { max-width:960px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:16px; padding:40px 48px; box-shadow:0 4px 24px rgba(99,102,241,.08); }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:36px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--accent); }
+  h3 { font-size:15px; margin:20px 0 8px; }
+  p { margin:8px 0; }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:8px; }
+  .meta strong { color:var(--ink); }
+  .pill { display:inline-block; background:#eef2ff; color:var(--accent); border:1px solid #c7d2fe; border-radius:999px; padding:2px 10px; font-size:12px; font-weight:700; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:12px 0; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--bg); font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  td.num { width:34px; text-align:center; font-weight:700; color:var(--accent); }
+  td.chk { width:60px; text-align:center; font-size:18px; }
+  code { background:#eef2ff; border:1px solid #e0e7ff; border-radius:4px; padding:1px 5px; font-size:13px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .note { background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 14px; font-size:13.5px; margin:10px 0; }
+  .tip { background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; padding:10px 14px; font-size:13.5px; margin:10px 0; }
+  ol.steps { margin:6px 0; padding-left:20px; }
+  ol.steps li { margin:4px 0; }
+  .signoff { border:2px dashed var(--accent); border-radius:12px; padding:20px 24px; margin-top:28px; background:#fafaff; }
+  .signoff .line { display:inline-block; border-bottom:1px solid var(--ink); min-width:220px; height:18px; vertical-align:bottom; margin-left:8px; }
+  .signoff label { font-weight:600; margin-right:24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Manual Test Guide — Coupon Box Block</h1>
+  <p class="meta">
+    Block: <strong>Coupon Box</strong> (<code>bptb/coupon-box</code>) <span class="pill">Pro only</span><br>
+    Plugin: <strong>Pricing Table Block Pro (b-pricing-table) v2.5.0</strong> ·
+    Date: <strong>2026-06-12</strong> ·
+    Local site: <strong>http://localhost:8882/</strong> (admin user: <code>admin</code>; password from <code>studio site status</code>)
+  </p>
+
+  <h2>1. Setup</h2>
+  <ol class="steps">
+    <li>Confirm the site is running: open <code>http://localhost:8882/wp-admin/</code> (or run <code>studio site start --skip-browser</code> first).</li>
+    <li>Log in and confirm the <strong>Pricing Table</strong> menu appears in the admin sidebar (premium build active).</li>
+    <li>Create a new Page: <em>Pages → Add New Page</em>. Title it &ldquo;Coupon Box QA&rdquo;.</li>
+    <li>Open the block inserter (<kbd>+</kbd> top-left), search for <strong>&ldquo;Coupon Box&rdquo;</strong>. It shows an indigo ticket icon. <em>Note: this block is Pro-only — it only appears when a premium license is active.</em></li>
+    <li>Insert the block. With <strong>zero configuration</strong> you should immediately see the polished default: a ticket card with a purple gradient left stub reading &ldquo;25% OFF / Limited time&rdquo;, dashed perforation line with two punched notches, a &ldquo;Verified&rdquo; badge, the title &ldquo;Spring Sale — 25% off all annual plans&rdquo;, a dashed <code>SPRING25</code> code chip with a Copy button, a &ldquo;Redeem at checkout&rdquo; CTA, a live ticking countdown (~14 days), and a &ldquo;Terms &amp; Conditions&rdquo; disclosure.</li>
+  </ol>
+  <div class="note"><strong>Local-HTTP clipboard note:</strong> on plain-HTTP local sites the browser clipboard API is unavailable; the block automatically uses a hidden-textarea fallback. The &ldquo;Copied!&rdquo; flash must still appear. Verify actual clipboard contents by pasting (Cmd+V) into a text field.</div>
+
+  <h2>2. Test matrix</h2>
+  <p>Work through each row in the editor sidebar (block selected → Settings panel → <strong>General</strong> / <strong>Style</strong> tabs). Mark Pass/Fail.</p>
+
+  <h3>A. Deal Content panel (General tab)</h3>
+  <table>
+    <tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+    <tr><td class="num">1</td><td>Discount text</td><td>Change discount text to <code>50% OFF</code> and subtext to <code>This week only</code>.</td><td>Stub updates live in the canvas.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">2</td><td>Discount toggle</td><td>Disable the discount toggle.</td><td>The big discount label and subtext disappear from the stub.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">3</td><td>Title &amp; description</td><td>Edit title and description in the inspector (editing is inspector-only by design).</td><td>Canvas updates as you type.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">4</td><td>Badge</td><td>Toggle badge off/on; change text; cycle icon: Check / Fire / Star / None.</td><td>Pill hides/shows; each icon renders; &ldquo;None&rdquo; shows text only.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">5</td><td>Brand logo</td><td>Enable &ldquo;Show Logo&rdquo;, pick an image from the Media Library, then Replace and Remove it. Enable &ldquo;Show Name&rdquo; with a brand name.</td><td>Logo preview appears in the inspector and on the stub; replace/remove work; brand name renders.</td><td class="chk">☐</td></tr>
+  </table>
+
+  <h3>B. Coupon Code panel</h3>
+  <table>
+    <tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+    <tr><td class="num">6</td><td>Copy mode (default)</td><td>In the editor canvas click the code chip, then the Copy button.</td><td>Chip flashes success green, label changes to &ldquo;Copied!&rdquo; for ~1.6 s, then reverts. Paste somewhere: clipboard contains <code>SPRING25</code>.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">7</td><td>Code value / prefix / uppercase</td><td>Set code to <code>save10</code>; toggle Uppercase; set prefix text to <code>Use code:</code>.</td><td>Chip shows <code>SAVE10</code> when uppercase is on, <code>save10</code> when off; prefix renders before the chip.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">8</td><td>Custom copy labels</td><td>Change Copy label to <code>Grab it</code> and Copied label to <code>Done!</code>; toggle the copy icon off.</td><td>Button text and success label use the custom strings; icon hides.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">9</td><td>Reveal mode</td><td>Set mode to <strong>Reveal</strong>. Check the canvas, then view the published page and click the overlay.</td><td>An accent overlay (&ldquo;Click to Reveal Code&rdquo; + scissors) masks the chip. On the <em>frontend</em>, clicking peels the overlay with a smooth transition, exposes the code, and copies it (when &ldquo;Reveal Copies Code&rdquo; is on).</td><td class="chk">☐</td></tr>
+    <tr><td class="num">10</td><td>Reveal opens CTA</td><td>Enable &ldquo;Reveal Opens CTA Link&rdquo; with a CTA URL set (e.g. <code>https://example.com</code>). Test on the frontend in Chrome, and if available Safari/Firefox.</td><td>Click reveals the code <em>and</em> opens the CTA URL in a new tab, not blocked by the popup blocker. In the editor the click does NOT open a tab (by design).</td><td class="chk">☐</td></tr>
+    <tr><td class="num">11</td><td>None mode</td><td>Set mode to <strong>None</strong>.</td><td>Code chip row disappears entirely; CTA still shows (deal-only box).</td><td class="chk">☐</td></tr>
+  </table>
+
+  <h3>C. Call to Action panel</h3>
+  <table>
+    <tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+    <tr><td class="num">12</td><td>CTA basics</td><td>Toggle CTA off/on; change text; set a URL; enable &ldquo;Open in new tab&rdquo;.</td><td>Button hides/shows; on frontend the link opens the URL, in a new tab when enabled, with <code>rel</code> including <code>noopener</code>.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">13</td><td>Rel control</td><td>Cycle rel: None / nofollow / nofollow sponsored. Publish and inspect the frontend anchor (right-click → Inspect).</td><td>The anchor&rsquo;s <code>rel</code> attribute matches the selection (default is <code>nofollow sponsored</code>).</td><td class="chk">☐</td></tr>
+    <tr><td class="num">14</td><td>Click copies code</td><td>Enable &ldquo;Click Copies Code&rdquo;, click the CTA on the frontend, paste.</td><td>The coupon code is on the clipboard and the chip shows the copied flash; navigation still happens.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">15</td><td>CTA icon</td><td>Cycle icon: Arrow / External / Tag / None.</td><td>Each icon renders next to the CTA text; None shows text only.</td><td class="chk">☐</td></tr>
+  </table>
+
+  <h3>D. Expiry &amp; Countdown panel</h3>
+  <table>
+    <tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+    <tr><td class="num">16</td><td>Live countdown</td><td>With mode <strong>Countdown</strong>, watch the canvas and the frontend for ~10 s.</td><td>Seconds tick down every second; digits sit on dark tiles with labels under them; prefix &ldquo;Hurry — offer ends in:&rdquo; shows.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">17</td><td>Date picker</td><td>Open the date picker, set the expiry to tomorrow.</td><td>Countdown recalculates immediately (under 1 day → days segment shows 0 or hides per toggle).</td><td class="chk">☐</td></tr>
+    <tr><td class="num">18</td><td>Show days / seconds toggles + labels</td><td>Toggle &ldquo;Show Days&rdquo; and &ldquo;Show Seconds&rdquo; off; rename unit labels (e.g. <code>Hrs</code>, <code>Min</code>).</td><td>Segments hide/show accordingly; custom labels render.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">19</td><td>On expire: Show Expired</td><td>Set the expiry date to 2 minutes from now, on-expire = <strong>Show Expired</strong>, expired text = <code>Deal expired</code>. Open the frontend and wait.</td><td>When the timer hits zero the countdown is replaced by &ldquo;Deal expired&rdquo;.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">20</td><td>On expire: Hide Block</td><td>Same expired date, on-expire = <strong>Hide Block</strong>. Reload the frontend.</td><td>The whole coupon box disappears on the frontend. In the <em>editor</em> the block stays visible (so you can still edit it).</td><td class="chk">☐</td></tr>
+    <tr><td class="num">21</td><td>On expire: Keep Visible</td><td>Same expired date, on-expire = <strong>Keep Visible</strong>.</td><td>Countdown stays rendered at 00:00:00.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">22</td><td>Date &amp; Text modes</td><td>Switch mode to <strong>Date</strong>, then <strong>Text</strong> with text <code>Ends Sunday</code>.</td><td>Date mode prints the formatted expiry date (shown in the viewer&rsquo;s local timezone); Text mode prints the literal string. No ticking in either.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">23</td><td>Multiple boxes</td><td>Add 3 coupon boxes with countdowns to one page; view the frontend.</td><td>All three tick smoothly, no visible jank or layout shifting; reset the expiry to ~14 days out afterwards.</td><td class="chk">☐</td></tr>
+  </table>
+
+  <h3>E. Terms panel</h3>
+  <table>
+    <tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+    <tr><td class="num">24</td><td>Disclosure</td><td>Click &ldquo;Terms &amp; Conditions&rdquo; on the frontend; edit the label and the content (use two paragraphs separated by a blank line); toggle &ldquo;Open by Default&rdquo;.</td><td>Native disclosure expands/collapses with a chevron; line breaks are preserved; open-by-default renders expanded on load. Disabling the panel removes it.</td><td class="chk">☐</td></tr>
+  </table>
+
+  <h3>F. Layout panel — presets &amp; responsive</h3>
+  <table>
+    <tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+    <tr><td class="num">25</td><td>Presets</td><td>Cycle preset: <strong>Ticket → Card → Strip → Minimal</strong> in editor and on frontend.</td><td>Each renders a distinct, polished layout. Minimal shows the discount as an inline accent pill and hides stub-specific layout controls.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">26</td><td>Stub position</td><td>On the Ticket preset, set stub position Left / Right / Top.</td><td>The gradient stub moves; perforation + notches follow the new edge correctly.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">27</td><td>Notches</td><td>Toggle notches off/on; set the notch color to your page background color (default <code>#f8fafc</code>).</td><td>Punched semicircles blend into the page so the ticket reads as die-cut. <em>Known by design:</em> on a pure-white theme the notches are invisible until you set the color to white.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">28</td><td>Sizes &amp; alignment</td><td>Adjust stub width, content width, and gap per device (desktop/tablet/mobile icons next to each control); switch align Left/Center.</td><td>Each device value applies only at its breakpoint (use the editor preview device switcher: top-bar View → Tablet/Mobile).</td><td class="chk">☐</td></tr>
+    <tr><td class="num">29</td><td>Responsive stacking</td><td>Set &ldquo;Stack On&rdquo; to Tablet; preview at tablet width, then set to Mobile and preview at ~375 px (frontend: resize the browser window).</td><td>Below the chosen breakpoint the stub moves on top of the body, and the perforation flips to a horizontal dashed line with notches at its ends. Nothing overflows.</td><td class="chk">☐</td></tr>
+  </table>
+
+  <h3>G. Style tab (spot checks per panel)</h3>
+  <table>
+    <tr><th>#</th><th>Panel</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+    <tr><td class="num">30</td><td>Container</td><td>Change background, border, radius, shadow, hover shadow, padding; set width per device.</td><td>All apply live; hover shadow appears on frontend mouse-over.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">31</td><td>Discount Stub &amp; Perforation</td><td>Switch stub background gradient → solid Emerald <code>#10b981</code>; change perforation color/style (dashed → dotted → solid) and width.</td><td>Stub recolors; perforation line restyles in both horizontal and stacked orientations.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">32</td><td>Badge / Title / Description / Brand logo</td><td>Adjust typography and colors; logo size per device, radius, bg.</td><td>Each region updates independently; nothing leaks to other regions.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">33</td><td>Code Chip &amp; Copy Button</td><td>Change chip typo/colors/border; set Success bg/color, then click Copy.</td><td>The &ldquo;Copied!&rdquo; flash uses your custom success colors; copy-button hover colors work on frontend.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">34</td><td>Reveal Overlay</td><td>In Reveal mode change overlay background/typography/text color.</td><td>Overlay restyles before the peel.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">35</td><td>CTA Button</td><td>Change colors, hover colors, border, radius, padding, shadows; toggle Full Width.</td><td>Button restyles; full-width stretches the button across the body column.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">36</td><td>Countdown &amp; Terms styles</td><td>Change digit typo/bg/radius, unit-label colors, separator and expired colors; terms label/content typography and divider color.</td><td>All apply; expired color shows when a test expiry passes.</td><td class="chk">☐</td></tr>
+  </table>
+
+  <h3>H. Persistence &amp; frontend render</h3>
+  <table>
+    <tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+    <tr><td class="num">37</td><td>Save → reload → frontend</td><td>Configure several options, Update the page, reload the editor, then open the published page.</td><td>All settings persist after editor reload; the frontend matches the editor canvas 1:1; no console errors (open DevTools → Console).</td><td class="chk">☐</td></tr>
+    <tr><td class="num">38</td><td>Accessibility</td><td>Frontend: Tab to the code chip and copy button, press Enter; with a screen reader (e.g. VoiceOver, <kbd>Cmd+F5</kbd>) listen after copying.</td><td>Chip and copy button are keyboard-focusable real buttons; the copied state is announced (&ldquo;Copied!&rdquo;); countdown announces politely about once a minute, not every second.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">39</td><td>Pro gating &amp; disable list</td><td>Go to <em>Pricing Table → Dashboard → Blocks</em> tab, toggle &ldquo;Coupon Box&rdquo; off, reload the editor; then toggle it back on.</td><td>While disabled, Coupon Box vanishes from the inserter and existing instances show as unavailable; the other four blocks are unaffected. Re-enabling restores it.</td><td class="chk">☐</td></tr>
+  </table>
+
+  <h2>3. Regression checks</h2>
+  <table>
+    <tr><th>#</th><th>Area</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+    <tr><td class="num">R1</td><td>Base Pricing Table</td><td>Insert <code>bptb/pricing-table</code> on a fresh page; edit a tier, save, view frontend.</td><td>Block inserts, edits and renders exactly as before — no styling or behavior change.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">R2</td><td>Other Pro blocks</td><td>Insert Pricing Comparison, Price List and Pricing Slider; save and view frontend.</td><td>All three insert and render normally.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">R3</td><td>Dashboard</td><td>Open <em>Pricing Table</em> admin page; visit each tab.</td><td>Dashboard loads without errors; the Blocks tab now lists &ldquo;Coupon Box&rdquo; with a Pro tag and a ticket icon.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">R4</td><td>PHP errors</td><td>Run <code>studio site set --debug-log</code>, browse the editor and frontend, then check <code>wp-content/debug.log</code>.</td><td>No new PHP notices, warnings or fatals from the plugin.</td><td class="chk">☐</td></tr>
+  </table>
+
+  <div class="tip"><strong>Cleanup:</strong> when finished, delete the QA pages you created and re-enable any blocks you disabled.</div>
+
+  <h2>4. Sign-off</h2>
+  <div class="signoff">
+    <p>
+      <label>Tester name:</label><span class="line"></span>
+      <label style="margin-left:32px;">Date:</label><span class="line" style="min-width:120px;"></span>
+    </p>
+    <p>
+      <label>Overall result:</label>
+      ☐ <strong style="color:var(--pass);">PASS</strong> — all rows pass &nbsp;&nbsp;
+      ☐ <strong style="color:var(--warn);">PASS with minor issues</strong> (list below) &nbsp;&nbsp;
+      ☐ <strong style="color:#e11d48;">FAIL</strong> — blockers found
+    </p>
+    <p><label>Notes / issues found:</label></p>
+    <p><span class="line" style="display:block; min-width:100%;"></span><span class="line" style="display:block; min-width:100%; margin-top:14px;"></span><span class="line" style="display:block; min-width:100%; margin-top:14px;"></span></p>
+  </div>
+</main>
+</body>
+</html>

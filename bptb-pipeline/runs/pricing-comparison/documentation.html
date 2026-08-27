@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing Comparison Table — B Pricing Table Pro Documentation</title>
+<style>
+	:root {
+		--ink: #111827;
+		--body: #374151;
+		--muted: #6b7280;
+		--line: #e5e7eb;
+		--soft: #f9fafb;
+		--band: #f3f4f6;
+		--accent: #4f46e5;
+		--accent-soft: #eef2ff;
+		--good: #047857;
+		--good-bg: #d1fae5;
+	}
+	* { box-sizing: border-box; }
+	body {
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+		color: var(--body);
+		background: #ffffff;
+		margin: 0;
+		line-height: 1.65;
+		font-size: 16px;
+	}
+	.doc {
+		max-width: 880px;
+		margin: 0 auto;
+		padding: 48px 24px 96px;
+	}
+	h1, h2, h3, h4 { color: var(--ink); line-height: 1.3; }
+	h1 { font-size: 34px; margin: 0 0 8px; }
+	h2 {
+		font-size: 25px;
+		margin: 56px 0 16px;
+		padding-bottom: 10px;
+		border-bottom: 2px solid var(--line);
+	}
+	h3 { font-size: 20px; margin: 36px 0 12px; }
+	h4 { font-size: 16px; margin: 28px 0 8px; }
+	p { margin: 0 0 14px; }
+	a { color: var(--accent); }
+	code {
+		background: var(--band);
+		border-radius: 4px;
+		padding: 1px 6px;
+		font-size: 0.9em;
+		color: var(--ink);
+	}
+	.lead { font-size: 18px; color: var(--muted); margin-bottom: 24px; }
+	.pill {
+		display: inline-block;
+		background: var(--accent);
+		color: #fff;
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		border-radius: 999px;
+		padding: 3px 12px;
+		margin-bottom: 16px;
+	}
+	.note, .tip, .warn {
+		border-radius: 8px;
+		padding: 14px 18px;
+		margin: 18px 0;
+		border-left: 4px solid;
+	}
+	.note { background: var(--accent-soft); border-color: var(--accent); }
+	.tip  { background: var(--good-bg); border-color: var(--good); }
+	.warn { background: #fef3c7; border-color: #d97706; }
+	.note strong, .tip strong, .warn strong { color: var(--ink); }
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		margin: 16px 0 24px;
+		font-size: 14.5px;
+	}
+	th, td {
+		border: 1px solid var(--line);
+		padding: 9px 12px;
+		text-align: left;
+		vertical-align: top;
+	}
+	th { background: var(--band); color: var(--ink); font-weight: 700; }
+	tr:nth-child(even) td { background: var(--soft); }
+	.screenshot {
+		display: block;
+		background: var(--soft);
+		border: 2px dashed #cbd5e1;
+		border-radius: 10px;
+		padding: 28px 20px;
+		margin: 18px 0 6px;
+		text-align: center;
+		color: var(--muted);
+		font-style: italic;
+		font-size: 14.5px;
+	}
+	.caption {
+		display: block;
+		text-align: center;
+		color: var(--muted);
+		font-size: 13px;
+		margin: 0 0 22px;
+	}
+	.toc {
+		background: var(--soft);
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		padding: 22px 28px;
+		margin: 28px 0 8px;
+	}
+	.toc h2 { margin: 0 0 10px; border: none; font-size: 19px; padding: 0; }
+	.toc ol { margin: 0; padding-left: 22px; }
+	.toc ol ol { margin-top: 4px; }
+	.toc li { margin: 5px 0; }
+	ul, ol { padding-left: 24px; }
+	li { margin: 5px 0; }
+	.kbd {
+		border: 1px solid #cbd5e1;
+		border-bottom-width: 2px;
+		border-radius: 5px;
+		background: #fff;
+		padding: 0 6px;
+		font-size: 0.85em;
+		font-family: inherit;
+	}
+	footer {
+		margin-top: 64px;
+		padding-top: 20px;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 14px;
+	}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<span class="pill">Pro Block</span>
+<h1>Pricing Comparison Table</h1>
+<p class="lead">Welcome to the official Pricing Comparison Table docs! Check each and every part of the block with screenshots and get suggestions directly from the plugin authors.</p>
+
+<p>The <strong>Pricing Comparison Table</strong> block (<code>bptb/pricing-comparison</code>) is a Pro block in the <strong>B Pricing Table</strong> plugin. It builds a side-by-side feature matrix: rows are features organized into collapsible groups (with optional tooltips), and columns are your plans — each with a name, price, badge, and call-to-action button. It ships with a sticky plan header, one highlighted "recommended" plan, a billing-cycle switcher, and three mobile layouts.</p>
+
+<p>It is perfect for SaaS and app pricing pages, web-hosting plan grids, membership and LMS tier comparisons, and agency package comparisons — anywhere your visitors ask "which plan should I pick?" rather than just "what does it cost?".</p>
+
+<span class="screenshot">[screenshot: the Pricing Comparison Table rendered on the frontend with its default content — 3 plans (Basic / Growth / Enterprise), the Growth column highlighted with the indigo-to-violet gradient header and RECOMMENDED badge, three feature groups, check pills, crosses, and text cells]</span>
+<span class="caption">The block's default appearance, straight out of the inserter — no configuration required.</span>
+
+<nav class="toc">
+<h2>Table of Contents</h2>
+<ol>
+	<li><a href="#getting-started">Getting Started</a>
+		<ol>
+			<li><a href="#requirements">Requirements</a></li>
+			<li><a href="#add-block">How to Add the Block</a></li>
+			<li><a href="#alignment">Block Alignment</a></li>
+		</ol>
+	</li>
+	<li><a href="#general-settings">General Settings</a>
+		<ol>
+			<li><a href="#plans">Plans</a></li>
+			<li><a href="#billing-cycles">Billing Cycles</a></li>
+			<li><a href="#feature-groups">Feature Groups &amp; Rows</a></li>
+			<li><a href="#table-layout">Table Layout</a></li>
+			<li><a href="#sticky-mobile">Sticky &amp; Mobile</a></li>
+		</ol>
+	</li>
+	<li><a href="#style-settings">Style Settings</a>
+		<ol>
+			<li><a href="#style-container">Table Container</a></li>
+			<li><a href="#style-header">Plan Header</a></li>
+			<li><a href="#style-highlight">Highlighted Plan</a></li>
+			<li><a href="#style-cells">Feature Cells</a></li>
+			<li><a href="#style-icons">Check &amp; Cross Icons</a></li>
+			<li><a href="#style-group-rows">Group Rows</a></li>
+			<li><a href="#style-feature-labels">Feature Labels</a></li>
+			<li><a href="#style-tooltips">Tooltips</a></li>
+			<li><a href="#style-buttons">Buttons</a></li>
+			<li><a href="#style-cycles">Cycle Switcher</a></li>
+		</ol>
+	</li>
+	<li><a href="#interactions">Frontend Interactions</a></li>
+	<li><a href="#pro-free">Pro vs Free</a></li>
+	<li><a href="#faq">Tips, FAQ &amp; Troubleshooting</a></li>
+	<li><a href="#related">Related Links</a></li>
+</ol>
+</nav>
+
+<!-- ================================================================ -->
+<h2 id="getting-started">1. Getting Started</h2>
+
+<h3 id="requirements">1.1 Requirements</h3>
+<ul>
+	<li><strong>B Pricing Table Pro</strong> installed, with an <strong>active premium license</strong>. The Pricing Comparison Table is a Pro-only block — it does not appear in the block inserter on the free version or while the license is inactive.</li>
+	<li>The block must be enabled on the plugin's dashboard. Go to <strong>B Pricing Table &rarr; Blocks</strong> in your WordPress admin and make sure <em>Pricing Comparison Table</em> is toggled on. Free users will see it listed there as a locked Premium block.</li>
+</ul>
+
+<span class="screenshot">[screenshot: the B Pricing Table dashboard "Blocks" screen showing the Pricing Comparison Table card with its Premium badge and enable toggle]</span>
+<span class="caption">Enable or disable the block from the plugin dashboard.</span>
+
+<h3 id="add-block">1.2 How to Add the Block</h3>
+<ol>
+	<li>Open any post or page in the block editor (Gutenberg).</li>
+	<li>Click the <strong>+</strong> inserter and search for <strong>"Pricing Comparison Table"</strong> — searching for <em>comparison table</em>, <em>feature matrix</em>, or <em>compare plans</em> also finds it.</li>
+	<li>Click the block to insert it. It loads instantly with a polished sample: 3 plans (Basic $9 / Growth $29 / Enterprise $99), Monthly and Yearly billing cycles, and 3 feature groups with 12 rows mixing checks, crosses, dashes, and text values.</li>
+	<li>Replace the sample plans and features with your own using the settings described below, then publish.</li>
+</ol>
+
+<span class="screenshot">[screenshot: the block inserter open with "pricing comparison" typed in the search field and the Pricing Comparison Table block visible in the results]</span>
+<span class="caption">Find the block in the inserter.</span>
+
+<p>All options live in the block sidebar (Settings panel) under two tabs: <strong>General</strong> for content and behavior, and <strong>Style</strong> for design. Responsive controls show a small <strong>device switcher</strong> (Desktop / Tablet / Mobile) next to their label — set a different value per device wherever you see it.</p>
+
+<h3 id="alignment">1.3 Block Alignment</h3>
+<p>The block supports <strong>Wide</strong> and <strong>Full</strong> width via the alignment button in the block toolbar. It defaults to <strong>Wide</strong>, which suits most comparison tables. Use Full width for tables with many plans.</p>
+
+<!-- ================================================================ -->
+<h2 id="general-settings">2. General Settings</h2>
+<p>The General tab contains five panels: <strong>Plans</strong>, <strong>Billing Cycles</strong>, <strong>Feature Groups &amp; Rows</strong>, <strong>Table Layout</strong>, and <strong>Sticky &amp; Mobile</strong>.</p>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="plans">2.1 Plans</h3>
+<p>Each plan is one column of the table. A row of tabs at the top of the panel lets you switch between plans — click a plan name to edit it. Use <strong>Add New Plan</strong> at the bottom to append a column, and the <strong>Remove</strong> / <strong>Duplicate</strong> buttons to delete or copy the currently selected plan.</p>
+
+<div class="note"><strong>Cells stay in sync automatically.</strong> When you add, remove, or duplicate a plan, every feature row's cell values are adjusted for you — new plan columns start with a dash ("—") in each row, and duplicated plans copy the source plan's cell values.</div>
+
+<span class="screenshot">[screenshot: the Plans panel in the sidebar with the plan tab strip (Basic / Growth / Enterprise), the Growth plan selected, and its fields visible — name, description, badge toggle, prices, button, highlight toggle]</span>
+<span class="caption">The Plans panel with the Growth plan selected.</span>
+
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default (sample)</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Plan Name</strong></td><td>Text</td><td>Basic / Growth / Enterprise</td><td>The plan title shown at the top of the column.</td></tr>
+<tr><td><strong>Description</strong></td><td>Text</td><td>e.g. "Best for growing teams"</td><td>A short subline under the plan name. Hidden automatically while the sticky header is in its compact "stuck" state.</td></tr>
+<tr><td><strong>Show Badge</strong></td><td>Toggle</td><td>Off (On for Growth)</td><td>Shows a small badge above the plan name.</td></tr>
+<tr><td><strong>Badge Text</strong></td><td>Text</td><td>"RECOMMENDED"</td><td>The badge wording. Only visible when <em>Show Badge</em> is on.</td></tr>
+<tr><td><strong>Currency</strong></td><td>Text</td><td><code>$</code></td><td>The currency symbol printed before the amount.</td></tr>
+<tr><td><strong>Amount / Period</strong> (per cycle)</td><td>Number + Text</td><td>e.g. 29 + <code>/mo</code></td><td>One Amount and Period pair appears for <em>each enabled billing cycle</em> (Monthly, Yearly, Lifetime). The Period is the small label after the price, e.g. <code>/mo</code>, <code>/yr</code>, <code>lifetime</code>.</td></tr>
+<tr><td><strong>Custom Price Text</strong></td><td>Text</td><td>Empty</td><td>When set, this text replaces the numeric price entirely — useful for "Let's talk" or "Free forever" plans.</td></tr>
+<tr><td><strong>Show Button</strong></td><td>Toggle</td><td>On</td><td>Shows the call-to-action button in the plan header (and in the footer CTA row, if enabled).</td></tr>
+<tr><td><strong>Button Label</strong></td><td>Text</td><td>e.g. "Get Growth"</td><td>The button text.</td></tr>
+<tr><td><strong>Button Link</strong></td><td>Text (URL)</td><td><code>#</code></td><td>Where the button goes — your checkout or signup URL.</td></tr>
+<tr><td><strong>Open in New Tab</strong></td><td>Toggle</td><td>Off</td><td>Opens the button link in a new browser tab.</td></tr>
+<tr><td><strong>Highlight this Plan</strong></td><td>Toggle</td><td>Off (On for Growth)</td><td>Marks this plan as the featured/recommended one: gradient header, colored ring, column wash, and the inverted button style. <strong>Only one plan can be highlighted</strong> — turning it on here turns it off everywhere else.</td></tr>
+<tr><td><strong>Accent Color</strong></td><td>Color</td><td>Empty</td><td>An optional per-plan accent tint. Only available (and only applied) for plans that are <em>not</em> highlighted.</td></tr>
+</tbody>
+</table>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="billing-cycles">2.2 Billing Cycles</h3>
+<p>The block supports up to three billing cycles — <strong>Monthly</strong>, <strong>Yearly</strong> (annual), and <strong>Lifetime</strong> — with a pill-style switcher above the table, exactly like the base Pricing Table block. Visitors click a cycle and every plan's price updates instantly.</p>
+
+<span class="screenshot">[screenshot: the Billing Cycles panel with the Enable Cycle Switcher toggle on, Monthly and Yearly enabled, and the Yearly cycle expanded showing Label, Default Cycle, Show Discount Badge, and Discount Text fields]</span>
+<span class="caption">Configure each billing cycle independently.</span>
+
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Enable Cycle Switcher</strong></td><td>Toggle</td><td>On</td><td>Master switch for the whole cycles feature. When off, the table shows the default cycle's prices with no switcher.</td></tr>
+<tr><td><strong>Monthly / Yearly / Lifetime</strong></td><td>Toggle (per cycle)</td><td>Monthly On, Yearly On, Lifetime Off</td><td>Enables that cycle. At least one cycle always stays enabled — the last one cannot be turned off.</td></tr>
+<tr><td><strong>Label</strong></td><td>Text</td><td>"Monthly" / "Yearly" / "Lifetime"</td><td>The text shown on the switcher pill for that cycle.</td></tr>
+<tr><td><strong>Default Cycle</strong></td><td>Toggle</td><td>Monthly</td><td>The cycle pre-selected on page load. Only one cycle can be the default; if you disable the default cycle, the default moves to the first remaining enabled cycle automatically.</td></tr>
+<tr><td><strong>Show Discount Badge</strong></td><td>Toggle</td><td>Off (On for Yearly)</td><td>Shows a small discount badge on that cycle's switcher pill — great for "Save 20%" annual incentives.</td></tr>
+<tr><td><strong>Discount Text</strong></td><td>Text</td><td>"Save 20%"</td><td>The badge wording. Only visible when <em>Show Discount Badge</em> is on.</td></tr>
+</tbody>
+</table>
+
+<div class="note"><strong>Good to know:</strong> the switcher hides itself automatically when fewer than two cycles are enabled — no empty toggle is ever shown. The price fields in the <a href="#plans">Plans panel</a> only appear for enabled cycles.</div>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="feature-groups">2.3 Feature Groups &amp; Rows</h3>
+<p>This panel is where you build the matrix itself. Features are organized into <strong>groups</strong> (e.g. "Core features", "Collaboration", "Support &amp; security"); each group contains <strong>rows</strong>, and each row holds one <strong>value per plan</strong>.</p>
+<p>Like the Plans panel, a tab strip at the top switches between groups. <strong>Add New Group</strong>, <strong>Remove Group</strong>, and <strong>Duplicate Group</strong> manage the group list.</p>
+
+<span class="screenshot">[screenshot: the Feature Groups &amp; Rows panel with the group tab strip, the "Core features" group selected, its Collapsible / Open by Default toggles, and one row card expanded showing the Feature Label, Tooltip field, and a per-plan value selector set to Check / Cross / Text]</span>
+<span class="caption">A feature group with one row card expanded.</span>
+
+<h4>Group options</h4>
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Group Label</strong></td><td>Text</td><td>e.g. "Core features"</td><td>The heading shown on the full-width group band in the table.</td></tr>
+<tr><td><strong>Collapsible</strong></td><td>Toggle</td><td>On</td><td>Lets visitors expand/collapse the group by clicking its header (a chevron icon indicates the state).</td></tr>
+<tr><td><strong>Open by Default</strong></td><td>Toggle</td><td>On</td><td>Whether a collapsible group starts expanded on page load. Only shown when <em>Collapsible</em> is on.</td></tr>
+</tbody>
+</table>
+
+<h4>Row options</h4>
+<p>Each row appears as a small card with <strong>Move up</strong>, <strong>Move down</strong>, and <strong>Remove row</strong> actions in its header. Use <strong>Add New Row</strong> to append a row to the current group.</p>
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Feature Label</strong></td><td>Text</td><td>The feature name shown in the first column.</td></tr>
+<tr><td><strong>Tooltip (optional)</strong></td><td>Textarea</td><td>When filled, an "i" icon appears next to the feature label; hovering or keyboard-focusing it reveals this text in a styled tooltip. Leave empty for no tooltip.</td></tr>
+<tr><td><strong>Value (one per plan)</strong></td><td>Select + Text</td><td>For each plan, choose how the cell renders — see the value types below. The <em>Text</em> and <em>Text + Check</em> types reveal an extra text field for the cell content.</td></tr>
+</tbody>
+</table>
+
+<h4>Cell value types</h4>
+<table>
+<thead><tr><th>Type</th><th>Renders as</th><th>Use for</th></tr></thead>
+<tbody>
+<tr><td><strong>Check</strong></td><td>A green check icon in a soft pill</td><td>"Included" features.</td></tr>
+<tr><td><strong>Cross</strong></td><td>A muted gray cross icon</td><td>"Not included" features.</td></tr>
+<tr><td><strong>Dash</strong></td><td>An em-dash (—)</td><td>"Not applicable" cells.</td></tr>
+<tr><td><strong>Text</strong></td><td>Your text, e.g. "Unlimited", "10 GB", "Priority"</td><td>Quantities and tiers.</td></tr>
+<tr><td><strong>Text + Check</strong></td><td>A check icon followed by your text, e.g. "99.99%"</td><td>Included features with a detail.</td></tr>
+</tbody>
+</table>
+
+<div class="tip"><strong>Accessibility built in:</strong> check, cross, and dash cells carry screen-reader labels ("Included", "Not included", "Not applicable"), group toggles use proper <code>aria-expanded</code> states, and tooltips are keyboard-focusable.</div>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="table-layout">2.4 Table Layout</h3>
+<p>Controls the table grid and its scannability helpers.</p>
+
+<span class="screenshot">[screenshot: the Table Layout panel showing the First Column Width unit control with the device switcher, the two alignment button groups, and the six toggles below]</span>
+<span class="caption">The Table Layout panel.</span>
+
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>First Column Width</strong></td><td>Unit (%, px, em) — responsive</td><td>30% / 32% / 40% (desktop / tablet / mobile)</td><td>Width of the feature-label column. Plan columns share the remaining width equally.</td></tr>
+<tr><td><strong>Cell Alignment</strong></td><td>Left / Center / Right</td><td>Center</td><td>Horizontal alignment of plan-value cells.</td></tr>
+<tr><td><strong>Feature Column Alignment</strong></td><td>Left / Center / Right</td><td>Left</td><td>Horizontal alignment of the feature-label column.</td></tr>
+<tr><td><strong>Zebra Stripes</strong></td><td>Toggle</td><td>On</td><td>Alternating row background for easier reading. Tint set in <a href="#style-cells">Feature Cells</a>.</td></tr>
+<tr><td><strong>Row Hover Highlight</strong></td><td>Toggle</td><td>On</td><td>Washes the hovered row with a subtle tint.</td></tr>
+<tr><td><strong>Column Hover Highlight</strong></td><td>Toggle</td><td>On</td><td>Washes the hovered plan's entire column. Combine with row hover for a crosshair effect.</td></tr>
+<tr><td><strong>Show Group Headers</strong></td><td>Toggle</td><td>On</td><td>Shows the full-width group bands. Turn off for one flat list of features (groups can then no longer collapse).</td></tr>
+<tr><td><strong>"Expand All" Button</strong></td><td>Toggle</td><td>Off</td><td>Adds an <em>Expand all / Collapse all</em> button above the table that opens or closes every collapsible group at once.</td></tr>
+<tr><td><strong>Footer CTA Row</strong></td><td>Toggle</td><td>On</td><td>Repeats each plan's button in a row under the last feature — so visitors who scrolled the whole table don't have to scroll back up to buy.</td></tr>
+</tbody>
+</table>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="sticky-mobile">2.5 Sticky &amp; Mobile</h3>
+<p>Controls the sticky plan header and how the table behaves on small screens.</p>
+
+<span class="screenshot">[screenshot: the Sticky &amp; Mobile panel with Sticky Plan Header on, the Sticky Offset field, the Mobile Mode button group (Selector / Scroll / Accordion), the Visible Plans on Mobile slider, and the Mobile Breakpoint field]</span>
+<span class="caption">The Sticky &amp; Mobile panel.</span>
+
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Sticky Plan Header</strong></td><td>Toggle</td><td>On</td><td>Pins the plan header row (name, price, button) to the top of the viewport while the visitor scrolls a long table. When "stuck", the header switches to a compact state: plan descriptions hide and a shadow appears. <strong>Frontend only</strong> — the editor canvas intentionally keeps the header static so it never overlaps the block toolbar.</td></tr>
+<tr><td><strong>Sticky Offset</strong></td><td>Unit (px, em, rem)</td><td><code>0px</code></td><td>Pushes the stuck header down. Set this to your fixed site header's height (e.g. <code>72px</code>) so the two never overlap. Only shown when the sticky header is on.</td></tr>
+<tr><td><strong>Mobile Mode</strong></td><td>Selector / Scroll / Accordion</td><td>Selector</td><td>How the table renders below the breakpoint — see the three modes below.</td></tr>
+<tr><td><strong>Visible Plans on Mobile</strong></td><td>Slider (1–2)</td><td>2</td><td>How many plan columns show at once in Selector mode. Only shown when Mobile Mode is Selector.</td></tr>
+<tr><td><strong>Mobile Breakpoint (px)</strong></td><td>Number (320–1280)</td><td>768</td><td>The viewport width below which the chosen mobile mode kicks in.</td></tr>
+</tbody>
+</table>
+
+<h4>The three mobile modes</h4>
+<ul>
+	<li><strong>Selector</strong> (recommended) — the matrix collapses to 1–2 plan columns, each topped by a dropdown so the visitor chooses which plans to compare. No horizontal scrolling ever.</li>
+	<li><strong>Scroll</strong> — the full table is kept and scrolls horizontally inside its container.</li>
+	<li><strong>Accordion</strong> — plans stack vertically as individual cards, each listing its feature values.</li>
+</ul>
+
+<span class="screenshot">[screenshot: three phone-width captures side by side — Selector mode with two plan dropdowns, Scroll mode with a horizontal scrollbar, and Accordion mode with stacked plan cards]</span>
+<span class="caption">Selector, Scroll, and Accordion modes below the breakpoint.</span>
+
+<!-- ================================================================ -->
+<h2 id="style-settings">3. Style Settings</h2>
+<p>The Style tab contains ten panels covering every visual part of the block. Color pickers support solid colors with alpha (rgba); Typography controls cover font family (including Google Fonts), weight, size per device, and more; controls marked <em>responsive</em> have the Desktop / Tablet / Mobile device switcher.</p>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="style-container">3.1 Table Container</h3>
+<p>The outer card that wraps the whole table.</p>
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Width</strong></td><td>Unit (%, px, em) — responsive</td><td>100%</td><td>Width of the table within its alignment area.</td></tr>
+<tr><td><strong>Background</strong></td><td>Color</td><td><code>#ffffff</code></td><td>Container background.</td></tr>
+<tr><td><strong>Border</strong></td><td>Border (color / width / style)</td><td><code>#e5e7eb</code>, 1px solid</td><td>Outer border.</td></tr>
+<tr><td><strong>Border Radius</strong></td><td>Box (4 corners)</td><td>12px all</td><td>Corner rounding.</td></tr>
+<tr><td><strong>Shadow</strong></td><td>Shadow (multi-layer)</td><td>Soft <code>0 10px 30px</code></td><td>Drop shadow around the card.</td></tr>
+<tr><td><strong>Padding</strong></td><td>Box — responsive</td><td>0 all</td><td>Inner spacing between the card edge and the table.</td></tr>
+</tbody>
+</table>
+
+<span class="screenshot">[screenshot: the Style tab open with the Table Container panel expanded, showing the width, background, border, radius, shadow, and padding controls]</span>
+<span class="caption">The Table Container panel.</span>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="style-header">3.2 Plan Header</h3>
+<p>The top row holding each plan's badge, name, description, price, and button.</p>
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Background</strong></td><td>Color</td><td><code>#ffffff</code></td><td>Header row background (non-highlighted plans).</td></tr>
+<tr><td><strong>Plan Name Typography / Color</strong></td><td>Typography + Color</td><td>Manrope 700, 18px / <code>#111827</code></td><td>The plan title.</td></tr>
+<tr><td><strong>Description Typography / Color</strong></td><td>Typography + Color</td><td>Manrope 500, 13px / <code>#6b7280</code></td><td>The plan subline.</td></tr>
+<tr><td><strong>Currency Typography</strong></td><td>Typography</td><td>Manrope 700, 18px</td><td>The currency symbol.</td></tr>
+<tr><td><strong>Amount Typography</strong></td><td>Typography</td><td>Manrope 800, 32px</td><td>The price number.</td></tr>
+<tr><td><strong>Price Color</strong></td><td>Color</td><td><code>#111827</code></td><td>Color for currency + amount.</td></tr>
+<tr><td><strong>Period Typography / Color</strong></td><td>Typography + Color</td><td>Manrope 500, 14px / <code>#6b7280</code></td><td>The "/mo"-style suffix.</td></tr>
+<tr><td><strong>Padding</strong></td><td>Box — responsive</td><td>24/16/20/16 px (desktop)</td><td>Header cell padding.</td></tr>
+<tr><td><strong>Sticky Background</strong></td><td>Color</td><td><code>#ffffff</code></td><td>Header background while in the stuck (pinned) state.</td></tr>
+<tr><td><strong>Sticky Shadow</strong></td><td>Shadow</td><td>Soft <code>0 8px 20px</code></td><td>The shadow that appears under the header once it sticks — the visual cue that it's pinned.</td></tr>
+</tbody>
+</table>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="style-highlight">3.3 Highlighted Plan</h3>
+<p>Styles for the one plan marked <em>Highlight this Plan</em> in the Plans panel.</p>
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Header Gradient</strong></td><td>Gradient (linear/radial)</td><td>Linear 135°, <code>#4f46e5</code> &rarr; <code>#7c3aed</code></td><td>The gradient behind the highlighted plan's header.</td></tr>
+<tr><td><strong>Header Text Color</strong></td><td>Color</td><td><code>#ffffff</code></td><td>Name, description, and price color inside the gradient header.</td></tr>
+<tr><td><strong>Column Wash</strong></td><td>Color (rgba)</td><td><code>rgba(79,70,229,0.06)</code></td><td>The faint tint over the highlighted plan's entire column body.</td></tr>
+<tr><td><strong>Ring Color / Ring Width</strong></td><td>Color + Unit (px)</td><td><code>#4f46e5</code> / 2px</td><td>The outline drawn around the highlighted column.</td></tr>
+<tr><td><strong>Badge Background / Color</strong></td><td>Color + Color</td><td><code>rgba(255,255,255,0.18)</code> / <code>#ffffff</code></td><td>The RECOMMENDED-style badge colors.</td></tr>
+<tr><td><strong>Badge Typography</strong></td><td>Typography</td><td>Manrope 700, 11px, uppercase</td><td>Badge text styling.</td></tr>
+<tr><td><strong>Badge Radius</strong></td><td>Box</td><td>999px (full pill)</td><td>Badge corner rounding.</td></tr>
+</tbody>
+</table>
+
+<span class="screenshot">[screenshot: close-up of the highlighted Growth column on the frontend with callouts pointing to the gradient header, badge, ring, and column wash]</span>
+<span class="caption">Anatomy of the highlighted plan.</span>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="style-cells">3.4 Feature Cells</h3>
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Cell Typography / Cell Text Color</strong></td><td>Typography + Color</td><td>Manrope 500, 14px / <code>#374151</code></td><td>Text-type cell values.</td></tr>
+<tr><td><strong>Cell Padding</strong></td><td>Box — responsive</td><td>16px all (desktop)</td><td>Padding inside every body cell.</td></tr>
+<tr><td><strong>Row Border</strong></td><td>Border</td><td><code>#f3f4f6</code>, 1px solid</td><td>The divider line between feature rows.</td></tr>
+<tr><td><strong>Zebra Stripe Color</strong></td><td>Color</td><td><code>#f9fafb</code></td><td>Background of alternating rows (when Zebra Stripes is on).</td></tr>
+<tr><td><strong>Hover Wash</strong></td><td>Color (rgba)</td><td><code>rgba(79,70,229,0.045)</code></td><td>The tint used by the row and column hover highlights.</td></tr>
+</tbody>
+</table>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="style-icons">3.5 Check &amp; Cross Icons</h3>
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Check Icon Color</strong></td><td>Color</td><td><code>#10b981</code></td><td>The check mark itself.</td></tr>
+<tr><td><strong>Check Pill Background</strong></td><td>Color</td><td><code>#d1fae5</code></td><td>The round pill behind the check.</td></tr>
+<tr><td><strong>Check Size</strong></td><td>Unit (px, em)</td><td>22px</td><td>Check pill size.</td></tr>
+<tr><td><strong>Cross Icon Color</strong></td><td>Color</td><td><code>#9ca3af</code></td><td>The cross mark.</td></tr>
+<tr><td><strong>Cross Size</strong></td><td>Unit (px, em)</td><td>18px</td><td>Cross icon size.</td></tr>
+<tr><td><strong>Dash Color</strong></td><td>Color</td><td><code>#9ca3af</code></td><td>The em-dash for "not applicable" cells.</td></tr>
+</tbody>
+</table>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="style-group-rows">3.6 Group Rows</h3>
+<p>The full-width category bands ("Core features", etc.).</p>
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Background</strong></td><td>Color</td><td><code>#f3f4f6</code></td><td>The band background.</td></tr>
+<tr><td><strong>Typography</strong></td><td>Typography</td><td>Manrope 700, 13px, uppercase, +0.05em letter spacing</td><td>Group label styling.</td></tr>
+<tr><td><strong>Text Color</strong></td><td>Color</td><td><code>#374151</code></td><td>Group label color.</td></tr>
+<tr><td><strong>Chevron Color</strong></td><td>Color</td><td><code>#6b7280</code></td><td>The expand/collapse arrow.</td></tr>
+<tr><td><strong>Padding</strong></td><td>Box — responsive</td><td>12/16 px (desktop)</td><td>Band padding.</td></tr>
+</tbody>
+</table>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="style-feature-labels">3.7 Feature Labels</h3>
+<p>The first column of the matrix.</p>
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Typography</strong></td><td>Typography</td><td>Manrope 500, 15px</td><td>Feature name styling.</td></tr>
+<tr><td><strong>Color</strong></td><td>Color</td><td><code>#374151</code></td><td>Feature name color.</td></tr>
+<tr><td><strong>Tooltip Icon Size</strong></td><td>Unit (px, em)</td><td>15px</td><td>Size of the "i" tooltip trigger next to labels that have a tooltip.</td></tr>
+</tbody>
+</table>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="style-tooltips">3.8 Tooltips</h3>
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Background</strong></td><td>Color</td><td><code>#111827</code></td><td>Tooltip bubble background. The little arrow follows this color automatically.</td></tr>
+<tr><td><strong>Text Color</strong></td><td>Color</td><td><code>#f9fafb</code></td><td>Tooltip text.</td></tr>
+<tr><td><strong>Typography</strong></td><td>Typography</td><td>Manrope 500, 12px</td><td>Tooltip text styling.</td></tr>
+<tr><td><strong>Radius</strong></td><td>Box</td><td>8px all</td><td>Bubble corner rounding.</td></tr>
+<tr><td><strong>Max Width</strong></td><td>Unit (px, em, rem)</td><td>240px</td><td>Maximum bubble width before the text wraps.</td></tr>
+<tr><td><strong>Trigger Icon Color</strong></td><td>Color</td><td><code>#9ca3af</code></td><td>The "i" icon next to the feature label.</td></tr>
+</tbody>
+</table>
+
+<span class="screenshot">[screenshot: a feature row with the tooltip open — dark bubble with light text above the "i" icon next to the "Analytics" label]</span>
+<span class="caption">A tooltip on hover/focus.</span>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="style-buttons">3.9 Buttons</h3>
+<p>Styles the plan CTA buttons (header and footer CTA row). The panel ends with a <strong>Highlighted Plan Button</strong> section — a separate color set for the button inside the highlighted plan, which by default inverts to white-on-gradient.</p>
+
+<h4>Normal buttons</h4>
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Typography</strong></td><td>Typography</td><td>Manrope 600, 14px</td><td>Button label styling.</td></tr>
+<tr><td><strong>Text Color / Background</strong></td><td>Color</td><td><code>#ffffff</code> / <code>#2563eb</code></td><td>Resting state.</td></tr>
+<tr><td><strong>Hover Text Color / Hover Background</strong></td><td>Color</td><td><code>#ffffff</code> / <code>#1d4ed8</code></td><td>Hover state.</td></tr>
+<tr><td><strong>Padding</strong></td><td>Box — responsive</td><td>10/18 px (desktop)</td><td>Button padding.</td></tr>
+<tr><td><strong>Radius</strong></td><td>Box</td><td>8px all</td><td>Corner rounding.</td></tr>
+<tr><td><strong>Border</strong></td><td>Border</td><td>transparent, 0px</td><td>Optional outline.</td></tr>
+<tr><td><strong>Shadow</strong></td><td>Shadow</td><td>Subtle <code>0 1px 2px</code></td><td>Button drop shadow.</td></tr>
+</tbody>
+</table>
+
+<h4>Highlighted Plan Button</h4>
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td><strong>Text Color</strong></td><td>Color</td><td><code>#4f46e5</code></td></tr>
+<tr><td><strong>Background</strong></td><td>Color</td><td><code>#ffffff</code></td></tr>
+<tr><td><strong>Hover Text Color</strong></td><td>Color</td><td><code>#4338ca</code></td></tr>
+<tr><td><strong>Hover Background</strong></td><td>Color</td><td><code>#eef2ff</code></td></tr>
+</tbody>
+</table>
+
+<!-- ---------------------------------------------------------------- -->
+<h3 id="style-cycles">3.10 Cycle Switcher</h3>
+<p>Styles the billing-cycle pill switcher — same control set as the base Pricing Table block.</p>
+<table>
+<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Track Background</strong></td><td>Color</td><td><code>#f3f4f6</code></td><td>The pill track behind the cycle buttons.</td></tr>
+<tr><td><strong>Active Typography / Background / Text Color / Shadow</strong></td><td>Typography + Colors + Shadow</td><td>Manrope 600, 15px / <code>#4f46e5</code> / <code>#ffffff</code> / subtle shadow</td><td>The currently selected cycle.</td></tr>
+<tr><td><strong>Inactive Typography / Background / Text Color</strong></td><td>Typography + Colors</td><td>Manrope 600, 15px / transparent / <code>#4b5563</code></td><td>Unselected cycles.</td></tr>
+<tr><td><strong>Discount Typography / Background / Text Color</strong></td><td>Typography + Colors</td><td>Manrope 700, 11px / <code>#d1fae5</code> / <code>#047857</code></td><td>The "Save 20%"-style badge on a cycle pill.</td></tr>
+</tbody>
+</table>
+
+<!-- ================================================================ -->
+<h2 id="interactions">4. Frontend Interactions</h2>
+<p>Everything below works out of the box on the published page:</p>
+<ul>
+	<li><strong>Sticky plan header</strong> — the plan row pins to the top while scrolling, switches to a compact state (descriptions hide, sticky shadow appears), and respects the <em>Sticky Offset</em> for fixed site headers. Frontend only; the editor preview keeps it static on purpose.</li>
+	<li><strong>Billing-cycle switcher</strong> — clicking a cycle updates every plan's price and period instantly; discount badges show on the configured cycles.</li>
+	<li><strong>Collapsible groups</strong> — clicking a group band expands or collapses it; the optional <em>Expand all / Collapse all</em> button controls every group at once. The collapse animation is disabled automatically for visitors with <em>reduced motion</em> enabled in their OS.</li>
+	<li><strong>Tooltips</strong> — open on mouse hover <em>and</em> keyboard focus (<span class="kbd">Tab</span> to the "i" icon).</li>
+	<li><strong>Row + column hover</strong> — hovering a cell washes its row and its plan column for crosshair-style scanning (each can be turned off in <a href="#table-layout">Table Layout</a>).</li>
+	<li><strong>Mobile modes</strong> — Selector / Scroll / Accordion below the breakpoint, as configured in <a href="#sticky-mobile">Sticky &amp; Mobile</a>.</li>
+	<li><strong>Accessible markup</strong> — real table semantics via ARIA roles, labelled icons, and keyboard-operable group toggles.</li>
+</ul>
+
+<span class="screenshot">[screenshot: the frontend mid-scroll with the sticky header in its compact stuck state — descriptions hidden, sticky shadow visible, "Support &amp; security" group collapsed]</span>
+<span class="caption">The sticky header in its compact state during scroll.</span>
+
+<!-- ================================================================ -->
+<h2 id="pro-free">5. Pro vs Free</h2>
+<ul>
+	<li>The free version of B Pricing Table includes the base <strong>Pricing Table</strong> block — pricing cards with a built-in monthly/yearly/lifetime cycle switcher.</li>
+	<li>The <strong>Pricing Comparison Table</strong> block is <strong>Pro only</strong>. It is registered only when a premium license is active, so it will not appear in the inserter for free users (the dashboard Blocks page shows it as a locked Premium block).</li>
+	<li>Both blocks share the same billing-cycle concept and the same design language (Manrope, soft shadows, rounded cards), so the typical Pro setup is: pricing cards at the top of the page, the comparison table below them under a "Compare all features" heading.</li>
+	<li>Existing pages keep working if a license lapses — the block simply stops being insertable until the license is reactivated.</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="faq">6. Tips, FAQ &amp; Troubleshooting</h2>
+
+<h4>The block doesn't show up in the inserter.</h4>
+<p>This is a Pro block. Check that (1) B Pricing Table Pro is installed and the license is activated, and (2) the block is enabled under <strong>B Pricing Table &rarr; Blocks</strong>. After activating the license, reload the editor.</p>
+
+<h4>The sticky header isn't sticking in the editor.</h4>
+<p>That's intentional — sticky positioning is frontend-only so the header never overlaps the editor toolbar. Preview or publish the page to see it.</p>
+
+<h4>The sticky header hides behind my site's fixed navigation bar.</h4>
+<p>Set <strong>Sticky Offset</strong> (General &rarr; Sticky &amp; Mobile) to your navigation bar's height, e.g. <code>72px</code>.</p>
+
+<h4>How do I show "Contact us" instead of a price?</h4>
+<p>Fill the plan's <strong>Custom Price Text</strong> field (e.g. "Let's talk"). It replaces the numeric price for every billing cycle.</p>
+
+<h4>I removed a plan — are my feature cells broken now?</h4>
+<p>No. Plan add/remove/duplicate keeps every row's cell values aligned per column automatically. A newly added plan starts with a dash in every row; just go through Feature Groups &amp; Rows and set its values.</p>
+
+<h4>Why is Accent Color hidden for one of my plans?</h4>
+<p>Accent Color is only available for plans that are <em>not</em> highlighted — the highlighted plan uses the Highlighted Plan style panel (gradient, ring, wash, badge) instead.</p>
+
+<h4>Why can't I disable the last billing cycle?</h4>
+<p>At least one cycle must stay enabled so plans always have a price to show. To hide the switcher entirely, turn off <strong>Enable Cycle Switcher</strong> — the table then uses the default cycle's prices. The switcher also hides itself automatically when only one cycle is enabled.</p>
+
+<h4>My table is cramped on tablets.</h4>
+<p>Use the responsive controls: lower the <strong>First Column Width</strong> for tablet, reduce <strong>Cell Padding</strong> (Style &rarr; Feature Cells) per device, or raise the <strong>Mobile Breakpoint</strong> so the mobile mode kicks in earlier. With many plans, also consider the <strong>Full</strong> alignment.</p>
+
+<h4>Best-practice tips</h4>
+<ul>
+	<li>Highlight exactly one plan — the one you want most people to choose — and give it the badge.</li>
+	<li>Keep group labels short and put nuance in tooltips instead of long feature labels.</li>
+	<li>Enable the <strong>Footer CTA Row</strong> on long tables so the buy button is always one glance away.</li>
+	<li>Prefer the <strong>Selector</strong> mobile mode — comparison tables convert better on phones without horizontal scrolling.</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="related">7. Related Links</h2>
+<ul>
+	<li><a href="https://bplugins.com/docs/" target="_blank" rel="noopener">bPlugins documentation hub</a></li>
+	<li><a href="https://bplugins.com/" target="_blank" rel="noopener">bPlugins — all plugins</a></li>
+	<li>B Pricing Table — base Pricing Table block documentation (pricing cards &amp; cycle switcher)</li>
+	<li><a href="https://developer.wordpress.org/block-editor/" target="_blank" rel="noopener">WordPress Block Editor Handbook</a></li>
+</ul>
+
+<footer>
+	<p>Pricing Comparison Table — part of <strong>B Pricing Table Pro</strong> v2.2.0 · Block: <code>bptb/pricing-comparison</code></p>
+	<p>Still stuck? Reach out to the bPlugins support team — we're happy to help.</p>
+</footer>
+
+</div>
+</body>
+</html>

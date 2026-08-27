@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Test Guide — Wellness Pricing (bptb/wellness-pricing)</title>
+<style>
+  :root{
+    --sand:#f4efe6; --oat:#fcfaf4; --sage:#7a8a5f; --sage-deep:#65754b;
+    --terracotta:#c77b53; --bark:#3d3a2e; --line:#e4dccb; --muted:#8a8a72;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#f8f4ec,#f4efe6);color:var(--bark);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Manrope",sans-serif;line-height:1.6;padding:32px 18px}
+  .wrap{max-width:980px;margin:0 auto}
+  header{background:var(--oat);border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 14px 36px -18px rgba(90,100,70,.16);padding:28px 30px;margin-bottom:26px}
+  h1{font-family:"Playfair Display",Georgia,serif;font-size:30px;margin:0 0 6px;letter-spacing:.2px}
+  h2{font-family:"Playfair Display",Georgia,serif;font-size:22px;margin:34px 0 10px;
+    border-bottom:2px solid rgba(122,138,95,.30);padding-bottom:6px}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--sage-deep)}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:13.5px;color:var(--muted);margin-top:12px}
+  .meta b{color:var(--bark);font-weight:600}
+  .badge{display:inline-block;background:var(--terracotta);color:var(--oat);font-size:11px;
+    font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 11px;vertical-align:middle}
+  .chip{display:inline-block;background:rgba(122,138,95,.16);color:#5c6b3d;border-radius:999px;
+    padding:2px 10px;font-size:12px;font-weight:600}
+  p{margin:8px 0}
+  code,kbd{background:#efe9dc;border:1px solid var(--line);border-radius:6px;padding:1px 6px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#5c5640}
+  table{width:100%;border-collapse:collapse;background:var(--oat);border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;margin:10px 0 4px;box-shadow:0 14px 36px -22px rgba(90,100,70,.16)}
+  th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+  th{background:#eee7d8;font-weight:700;color:var(--bark)}
+  tr:last-child td{border-bottom:none}
+  td.num{width:34px;text-align:center;color:var(--sage-deep);font-weight:700}
+  .ck{width:46px;text-align:center;font-size:20px;color:var(--sage)}
+  .note{background:#e3e7d6;border:1px solid rgba(122,138,95,.45);border-radius:12px;
+    padding:14px 16px;margin:14px 0;font-size:13.5px}
+  .pro{background:rgba(199,123,83,.12);border:1px solid rgba(199,123,83,.4);border-radius:12px;
+    padding:14px 16px;margin:14px 0;font-size:13.5px}
+  ol.setup{padding-left:22px} ol.setup li{margin:6px 0}
+  .signoff td{height:40px}
+  .swatch{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.12);
+    vertical-align:middle;margin-right:6px}
+  footer{margin-top:34px;font-size:12.5px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Wellness Pricing — Manual Test Guide</h1>
+  <p>Calm earthy-zen yoga &amp; wellness membership pricing table. <span class="badge">Pro only</span></p>
+  <div class="meta">
+    <span><b>Block:</b> <code>bptb/wellness-pricing</code> ("Wellness Pricing")</span>
+    <span><b>Dashboard title:</b> Yoga &amp; Wellness Pricing</span>
+    <span><b>Plugin version:</b> 2.12.0</span>
+    <span><b>Date:</b> 2026-06-13</span>
+    <span><b>Local site:</b> <code>http://localhost:8882/</code></span>
+  </div>
+</header>
+
+<div class="pro">
+  <b>Pro-only block.</b> This block only appears in the inserter when a premium licence is active
+  (<code>BPTB_HAS_PRO &amp;&amp; bptbIsPremium()</code>) and it is not switched off on the dashboard Blocks page.
+  Free users never see it. The base <code>bptb/pricing-table</code> block is always available.
+</div>
+
+<h2>Setup</h2>
+<ol class="setup">
+  <li>Confirm the Studio site is running and you are an admin: open
+    <code>http://localhost:8882/wp-admin/</code> (admin / the password from <code>studio site status</code>).</li>
+  <li>Confirm premium is active. On the plugin dashboard (<b>B Pricing Table</b> menu) the
+    <b>Yoga &amp; Wellness Pricing</b> block should appear on the Blocks tab with a sage-leaf icon and an unlocked state.</li>
+  <li>Create a new Page: <b>Pages &rarr; Add New</b>.</li>
+  <li>Click the <kbd>+</kbd> inserter, search for <b>Wellness</b> (or "Wellness Pricing"). Insert the block.</li>
+  <li>You should immediately see a finished, on-brand table with <b>no configuration needed</b> — proceed through the matrix below.</li>
+</ol>
+
+<h2>1. On-insert appearance (editor)</h2>
+<table>
+  <tr><th class="num">#</th><th>Check</th><th>Steps</th><th>Expected result</th><th class="ck">P/F</th></tr>
+  <tr><td class="num">1</td><td>Calm canvas</td><td>Insert the block; look at the section background.</td>
+    <td>Warm sand/oat wash <span class="swatch" style="background:#f4efe6"></span><code>#F8F4EC&rarr;#F4EFE6</code>, not pure white.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">2</td><td>Standard cards</td><td>Look at the Ground &amp; Sanctuary cards.</td>
+    <td>Warm off-white/oat <span class="swatch" style="background:#fcfaf4"></span><code>#FCFAF4</code>, faint oat hairline border, soft diffuse shadow, generously rounded (~18px).</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">3</td><td>Featured "Flow" card</td><td>Look at the middle plan.</td>
+    <td>Deeper muted-sage card <span class="swatch" style="background:#e3e7d6"></span><code>#E3E7D6</code>, terracotta-trimmed hairline, softer elevation, and visibly <b>lifted</b> (raised ~14px above its neighbours).</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">4</td><td>"MOST PRACTICED" badge</td><td>Look at the top of the Flow card.</td>
+    <td>Terracotta <span class="swatch" style="background:#c77b53"></span> pill with warm-cream uppercase text reading <span class="badge">MOST PRACTICED</span>.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">5</td><td>Typography</td><td>Compare plan names/prices vs body text.</td>
+    <td>Plan names + price amounts in a serif (Playfair Display); descriptions/features/CTA in Manrope sans. If Playfair fails to load, it degrades to a serif/sans gracefully — no crash.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">6</td><td>Distinctness</td><td>Eyeball the palette.</td>
+    <td>Reads clearly as calm green/earth/sand — <b>not</b> the salon blush/rose-gold and <b>not</b> the course brighter emerald.</td><td class="ck">&#9744;</td></tr>
+</table>
+
+<h2>2. Sample content</h2>
+<table>
+  <tr><th class="num">#</th><th>Check</th><th>Steps</th><th>Expected result</th><th class="ck">P/F</th></tr>
+  <tr><td class="num">7</td><td>Tier names</td><td>Read the three plan names.</td>
+    <td><b>Ground</b> &middot; <b>Flow</b> (featured) &middot; <b>Sanctuary</b>.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">8</td><td>Monthly prices</td><td>Read each price.</td>
+    <td>$79 / $129 / $179 with a <code>/mo</code> period.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">9</td><td>Descriptions</td><td>Read the line under each price.</td>
+    <td>"Ease into a steady, mindful practice." / "Our most-loved plan for an unlimited, balanced routine." / "All-access for you and your household."</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">10</td><td>CTAs</td><td>Read each button label.</td>
+    <td>"Start Practicing" / "Join the Studio" / "Become a Member", each with a trailing arrow.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">11</td><td>Feature checklist</td><td>Read the rows on each card.</td>
+    <td>Ground: 4 included, 2 excluded (Unlimited in-studio, Guest passes). Flow: 5 included, 1 excluded (Family sharing). Sanctuary: all 6 included. Class/access copy (e.g. "6 classes / month", "On-demand video library").</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">12</td><td>Check icons</td><td>Inspect the row icons.</td>
+    <td>Included = sage check in a soft sage chip; excluded = muted sage-gray icon (never harsh red).</td><td class="ck">&#9744;</td></tr>
+</table>
+
+<h2>3. Billing-cycle toggle</h2>
+<table>
+  <tr><th class="num">#</th><th>Check</th><th>Steps</th><th>Expected result</th><th class="ck">P/F</th></tr>
+  <tr><td class="num">13</td><td>Default state</td><td>Look at the centered pill toggle above the cards.</td>
+    <td>"Monthly | Annual"; Monthly is the active (terracotta-filled) segment by default.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">14</td><td>Switch to Annual</td><td>Click <b>Annual</b>.</td>
+    <td>Prices swap to the lower per-month figures: $66 / $108 / $149, and a quiet <span class="chip">Save 2 Months</span> chip appears beside the toggle.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">15</td><td>Active/inactive styling</td><td>Toggle back and forth.</td>
+    <td>Active segment = terracotta fill with cream text; inactive = sage-gray. Switch animates smoothly.</td><td class="ck">&#9744;</td></tr>
+</table>
+
+<h2>4. Settings panels (Inspector)</h2>
+<div class="note">All controls are the base <code>bptb/pricing-table</code> Inspector panels, unlocked for Pro. Open the block's
+sidebar (gear icon) and confirm each panel works on this variant.</div>
+<table>
+  <tr><th class="num">#</th><th>Panel / option</th><th>Steps</th><th>Expected result</th><th class="ck">P/F</th></tr>
+  <tr><td class="num">16</td><td>Cycles</td><td>Edit a cycle label / discount text; toggle Lifetime on.</td><td>Toggle relabels live; Lifetime can be enabled and shows lifetime prices.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">17</td><td>Plans / pricing tables</td><td>Edit a plan name, price, description, CTA label/URL; add/remove a plan.</td><td>Edits reflect live; "Most Practiced" stays on exactly one card.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">18</td><td>Features</td><td>Toggle a feature's included/excluded state; edit text; add a row.</td><td>Icon flips between sage check and muted exclude; text updates live.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">19</td><td>Columns / gaps</td><td>Change desktop columns (3&rarr;2), column gap, row gap.</td><td>Grid reflows accordingly.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">20</td><td>Deep styling (styles)</td><td>Change card bg, radius, shadow, typography colors; featured overrides.</td><td>Each control updates the rendered card; featured override only affects the Flow card.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">21</td><td>Popular badge (options)</td><td>Edit the badge text/colors.</td><td>Badge text + style update live.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">22</td><td>Style variations</td><td>Switch between Basic / Standard / Ultimate in the Styles tab.</td><td>All three apply and stay on-brand (wellness palette).</td><td class="ck">&#9744;</td></tr>
+</table>
+
+<h2>5. Responsive</h2>
+<table>
+  <tr><th class="num">#</th><th>Viewport</th><th>Steps</th><th>Expected result</th><th class="ck">P/F</th></tr>
+  <tr><td class="num">23</td><td>Desktop</td><td>Use the editor Desktop preview / view the published page wide.</td><td>3 columns, featured card lifted.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">24</td><td>Tablet</td><td>Editor Tablet preview / ~800px window.</td><td>2 columns, layout intact.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">25</td><td>Mobile</td><td>Editor Mobile preview / &le;768px window.</td><td>1 column, cards stack cleanly, featured-card lift collapses (no overlap).</td><td class="ck">&#9744;</td></tr>
+</table>
+
+<h2>6. Save &rarr; reload &rarr; frontend</h2>
+<table>
+  <tr><th class="num">#</th><th>Check</th><th>Steps</th><th>Expected result</th><th class="ck">P/F</th></tr>
+  <tr><td class="num">26</td><td>Persistence</td><td>Make a small edit, Publish, then reload the editor.</td><td>Edits survive reload; no console errors.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">27</td><td>Frontend render</td><td>Open the published page (View).</td><td>Table renders identically to the editor; toggle works; CTAs are clickable links.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">28</td><td>CTA hover</td><td>Hover the buttons on the frontend.</td><td>Standard cards sage &rarr; deeper sage hover; featured card terracotta &rarr; deeper terracotta hover; cream text throughout.</td><td class="ck">&#9744;</td></tr>
+</table>
+
+<h2>7. Pro-gated behavior</h2>
+<table>
+  <tr><th class="num">#</th><th>Check</th><th>Steps</th><th>Expected result</th><th class="ck">P/F</th></tr>
+  <tr><td class="num">29</td><td>Disable on dashboard</td><td>On the plugin dashboard Blocks tab, switch <b>Yoga &amp; Wellness Pricing</b> off; reload the editor.</td><td>The block disappears from the inserter; all other blocks remain.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">30</td><td>Re-enable</td><td>Switch it back on; reload.</td><td>Block reappears in the inserter and renders normally.</td><td class="ck">&#9744;</td></tr>
+</table>
+
+<h2>8. Regression checks (must still pass)</h2>
+<table>
+  <tr><th class="num">#</th><th>Check</th><th>Steps</th><th>Expected result</th><th class="ck">P/F</th></tr>
+  <tr><td class="num">31</td><td>Base block</td><td>Insert <code>bptb/pricing-table</code> on a page; publish; view.</td><td>Renders and behaves exactly as before — no visual or functional change.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">32</td><td>Sibling variants</td><td>Spot-check saas / hosting / gym / course / agency / salon pricing.</td><td>Each still inserts and renders with its own theme — unaffected.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">33</td><td>Legacy element blocks</td><td>Spot-check pricing-comparison / price-list / pricing-slider / coupon-box.</td><td>All still render.</td><td class="ck">&#9744;</td></tr>
+  <tr><td class="num">34</td><td>Dashboard</td><td>Open the plugin dashboard.</td><td>Loads with no errors; the new block appears alongside the others.</td><td class="ck">&#9744;</td></tr>
+</table>
+
+<h2>Sign-off</h2>
+<table class="signoff">
+  <tr><th>Item</th><th>Result</th></tr>
+  <tr><td>Tester name</td><td></td></tr>
+  <tr><td>Date</td><td></td></tr>
+  <tr><td>Sections 1&ndash;8 all PASS?</td><td>&#9744; PASS &nbsp;&nbsp; &#9744; FAIL</td></tr>
+  <tr><td>Blockers found (list)</td><td></td></tr>
+  <tr><td>Overall verdict</td><td>&#9744; APPROVED &nbsp;&nbsp; &#9744; SEND BACK TO BUILDER</td></tr>
+</table>
+
+<footer>
+  Generated for the /bptb-pipeline QA phase &mdash; b-pricing-table v2.12.0 &mdash; bptb/wellness-pricing.
+</footer>
+
+</div>
+</body>
+</html>

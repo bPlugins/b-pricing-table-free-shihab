@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Price List Block — Documentation | Pricing Table Block Pro</title>
+<style>
+	:root {
+		--ink: #1c1917;
+		--muted: #57534e;
+		--accent: #b45309;
+		--line: #e7e5e4;
+		--paper: #fffdf8;
+		--code-bg: #f5f5f4;
+	}
+	* { box-sizing: border-box; }
+	body {
+		margin: 0;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+		color: var(--ink);
+		background: #fff;
+		line-height: 1.65;
+		font-size: 16px;
+	}
+	.wrap { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
+	header.docHead { border-bottom: 2px solid var(--line); padding-bottom: 20px; margin-bottom: 28px; }
+	.crumbs { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+	.crumbs a { color: var(--accent); text-decoration: none; }
+	h1 { font-size: 34px; margin: 0 0 8px; line-height: 1.2; }
+	.lede { font-size: 17px; color: var(--muted); margin: 0; }
+	.badge-pro {
+		display: inline-block; background: var(--accent); color: #fff; font-size: 12px;
+		font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+		border-radius: 999px; padding: 3px 12px; vertical-align: middle; margin-left: 8px;
+	}
+	h2 { font-size: 25px; margin: 44px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+	h3 { font-size: 19px; margin: 28px 0 8px; }
+	h4 { font-size: 16px; margin: 22px 0 6px; }
+	p, ul, ol { margin: 0 0 14px; }
+	ul, ol { padding-left: 24px; }
+	li { margin-bottom: 5px; }
+	a { color: var(--accent); }
+	code {
+		background: var(--code-bg); border: 1px solid var(--line); border-radius: 4px;
+		padding: 1px 6px; font-size: 0.88em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	}
+	table { border-collapse: collapse; width: 100%; margin: 14px 0 22px; font-size: 14.5px; }
+	th, td { border: 1px solid var(--line); padding: 8px 11px; text-align: left; vertical-align: top; }
+	th { background: var(--paper); font-weight: 700; }
+	td:first-child { white-space: nowrap; font-weight: 600; }
+	.screenshot {
+		background: var(--paper); border: 1px dashed #d6d3d1; border-radius: 10px;
+		padding: 18px 20px; margin: 16px 0 22px; color: var(--muted); font-size: 14px;
+	}
+	.screenshot strong { color: var(--ink); }
+	.note {
+		background: #fffbeb; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0;
+		padding: 12px 16px; margin: 16px 0 22px; font-size: 15px;
+	}
+	.tip {
+		background: #f0fdf4; border-left: 4px solid #16a34a; border-radius: 0 8px 8px 0;
+		padding: 12px 16px; margin: 16px 0 22px; font-size: 15px;
+	}
+	nav.toc {
+		background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+		padding: 20px 24px; margin: 0 0 12px;
+	}
+	nav.toc h2 { border: 0; margin: 0 0 10px; padding: 0; font-size: 18px; }
+	nav.toc ol { margin: 0; columns: 2; column-gap: 36px; font-size: 15px; }
+	nav.toc ol ol { columns: 1; margin-top: 4px; }
+	nav.toc a { text-decoration: none; }
+	nav.toc a:hover { text-decoration: underline; }
+	footer.docFoot { margin-top: 56px; border-top: 2px solid var(--line); padding-top: 18px; font-size: 14px; color: var(--muted); }
+	@media (max-width: 640px) { nav.toc ol { columns: 1; } h1 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="docHead">
+	<div class="crumbs"><a href="https://bplugins.com/">Home</a> &rsaquo; <a href="https://bplugins.com/docs/">Docs</a> &rsaquo; <a href="https://bplugins.com/products/pricing-table-block/">Pricing Table Block</a> &rsaquo; Price List</div>
+	<h1>Price List Block <span class="badge-pro">Pro</span></h1>
+	<p class="lede">Welcome to the official Price List block docs! Check each and every part of the block with screenshots and get suggestions directly from the plugin authors.</p>
+</header>
+
+<nav class="toc" aria-label="Table of contents">
+	<h2>Table of Contents</h2>
+	<ol>
+		<li><a href="#intro">What is the Price List block?</a></li>
+		<li><a href="#add-block">How to Add the Block</a></li>
+		<li><a href="#general-settings">General Settings</a>
+			<ol>
+				<li><a href="#items">Items</a></li>
+				<li><a href="#categories">Categories</a></li>
+				<li><a href="#layout">Layout</a></li>
+				<li><a href="#filter-tabs">Filter Tabs</a></li>
+				<li><a href="#header">Header</a></li>
+			</ol>
+		</li>
+		<li><a href="#style-settings">Style Settings</a></li>
+		<li><a href="#interactions">Interactions &amp; Animations</a></li>
+		<li><a href="#pro-notes">Pro vs Free</a></li>
+		<li><a href="#tips-faq">Tips, FAQ &amp; Troubleshooting</a></li>
+		<li><a href="#related">Related Links</a></li>
+	</ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="intro">What is the Price List block?</h2>
+<p>The <strong>Price List</strong> block (<code>bptb/price-list</code>) lets you publish an elegant, filterable list of services, dishes, or items in the WordPress block editor — no page builder required. Each item shows a name, an optional description, an optional image and badge, and a price connected to the name by a classic dotted leader line, just like a printed menu.</p>
+<p>Items are organized into <strong>categories</strong> (e.g. Starters / Mains / Desserts, or Hair / Spa), and visitors can switch between categories using <strong>filter tabs</strong> with a smooth fade or slide animation.</p>
+<p>It is built for:</p>
+<ul>
+	<li>Restaurant, café, and bar menus</li>
+	<li>Salon, spa, barber, and nail-studio service lists</li>
+	<li>Freelancer and agency à-la-carte rates ("from $450", "/hr")</li>
+	<li>Repair shops, garages, pet groomers, tutors, photographers — any "services &amp; prices" page</li>
+	<li>Sale or seasonal pricing, with the regular price struck through</li>
+</ul>
+<p>The block ships with a polished salon/spa sample (two categories, eight items, a badge, a sale price, and an image), so it looks great the moment you insert it. Four built-in layout presets — <strong>Classic, Card, Minimal, and Elegant</strong> — let you change the entire look with one click.</p>
+
+<div class="screenshot">[screenshot: the Price List block on the frontend with default content — header "Our Services", centered pill tabs (All / Hair &amp; Styling / Spa &amp; Massage), items with dotted leaders, one "Popular" badge, one struck-through sale price, and one item image]<br><strong>Caption:</strong> The Price List block, fully styled out of the box.</div>
+
+<!-- ============================================================ -->
+<h2 id="add-block">How to Add the Block</h2>
+<div class="note"><strong>Pro block:</strong> Price List is a premium block. It appears in the block inserter only when <strong>Pricing Table Block Pro</strong> is installed and your license is active. See <a href="#pro-notes">Pro vs Free</a> below.</div>
+<ol>
+	<li>Open the page or post where you want the price list and click the <strong>+</strong> (block inserter) button.</li>
+	<li>Search for <strong>"Price List"</strong> — it also matches the keywords <em>menu</em>, <em>restaurant menu</em>, <em>services</em>, and <em>salon</em>.</li>
+	<li>Click the block to insert it. It loads with ready-made sample content you can edit in place.</li>
+	<li>Select the block and open the right-hand sidebar (the <strong>Settings</strong> panel). All options live in two tabs: <strong>General</strong> and <strong>Style</strong>.</li>
+</ol>
+<div class="screenshot">[screenshot: the block inserter with "price list" typed in the search box and the Price List block highlighted in the results]<br><strong>Caption:</strong> Finding the Price List block in the inserter.</div>
+<p>The block supports <strong>Wide</strong> and <strong>Full</strong> alignment from the block toolbar, so it can stretch edge-to-edge on wide layouts.</p>
+
+<!-- ============================================================ -->
+<h2 id="general-settings">General Settings</h2>
+<p>Select the block and open the <strong>General</strong> tab in the sidebar. It contains five panels: <strong>Items, Categories, Layout, Filter Tabs,</strong> and <strong>Header</strong>.</p>
+
+<!-- ------------------------------------------------ -->
+<h3 id="items">Items</h3>
+<p>The <strong>Items</strong> panel is where you manage every entry in your list. A row of buttons at the top shows all items by name — click one to edit it. The fields below always apply to the currently selected item.</p>
+<div class="screenshot">[screenshot: the Items panel in the sidebar — the item navigation buttons at the top, with "Signature Cut &amp; Finish" selected, and its Name/Description/Category/price fields visible below]<br><strong>Caption:</strong> Editing a single item in the Items panel.</div>
+
+<table>
+	<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Name</td><td>Text</td><td>—</td><td>The item title (e.g. "Signature Cut &amp; Finish").</td></tr>
+		<tr><td>Description</td><td>Textarea</td><td>—</td><td>A short line shown under the name. Can be hidden globally with <em>Show Descriptions</em> in the Layout panel.</td></tr>
+		<tr><td>Category</td><td>Select</td><td>First category</td><td>Assigns the item to one of your categories (used for headings and filter tabs).</td></tr>
+		<tr><td>Currency</td><td>Text</td><td><code>$</code></td><td>The currency symbol shown before the price. Any text works (€, £, kr, …).</td></tr>
+		<tr><td>Price</td><td>Text</td><td>—</td><td>The amount. Free text, so "45", "45.50", or "Call us" are all fine.</td></tr>
+		<tr><td>Prefix</td><td>Text</td><td>empty</td><td>Small text before the price, e.g. <em>from</em>.</td></tr>
+		<tr><td>Suffix</td><td>Text</td><td>empty</td><td>Small text after the price, e.g. <em>/60 min</em> or <em>/hr</em>.</td></tr>
+		<tr><td>Sale Price</td><td>Toggle</td><td>Off</td><td>Turns on sale display: the regular price is struck through and the sale amount is shown next to it.</td></tr>
+		<tr><td>Sale Amount</td><td>Text</td><td>—</td><td>The discounted price. Only visible while <em>Sale Price</em> is on.</td></tr>
+		<tr><td>Show Image</td><td>Toggle</td><td>Off</td><td>Adds a thumbnail to the item. Reveals an image picker (<em>Select Image / Replace / Remove</em>) plus an <strong>Image Alt Text</strong> field for accessibility.</td></tr>
+		<tr><td>Show Badge</td><td>Toggle</td><td>Off</td><td>Adds a small pill label (e.g. "Popular", "New", "Chef's pick"). Reveals <strong>Badge Text</strong> plus optional <strong>Badge Background (override)</strong> and <strong>Badge Text Color (override)</strong> — leave the overrides empty to use the global badge style from the Style tab.</td></tr>
+		<tr><td>Link Whole Item</td><td>Toggle</td><td>Off</td><td>Makes the entire row clickable on the frontend. Reveals <strong>Link URL</strong> and an <strong>Open in New Tab</strong> toggle. (Links are inactive inside the editor so you can keep editing.)</td></tr>
+		<tr><td>Highlight this Item</td><td>Toggle</td><td>Off</td><td>Draws an accent ring and a soft color wash around the item to make it stand out. Colors are set under <em>Items → Highlighted Item</em> in the Style tab.</td></tr>
+		<tr><td>Visible</td><td>Toggle</td><td>On</td><td>Hide an item temporarily (e.g. sold out) without deleting it. Hidden items disappear from the frontend but stay in your list.</td></tr>
+	</tbody>
+</table>
+
+<h4>Reordering, duplicating, and adding items</h4>
+<p>Below the item fields you will find an action row:</p>
+<ul>
+	<li><strong>Move up / Move down</strong> (arrow buttons) — change the item's position in the list.</li>
+	<li><strong>Remove</strong> — delete the selected item (available when you have more than one item).</li>
+	<li><strong>Duplicate</strong> — copy the selected item, including all its settings.</li>
+	<li><strong>Add New Item</strong> — appends a fresh item (named "New Item") to the list and selects it.</li>
+</ul>
+
+<!-- ------------------------------------------------ -->
+<h3 id="categories">Categories</h3>
+<p>Categories group your items and power both the in-list headings and the filter tabs. Each category is shown as a small card in the panel.</p>
+<div class="screenshot">[screenshot: the Categories panel showing the "Hair &amp; Styling" and "Spa &amp; Massage" category cards with their move/remove icons, the "Add New Category" button, and the "Show Category Headings" toggle]<br><strong>Caption:</strong> Managing categories.</div>
+
+<table>
+	<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Label</td><td>Text</td><td>—</td><td>The category name shown in headings and on its filter tab.</td></tr>
+		<tr><td>Description (optional)</td><td>Text</td><td>empty</td><td>A short subline shown under the category heading in the list.</td></tr>
+		<tr><td>Move up / Move down</td><td>Buttons</td><td>—</td><td>Reorder categories — this also reorders the sections and tabs.</td></tr>
+		<tr><td>Remove category</td><td>Button</td><td>—</td><td>Deletes the category. Its items are automatically moved to the first remaining category, and if it was the default tab, the default resets to "All". (Available when you have more than one category.)</td></tr>
+		<tr><td>Add New Category</td><td>Button</td><td>—</td><td>Adds a new category named "New Category".</td></tr>
+		<tr><td>Show Category Headings</td><td>Toggle</td><td>On</td><td>Shows or hides the category heading band (label, accent underline, and optional description) above each group of items in the list. You can use headings, tabs, or both.</td></tr>
+	</tbody>
+</table>
+
+<!-- ------------------------------------------------ -->
+<h3 id="layout">Layout</h3>
+<p>The Layout panel controls the overall arrangement of the list. Several options are <strong>responsive</strong> — look for the device switcher (Desktop / Tablet / Mobile) next to the label and set a different value per device.</p>
+<div class="screenshot">[screenshot: the Layout panel with the Preset button group (Classic / Card / Minimal / Elegant), the responsive Columns slider, gap controls, and the Leader Style / Image / Price Position controls]<br><strong>Caption:</strong> The Layout panel.</div>
+
+<table>
+	<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Preset</td><td>Button group</td><td>Classic</td><td>One-click look: <strong>Classic</strong> (name … dotted leader … price), <strong>Card</strong> (each item on its own soft card with image left and hover lift), <strong>Minimal</strong> (no leader, hairline dividers, price right-aligned), <strong>Elegant</strong> (serif names and headings, centered category headings). See <a href="#presets-detail">preset details</a> below.</td></tr>
+		<tr><td>Columns</td><td>Slider, 1–3, responsive</td><td>1 / 1 / 1</td><td>How many columns the items flow into on Desktop / Tablet / Mobile.</td></tr>
+		<tr><td>Row Gap</td><td>Unit (px/em/rem), responsive</td><td>28px / 24px / 20px</td><td>Vertical space between items.</td></tr>
+		<tr><td>Column Gap</td><td>Unit (px/em/rem), responsive</td><td>48px / 32px / 24px</td><td>Horizontal space between columns (when Columns &gt; 1).</td></tr>
+		<tr><td>Leader Style</td><td>Select</td><td>Dotted</td><td>The line between the name and the price: <strong>Dotted, Dashed, Solid,</strong> or <strong>None</strong>. The leader is automatically hidden in the Minimal preset.</td></tr>
+		<tr><td>Image Position</td><td>Button group</td><td>Left</td><td>Where item images sit relative to the text: <strong>Left, Right,</strong> or <strong>Top</strong>.</td></tr>
+		<tr><td>Image Shape</td><td>Button group</td><td>Rounded</td><td><strong>Rounded</strong> (uses the radius set in the Style tab), <strong>Circle</strong>, or <strong>Square</strong>.</td></tr>
+		<tr><td>Price Position</td><td>Button group</td><td>Inline</td><td><strong>Inline</strong> keeps the price on the same line as the name (with the leader). <strong>Under</strong> places the price beneath the name.</td></tr>
+		<tr><td>Price Under Name on Mobile</td><td>Toggle</td><td>Off</td><td>Only shown when Price Position is <em>Inline</em>. On small screens (≤640px) the price drops under the name to avoid cramped rows.</td></tr>
+		<tr><td>Show Descriptions</td><td>Toggle</td><td>On</td><td>Show or hide every item description at once.</td></tr>
+		<tr><td>Show Images</td><td>Toggle</td><td>On</td><td>Show or hide all item images at once (per-item images still keep their settings).</td></tr>
+		<tr><td>Show Dividers</td><td>Toggle</td><td>Off</td><td>Draws a hairline under each item. Always on in the Minimal preset. Divider color/width/style live in the Style tab → Items.</td></tr>
+		<tr><td>Text Align</td><td>Button group</td><td>Left</td><td>Aligns item text <strong>Left, Center,</strong> or <strong>Right</strong>.</td></tr>
+	</tbody>
+</table>
+
+<h4 id="presets-detail">What each preset changes</h4>
+<ul>
+	<li><strong>Classic</strong> — the traditional menu look: name, dotted leader, price; transparent rows on the warm container background.</li>
+	<li><strong>Card</strong> — each item gets its own card background, padding, radius and shadow (from Style → Items), plus the hover lift effect.</li>
+	<li><strong>Minimal</strong> — hides the leader line and shows hairline dividers between items for a clean, editorial list.</li>
+	<li><strong>Elegant</strong> — switches item names, category headings, and the header title to a serif typeface and centers category headings — no extra font download required.</li>
+</ul>
+<div class="screenshot">[screenshot: a 2x2 grid comparing the same content rendered in the Classic, Card, Minimal, and Elegant presets]<br><strong>Caption:</strong> The four layout presets.</div>
+<div class="tip"><strong>Tip:</strong> Presets only change the arrangement — your items, colors, and typography settings are kept, so you can switch presets freely while designing.</div>
+
+<!-- ------------------------------------------------ -->
+<h3 id="filter-tabs">Filter Tabs</h3>
+<p>Filter tabs let visitors switch between categories without reloading the page. Tabs appear above the list when enabled and you have at least two categories.</p>
+<div class="screenshot">[screenshot: the Filter Tabs panel with Enable Category Tabs on, the "All" tab options, and the Alignment / Tab Style / Filter Animation button groups]<br><strong>Caption:</strong> Configuring the filter tabs.</div>
+
+<table>
+	<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Enable Category Tabs</td><td>Toggle</td><td>On</td><td>Turns the tab bar on or off. Tabs only render when there are at least two categories.</td></tr>
+		<tr><td>Show "All" Tab</td><td>Toggle</td><td>On</td><td>Adds a first tab that shows every category at once.</td></tr>
+		<tr><td>"All" Tab Label</td><td>Text</td><td>All</td><td>Rename the "All" tab (e.g. "Everything", "Full Menu").</td></tr>
+		<tr><td>Alignment</td><td>Button group</td><td>Center</td><td>Aligns the tab bar <strong>Left, Center,</strong> or <strong>Right</strong>.</td></tr>
+		<tr><td>Tab Style</td><td>Button group</td><td>Pills</td><td><strong>Pills</strong> (rounded chips), <strong>Underline</strong> (text tabs with an active underline), or <strong>Buttons</strong> (rectangular buttons).</td></tr>
+		<tr><td>Filter Animation</td><td>Button group</td><td>Fade</td><td>How items appear when switching tabs: <strong>Fade, Slide,</strong> or <strong>None</strong>. Automatically disabled for visitors with <em>reduced motion</em> enabled in their OS.</td></tr>
+		<tr><td>Default Category</td><td>Select</td><td>All</td><td>Which tab is active when the page loads — "All" (if shown) or any single category.</td></tr>
+	</tbody>
+</table>
+<div class="note"><strong>Accessibility built in:</strong> the tab bar uses proper <code>tablist</code>/<code>tab</code> roles, and visitors can move between tabs with the Left/Right arrow keys plus Home/End. Filtered-out sections are hidden with the standard <code>hidden</code> attribute so screen readers stay in sync.</div>
+
+<!-- ------------------------------------------------ -->
+<h3 id="header">Header</h3>
+<p>An optional title and subtitle displayed above the tabs and list.</p>
+<table>
+	<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Show Header</td><td>Toggle</td><td>On</td><td>Show or hide the header area.</td></tr>
+		<tr><td>Title</td><td>Text</td><td>Our Services</td><td>The main heading of the list.</td></tr>
+		<tr><td>Subtitle</td><td>Textarea</td><td>"Honest pricing for every treatment — no surprises at checkout."</td><td>A supporting line under the title.</td></tr>
+	</tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="style-settings">Style Settings</h2>
+<p>Open the <strong>Style</strong> tab in the sidebar to fine-tune every visual detail. It contains ten panels. Typography controls open a full editor (font family with Google Fonts, weight, size per device, line height, letter spacing, transform, and more); options marked <em>responsive</em> have a Desktop / Tablet / Mobile switcher.</p>
+<div class="screenshot">[screenshot: the Style tab open in the sidebar showing the list of panels — Container, Items, Name &amp; Description, Price &amp; Sale, Leader, Image, Badge, Category Headings, Filter Tabs, Header]<br><strong>Caption:</strong> The ten Style panels.</div>
+
+<h3>Container</h3>
+<p>Styles the outer wrapper of the whole block.</p>
+<table>
+	<thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Width</td><td>100% (responsive)</td><td>Container width per device (%, px, or em).</td></tr>
+		<tr><td>Background</td><td>Solid <code>#fffdf8</code></td><td>Solid color, gradient, or image background for the container.</td></tr>
+		<tr><td>Border</td><td><code>#e7e5e4</code>, 1px solid</td><td>Border color, width, and style.</td></tr>
+		<tr><td>Border Radius</td><td>16px all corners</td><td>Rounds the container corners (per-corner control).</td></tr>
+		<tr><td>Shadow</td><td>Soft drop shadow</td><td>Box shadow builder (offset, blur, spread, color, inset; multiple shadows supported).</td></tr>
+		<tr><td>Padding</td><td>40px / 32px / 24–18px (responsive)</td><td>Inner spacing per device (per-side control).</td></tr>
+	</tbody>
+</table>
+
+<h3>Items</h3>
+<p>Styles each item row or card, plus the highlighted-item accent.</p>
+<table>
+	<thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Card Background</td><td><code>#ffffff</code></td><td>Item background. Mainly visible in the <strong>Card</strong> preset.</td></tr>
+		<tr><td>Hover Background</td><td>empty</td><td>Background color when hovering an item (optional).</td></tr>
+		<tr><td>Card Radius</td><td>14px all corners</td><td>Item corner rounding (Card preset).</td></tr>
+		<tr><td>Card Padding</td><td>18×20px / 16px / 14px (responsive)</td><td>Inner spacing of each item card per device.</td></tr>
+		<tr><td>Card Shadow</td><td>Soft shadow</td><td>Resting shadow on item cards.</td></tr>
+		<tr><td>Hover Shadow</td><td>Deeper shadow</td><td>Shadow shown while hovering an item.</td></tr>
+		<tr><td>Hover Lift</td><td>On</td><td>Items rise slightly on hover (with the hover shadow). Disabled for reduced-motion visitors.</td></tr>
+		<tr><td>Divider</td><td><code>#e7e5e4</code>, 1px solid</td><td>The hairline under items when <em>Show Dividers</em> (or the Minimal preset) is active.</td></tr>
+		<tr><td>Highlighted Item → Ring Color</td><td><code>#b45309</code></td><td>Outline color of items marked <em>Highlight this Item</em>.</td></tr>
+		<tr><td>Highlighted Item → Ring Width</td><td>1.5px</td><td>Outline thickness.</td></tr>
+		<tr><td>Highlighted Item → Wash</td><td><code>#b453090d</code></td><td>The translucent tint behind highlighted items.</td></tr>
+	</tbody>
+</table>
+
+<h3>Name &amp; Description</h3>
+<table>
+	<thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Name Typography</td><td>Manrope 700, 18/17/16px</td><td>Font settings for item names.</td></tr>
+		<tr><td>Name Color</td><td><code>#1c1917</code></td><td>Item name color.</td></tr>
+		<tr><td>Name Hover Color</td><td><code>#b45309</code></td><td>Name color while hovering the item.</td></tr>
+		<tr><td>Description Typography</td><td>Manrope 400, 14/13/13px</td><td>Font settings for descriptions.</td></tr>
+		<tr><td>Description Color</td><td><code>#78716c</code></td><td>Description text color.</td></tr>
+		<tr><td>Description Margin</td><td>6px top</td><td>Spacing around the description (per side).</td></tr>
+	</tbody>
+</table>
+
+<h3>Price &amp; Sale</h3>
+<table>
+	<thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Price Typography</td><td>Manrope 800, 18/17/16px</td><td>Font settings for the price (and currency symbol).</td></tr>
+		<tr><td>Price Color</td><td><code>#b45309</code></td><td>Price color.</td></tr>
+		<tr><td>Prefix/Suffix Typography</td><td>Manrope 500, 13/12/12px</td><td>Font for the small "from" / "/60 min" text.</td></tr>
+		<tr><td>Prefix/Suffix Color</td><td><code>#a8a29e</code></td><td>Prefix/suffix color.</td></tr>
+		<tr><td>Old Price Typography</td><td>Manrope 500, 14/13/13px</td><td>Font for the struck-through regular price on sale items.</td></tr>
+		<tr><td>Old Price Color</td><td><code>#a8a29e</code></td><td>Struck-through price color.</td></tr>
+		<tr><td>Sale Price Color</td><td><code>#b91c1c</code></td><td>Color of the discounted price.</td></tr>
+		<tr><td>Price Gap</td><td>8px</td><td>Space between the old and the sale price.</td></tr>
+	</tbody>
+</table>
+
+<h3>Leader</h3>
+<p>The dotted/dashed/solid line between name and price (its style is chosen in <a href="#layout">Layout</a>).</p>
+<table>
+	<thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Color</td><td><code>#d6d3d1</code></td><td>Leader line color.</td></tr>
+		<tr><td>Thickness</td><td>2px</td><td>Dot/line thickness.</td></tr>
+		<tr><td>Bottom Offset</td><td>6px</td><td>How far the leader sits below the text baseline.</td></tr>
+	</tbody>
+</table>
+
+<h3>Image</h3>
+<table>
+	<thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Size</td><td>64px / 56px / 48px (responsive)</td><td>Image dimensions per device.</td></tr>
+		<tr><td>Radius (Rounded shape)</td><td>12px all corners</td><td>Corner rounding used when Image Shape is <em>Rounded</em>.</td></tr>
+		<tr><td>Border</td><td>transparent, 0px</td><td>Optional border around the image.</td></tr>
+		<tr><td>Zoom on Hover</td><td>On</td><td>The image gently scales up while hovering the item. Disabled for reduced-motion visitors.</td></tr>
+	</tbody>
+</table>
+
+<h3>Badge</h3>
+<p>The global look of all badges. Individual items can override the background and text color in the Items panel.</p>
+<table>
+	<thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Typography</td><td>Manrope 700, 10px, uppercase</td><td>Badge font settings.</td></tr>
+		<tr><td>Background</td><td><code>#b45309</code></td><td>Badge pill background.</td></tr>
+		<tr><td>Text Color</td><td><code>#ffffff</code></td><td>Badge text color.</td></tr>
+		<tr><td>Radius</td><td>999px (full pill)</td><td>Badge corner rounding.</td></tr>
+		<tr><td>Padding</td><td>3px 10px</td><td>Badge inner spacing.</td></tr>
+		<tr><td>Position</td><td>Inline</td><td><strong>Inline</strong> shows the badge next to the item name; <strong>On Image</strong> pins it to the corner of the item image (the item needs an image for this).</td></tr>
+	</tbody>
+</table>
+
+<h3>Category Headings</h3>
+<table>
+	<thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Typography</td><td>Manrope 700, 13px, uppercase, +0.08em</td><td>Heading font settings.</td></tr>
+		<tr><td>Color</td><td><code>#44403c</code></td><td>Heading text color.</td></tr>
+		<tr><td>Accent Underline</td><td><code>#b45309</code></td><td>Color of the short accent line under each heading.</td></tr>
+		<tr><td>Alignment</td><td>Left</td><td>Left / Center / Right. (The Elegant preset centers headings automatically.)</td></tr>
+		<tr><td>Margin</td><td>18px bottom</td><td>Spacing around the heading band.</td></tr>
+	</tbody>
+</table>
+
+<h3>Filter Tabs</h3>
+<table>
+	<thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Tab Typography</td><td>Manrope 600, 14/14/13px</td><td>Font of inactive tabs.</td></tr>
+		<tr><td>Tab Color</td><td><code>#78716c</code></td><td>Inactive tab text color.</td></tr>
+		<tr><td>Tab Background</td><td>transparent</td><td>Inactive tab background.</td></tr>
+		<tr><td>Active Typography</td><td>Manrope 600, 14/14/13px</td><td>Font of the active tab.</td></tr>
+		<tr><td>Active Color</td><td><code>#fffdf8</code></td><td>Active tab text color.</td></tr>
+		<tr><td>Active Background</td><td><code>#1c1917</code></td><td>Active tab background.</td></tr>
+		<tr><td>Active Shadow</td><td>Soft shadow</td><td>Shadow under the active tab.</td></tr>
+		<tr><td>Tab Radius</td><td>999px (pill)</td><td>Tab corner rounding.</td></tr>
+		<tr><td>Tab Padding</td><td>8px 18px</td><td>Inner spacing of each tab.</td></tr>
+		<tr><td>Gap</td><td>8px</td><td>Space between tabs.</td></tr>
+		<tr><td>Margin</td><td>28px bottom</td><td>Space around the tab bar.</td></tr>
+	</tbody>
+</table>
+
+<h3>Header</h3>
+<table>
+	<thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+	<tbody>
+		<tr><td>Title Typography</td><td>Manrope 800, 28/25/22px</td><td>Font for the list title.</td></tr>
+		<tr><td>Title Color</td><td><code>#1c1917</code></td><td>Title color.</td></tr>
+		<tr><td>Subtitle Typography</td><td>Manrope 400, 15/14/13px</td><td>Font for the subtitle.</td></tr>
+		<tr><td>Subtitle Color</td><td><code>#78716c</code></td><td>Subtitle color.</td></tr>
+		<tr><td>Alignment</td><td>Center</td><td>Left / Center / Right header alignment.</td></tr>
+		<tr><td>Margin</td><td>24px bottom</td><td>Space around the header.</td></tr>
+	</tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="interactions">Interactions &amp; Animations</h2>
+<p>The Price List block includes several frontend interactions. All motion respects the visitor's <strong>reduced motion</strong> system preference — when it is enabled, the fade/slide filter animations, hover lift, and image zoom are automatically turned off.</p>
+<table>
+	<thead><tr><th>Interaction</th><th>Where to configure</th><th>Notes</th></tr></thead>
+	<tbody>
+		<tr><td>Category filtering</td><td>General → Filter Tabs</td><td>Clicking a tab filters the list with the chosen animation (Fade / Slide / None). Fully keyboard-navigable (Arrow keys, Home, End).</td></tr>
+		<tr><td>Hover lift</td><td>Style → Items → Hover Lift</td><td>Items rise with the Hover Shadow. Most visible in the Card preset.</td></tr>
+		<tr><td>Image zoom</td><td>Style → Image → Zoom on Hover</td><td>The thumbnail gently scales while hovering the item — pure CSS, no lightbox.</td></tr>
+		<tr><td>Sale price</td><td>General → Items → Sale Price</td><td>Regular price struck through next to the sale amount; styled under Style → Price &amp; Sale.</td></tr>
+		<tr><td>Clickable items</td><td>General → Items → Link Whole Item</td><td>The whole row becomes a link on the frontend. New-tab links automatically get <code>rel="noopener noreferrer"</code>.</td></tr>
+		<tr><td>Hover colors</td><td>Style → Items / Name &amp; Description</td><td>Optional hover background and name hover color.</td></tr>
+	</tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="pro-notes">Pro vs Free</h2>
+<ul>
+	<li><strong>Price List is a Pro-only block.</strong> It is registered and shown in the block inserter only when Pricing Table Block <strong>Pro</strong> is installed and the license is active. Free users will not see it.</li>
+	<li>The free plugin includes the standard <strong>Pricing Table</strong> block; Pro adds <strong>Price List</strong> and <strong>Pricing Comparison</strong>.</li>
+	<li>You can enable or disable the block site-wide from the plugin's <strong>Dashboard → Blocks</strong> page. When toggled off there, it is removed from the inserter; on a free install the entry appears locked as a Premium block.</li>
+	<li>Already-published Price List blocks stop rendering if the license expires, since the block is only registered while Pro is active — keep your license current.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="tips-faq">Tips, FAQ &amp; Troubleshooting</h2>
+
+<h3>Tips</h3>
+<ul>
+	<li><strong>Use the Suffix field for durations and units</strong> — "/60 min", "/hr", "/project" — instead of putting them inside the price.</li>
+	<li><strong>"From" pricing:</strong> put <em>from</em> in the Prefix field so it renders in the smaller prefix style.</li>
+	<li><strong>Sold out workflow:</strong> turn the item's <em>Visible</em> toggle off instead of deleting it — you can bring it back any time with all settings intact.</li>
+	<li><strong>Two-column menus:</strong> set Columns to 2 on Desktop and keep 1 on Mobile; tune the Column Gap so leaders stay readable.</li>
+	<li><strong>Add alt text</strong> to every item image (the Image Alt Text field) for accessibility and SEO.</li>
+</ul>
+
+<h3>FAQ</h3>
+<h4>Why don't my filter tabs show up?</h4>
+<p>Tabs require <em>Enable Category Tabs</em> to be on <strong>and</strong> at least two categories. With a single category the tab bar hides automatically.</p>
+
+<h4>I turned off the "All" tab — which category opens first?</h4>
+<p>Set the <strong>Default Category</strong> in the Filter Tabs panel. If the category chosen as default is later deleted, the default safely resets.</p>
+
+<h4>My badge isn't showing on the image.</h4>
+<p>The <em>On Image</em> badge position requires the item to have an image enabled. Either enable <em>Show Image</em> for that item or switch the badge Position (Style → Badge) back to <em>Inline</em>.</p>
+
+<h4>Why is there no dotted line in the Minimal preset?</h4>
+<p>That's by design — Minimal hides the leader and shows hairline dividers instead. Switch to Classic, Card, or Elegant to use a leader, and pick its style under Layout → Leader Style.</p>
+
+<h4>The price wraps awkwardly on phones.</h4>
+<p>Turn on <strong>Price Under Name on Mobile</strong> (Layout panel, visible when Price Position is Inline). On screens up to 640px wide the price moves under the item name.</p>
+
+<h4>Hover effects don't animate for me.</h4>
+<p>If your operating system has "Reduce motion" enabled, the block intentionally disables the lift, zoom, and filter animations.</p>
+
+<h4>The link on an item doesn't work in the editor.</h4>
+<p>Item links are deliberately inactive inside the editor so you can click items to edit them. Preview or view the published page to test links.</p>
+
+<h4>The block disappeared from my inserter.</h4>
+<p>Check that (1) the Pro version is active with a valid license, and (2) the block isn't toggled off on the plugin's Dashboard → Blocks page.</p>
+
+<h3>Troubleshooting</h3>
+<ul>
+	<li><strong>Styling looks off after changing many options:</strong> switch the preset away and back, or check the responsive device switcher — you may be editing the Tablet/Mobile value while previewing Desktop.</li>
+	<li><strong>Custom fonts not loading:</strong> the Typography control loads Google Fonts automatically; if a font does not appear on the frontend, clear any page-cache plugin and reload.</li>
+	<li><strong>Need help?</strong> Reach the plugin authors via the <a href="https://bplugins.com/support/">bPlugins support page</a>.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="related">Related Links</h2>
+<ul>
+	<li><a href="https://bplugins.com/products/pricing-table-block/">Pricing Table Block — product page</a></li>
+	<li><a href="https://bplugins.com/docs/">bPlugins documentation hub</a></li>
+	<li><a href="https://wordpress.org/plugins/b-pricing-table/">Pricing Table Block on WordPress.org</a></li>
+	<li><a href="https://bplugins.com/support/">bPlugins support</a></li>
+	<li>Related blocks in this plugin: <strong>Pricing Table</strong> (free) and <strong>Pricing Comparison</strong> (Pro)</li>
+</ul>
+
+<footer class="docFoot">
+	<p>Was this article helpful? Send your feedback and suggestions to the plugin authors via the <a href="https://bplugins.com/support/">support page</a>.</p>
+	<p>Pricing Table Block Pro v2.3.0 — Price List block documentation.</p>
+</footer>
+
+</div>
+</body>
+</html>

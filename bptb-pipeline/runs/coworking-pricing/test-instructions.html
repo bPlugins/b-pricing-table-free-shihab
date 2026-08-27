@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Test Guide — Coworking Space Plans (bptb/coworking-pricing)</title>
+<style>
+  :root{
+    --teal:#0D6B6B; --teal-dk:#0A5757; --amber:#F4A93C; --amber-dk:#E0942A;
+    --ink:#10302F; --slate:#4A5A59; --mineral:#8A9897; --hair:#DDE5E4; --canvas:#F5F7F7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--canvas);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;padding:0 0 64px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header.hero{background:linear-gradient(180deg,#0F7A7A,#0A5757);color:#fff;padding:36px 0 30px;margin-bottom:28px;
+    box-shadow:0 30px 60px -28px rgba(13,107,107,.45)}
+  header.hero .wrap{padding-top:0}
+  header.hero h1{margin:0 0 6px;font-size:28px;letter-spacing:-.01em}
+  header.hero .badge{display:inline-block;background:var(--amber);color:var(--ink);font-weight:700;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  header.hero dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin:14px 0 0;font-size:14px}
+  header.hero dt{color:#D7E8E7;font-weight:600}
+  header.hero dd{margin:0;color:#fff}
+  header.hero code{background:rgba(255,255,255,.14);padding:1px 6px;border-radius:5px;color:#fff}
+  h2{margin:34px 0 12px;font-size:20px;border-bottom:3px solid var(--teal);padding-bottom:6px;display:inline-block}
+  h3{margin:22px 0 8px;font-size:16px;color:var(--teal)}
+  p{margin:8px 0}
+  code{background:#eef3f3;border:1px solid var(--hair);border-radius:5px;padding:1px 6px;font-size:13px;
+    font-family:"SF Mono",Menlo,Consolas,monospace;color:var(--ink)}
+  .note{background:#fff;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;
+    box-shadow:0 18px 40px -24px rgba(13,107,107,.22)}
+  .pro{background:#fff;border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;
+    box-shadow:0 18px 40px -24px rgba(13,107,107,.22)}
+  ol.steps{margin:8px 0 8px 0;padding-left:22px}
+  ol.steps li{margin:6px 0}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--hair);border-radius:12px;
+    overflow:hidden;margin:14px 0;box-shadow:0 18px 40px -24px rgba(13,107,107,.22)}
+  caption{text-align:left;font-weight:700;color:var(--teal);padding:8px 0;font-size:14px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--hair);font-size:14px}
+  thead th{background:var(--teal);color:#fff;font-weight:600;letter-spacing:.02em}
+  tbody tr:nth-child(even){background:#f7faf9}
+  .chk{white-space:nowrap;text-align:center;font-size:13px;color:var(--slate)}
+  .chk b{display:inline-block;width:18px;height:18px;border:2px solid var(--teal);border-radius:4px;
+    vertical-align:middle;margin-right:4px}
+  .swatch{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid rgba(0,0,0,.15);
+    vertical-align:middle;margin-right:5px}
+  .palette span{display:inline-block;margin:3px 14px 3px 0;font-size:13px;color:var(--slate)}
+  .signoff td{height:34px}
+  .signoff input[type=text]{width:100%;border:none;border-bottom:1px dashed var(--mineral);background:transparent;font-size:14px}
+  footer{margin-top:34px;color:var(--mineral);font-size:13px;text-align:center}
+  .pillrow{margin:10px 0}
+  .pill{display:inline-block;border:2px solid var(--teal);border-radius:999px;padding:4px 14px;margin-right:6px;font-size:13px;font-weight:600;color:var(--teal)}
+  .pill.active{background:var(--teal);color:#fff}
+  .pill .save{background:var(--amber);color:var(--ink);border-radius:999px;padding:1px 7px;margin-left:6px;font-size:11px;font-weight:700}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Pro-only block · QA guide</span>
+    <h1>Coworking Space Plans — Manual Test Guide</h1>
+    <dl>
+      <dt>Block name</dt><dd>Coworking Space Plans (<code>bptb/coworking-pricing</code>)</dd>
+      <dt>Plugin</dt><dd>Pricing Table Block Pro (<code>b-pricing-table</code>)</dd>
+      <dt>Version</dt><dd>2.15.0</dd>
+      <dt>Date</dt><dd>2026-06-14</dd>
+      <dt>Local site</dt><dd><code>http://localhost:8882/</code></dd>
+      <dt>Admin login</dt><dd>user <code>admin</code> · open the editor via the site's auto-login URL or <code>/wp-admin/</code></dd>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <p>This block is an <strong>industry re-skin of the base Pricing Table</strong>: a bright,
+  daylight "boutique-workspace" pricing section. Off-white canvas, crisp white architectural
+  cards with a mineral hairline and a thin teal top keyline, and a <strong>solid deep-teal
+  featured "Dedicated Desk" card</strong> carrying an amber "MOST POPULAR" tab. It reuses the
+  base block's controls verbatim — only the defaults and sample content differ.</p>
+
+  <div class="pro">
+    <strong>Pro-only.</strong> This block is registered <em>only</em> when a premium licence is
+    active (<code>BPTB_HAS_PRO &amp;&amp; bptbIsPremium()</code>) and it is not disabled on the
+    plugin's Blocks dashboard. Free users will not see it in the inserter. The test site has
+    premium active, so it should appear.
+  </div>
+
+  <h2>Setup</h2>
+  <ol class="steps">
+    <li>Open the site admin: visit <code>http://localhost:8882/wp-admin/</code> (or the Studio
+      auto-login URL) and log in as <code>admin</code>.</li>
+    <li>Confirm the plugin <strong>Pricing Table Block Pro</strong> is Active and shows version
+      <strong>2.15.0</strong> under <em>Plugins</em>.</li>
+    <li>Create a new Page: <em>Pages → Add New</em>.</li>
+    <li>Click the <strong>+</strong> (block inserter) and search for
+      <strong>"Coworking Space Plans"</strong> (or "coworking"). It should appear in the
+      Widgets category.</li>
+    <li>Insert the block. With no editing it should already look like a finished WeWork /
+      Industrious-style membership section.</li>
+  </ol>
+
+  <div class="note">
+    <strong>Expected palette</strong> (eyeball these against the cards):
+    <div class="palette">
+      <span><span class="swatch" style="background:#F5F7F7"></span>Canvas #F5F7F7</span>
+      <span><span class="swatch" style="background:#FFFFFF"></span>Card #FFFFFF</span>
+      <span><span class="swatch" style="background:#DDE5E4"></span>Hairline #DDE5E4</span>
+      <span><span class="swatch" style="background:#0D6B6B"></span>Teal #0D6B6B</span>
+      <span><span class="swatch" style="background:#F4A93C"></span>Amber #F4A93C</span>
+      <span><span class="swatch" style="background:#10302F"></span>Ink #10302F</span>
+    </div>
+    No gold, no neon, no indigo. The teal is dominant; amber appears only on the badge tab,
+    the annual "Save 20%" chip, and the featured CTA.
+  </div>
+
+  <h2>Test matrix</h2>
+  <p>Tick the checkbox column after confirming each expected result.</p>
+
+  <table>
+    <caption>A. Insert &amp; default appearance</caption>
+    <thead><tr><th style="width:16%">Feature</th><th style="width:40%">Steps</th><th style="width:34%">Expected result</th><th>OK</th></tr></thead>
+    <tbody>
+      <tr><td>Inserter listing</td><td>Search "Coworking" in the inserter.</td>
+        <td>"Coworking Space Plans" appears with a teal/amber preview icon, in Widgets.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Three tiers</td><td>Insert the block, look at the row.</td>
+        <td>Three columns: <strong>Hot Desk</strong>, <strong>Dedicated Desk</strong> (centre), <strong>Private Office</strong>.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Canvas</td><td>Look at the section background.</td>
+        <td>Bright light-mineral off-white <code>#F5F7F7</code> — not pure white, not dark, not warm ivory.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Standard cards</td><td>Inspect Hot Desk &amp; Private Office cards.</td>
+        <td>Crisp white, thin mineral hairline border, a <strong>teal top keyline</strong>, soft teal-tinted shadow, rounded ~12px.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Featured card</td><td>Inspect the Dedicated Desk card.</td>
+        <td><strong>Solid deep-teal fill</strong>, white/soft-teal-white text, lifted higher than its neighbours, stronger teal shadow.</td><td class="chk"><b></b></td></tr>
+      <tr><td>"MOST POPULAR" tab</td><td>Top edge of the featured card.</td>
+        <td>An <strong>amber</strong> tab reading "MOST POPULAR" in dark ink, fully visible (not clipped).</td><td class="chk"><b></b></td></tr>
+      <tr><td>Typography</td><td>Compare plan names/prices vs body.</td>
+        <td>Plan names + big price = geometric sans (Space Grotesk); descriptions, features, CTA = Inter.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Alignment</td><td>Look at card content.</td>
+        <td>Card text centre-aligned; the feature checklist left-aligned inside the card body.</td><td class="chk"><b></b></td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>B. Billing-cycle toggle (Monthly ↔ Annual)</caption>
+    <thead><tr><th style="width:16%">Feature</th><th style="width:40%">Steps</th><th style="width:34%">Expected result</th><th>OK</th></tr></thead>
+    <tbody>
+      <tr><td>Default = Monthly</td><td>On insert, read the toggle and prices.</td>
+        <td>Monthly is active; prices show <strong>$199 / $349 / $899</strong> per <code>/mo</code>.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Switch to Annual</td><td>Click the <strong>Annual</strong> side of the toggle.</td>
+        <td>Prices change to <strong>$159 / $279 / $719</strong>; an amber <strong>"Save 20%"</strong> chip shows on Annual.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Switch back</td><td>Click <strong>Monthly</strong> again.</td>
+        <td>Prices return to 199 / 349 / 899; chip hidden on Monthly.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Lifetime hidden</td><td>Look at the toggle options.</td>
+        <td>No "Lifetime" option (that cycle is disabled by default).</td><td class="chk"><b></b></td></tr>
+    </tbody>
+  </table>
+  <div class="pillrow">
+    <span class="pill active">Monthly</span><span class="pill">Annual <span class="save">Save 20%</span></span>
+    <span style="color:var(--mineral);font-size:13px">— reference look of the toggle</span>
+  </div>
+
+  <table>
+    <caption>C. Content &amp; amenities</caption>
+    <thead><tr><th style="width:16%">Feature</th><th style="width:40%">Steps</th><th style="width:34%">Expected result</th><th>OK</th></tr></thead>
+    <tbody>
+      <tr><td>Plan names</td><td>Click a plan name and edit it.</td>
+        <td>Editable rich text; defaults are Hot Desk / Dedicated Desk / Private Office.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Descriptions</td><td>Read each card's sub-line.</td>
+        <td>Coworking copy (e.g. "Flexible, first-come seating…", "Your own reserved desk…").</td><td class="chk"><b></b></td></tr>
+      <tr><td>Amenity checklist</td><td>Look at the feature rows per card.</td>
+        <td>Teal check glyphs on white cards; <strong>excluded</strong> amenities show a muted-mineral dash (e.g. Hot Desk: "Reserved desk" / "Business mail handling" excluded).</td><td class="chk"><b></b></td></tr>
+      <tr><td>Featured checks</td><td>Look at the Dedicated Desk checklist.</td>
+        <td>Checks read amber/white on the teal card; labels in soft teal-white — no dark-on-dark.</td><td class="chk"><b></b></td></tr>
+      <tr><td>CTA buttons</td><td>Read the buttons.</td>
+        <td>"Book a Tour" (Hot Desk), "Get Started" (Dedicated Desk), "Book a Tour" (Private Office).</td><td class="chk"><b></b></td></tr>
+      <tr><td>CTA colours</td><td>Compare standard vs featured CTA.</td>
+        <td>Standard CTA = solid teal + white text; featured CTA = solid <strong>amber</strong> + dark ink text.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Add/remove amenity row</td><td>Use the controls to add and toggle a feature row.</td>
+        <td>Rows add/remove and toggle enabled/excluded just like the base block.</td><td class="chk"><b></b></td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>D. Settings panels (inherited from base) — open the block's Inspector</caption>
+    <thead><tr><th style="width:16%">Panel</th><th style="width:40%">Steps</th><th style="width:34%">Expected result</th><th>OK</th></tr></thead>
+    <tbody>
+      <tr><td>Block select</td><td>Click to select the block.</td>
+        <td>No editor crash / no TypeError; inspector opens with the base panels.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Theme / Style variations</td><td>Try the Basic / Standard / Ultimate block styles.</td>
+        <td>Each variation re-styles the cards as on the base block.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Cycles panel</td><td>Edit a cycle label / discount text.</td>
+        <td>Toggle labels and the "Save 20%" chip text update live.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Per-plan settings</td><td>Select each plan tab; edit price, period, icon, featured flag.</td>
+        <td>All fields editable; changing the featured flag moves the teal treatment + tab.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Styling engine</td><td>Change a colour / padding / typography in the Style controls.</td>
+        <td>Live CSS updates; no console error.</td><td class="chk"><b></b></td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>E. Responsive (use the editor device preview: Desktop / Tablet / Mobile)</caption>
+    <thead><tr><th style="width:16%">Device</th><th style="width:40%">Steps</th><th style="width:34%">Expected result</th><th>OK</th></tr></thead>
+    <tbody>
+      <tr><td>Desktop</td><td>Default preview.</td><td>3 columns side by side; featured card lifted.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Tablet</td><td>Switch device preview to Tablet.</td><td>2 columns; layout reflows cleanly (no orphaned/overlapping card).</td><td class="chk"><b></b></td></tr>
+      <tr><td>Mobile</td><td>Switch to Mobile (or narrow the browser ≤768px on the frontend).</td><td>1 column stacked; the featured card's lift collapses so cards stack evenly.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Alignment control</td><td>Try wide / full / default block alignment in the toolbar.</td><td>Section width changes accordingly.</td><td class="chk"><b></b></td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>F. Save → reload → frontend</caption>
+    <thead><tr><th style="width:16%">Feature</th><th style="width:40%">Steps</th><th style="width:34%">Expected result</th><th>OK</th></tr></thead>
+    <tbody>
+      <tr><td>Persist</td><td>Publish the page, reload the editor.</td><td>All edits persist; block re-renders with no error notice.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Frontend render</td><td>View the published page on the front end.</td>
+        <td>Section renders identically to the editor: teal/amber design, three tiers, featured card.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Frontend toggle</td><td>Click Annual on the live page.</td>
+        <td>Prices switch 199/349/899 → 159/279/719 and the "Save 20%" chip toggles. (React hydrates <code>view.js</code>.)</td><td class="chk"><b></b></td></tr>
+      <tr><td>Frontend CTAs</td><td>Click a CTA link.</td><td>Navigates to its set URL (and opens in a new tab if configured).</td><td class="chk"><b></b></td></tr>
+      <tr><td>Console clean</td><td>Open the browser dev console on the front page.</td><td>No JS errors related to the block.</td><td class="chk"><b></b></td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>G. Pro-gating behaviour</caption>
+    <thead><tr><th style="width:16%">Feature</th><th style="width:40%">Steps</th><th style="width:34%">Expected result</th><th>OK</th></tr></thead>
+    <tbody>
+      <tr><td>Premium = visible</td><td>With premium active, search the inserter.</td><td>Block is present and fully editable (controls unlocked).</td><td class="chk"><b></b></td></tr>
+      <tr><td>Disable list</td><td>On the plugin's Blocks dashboard, disable "Coworking Space Plans", reload the editor.</td><td>Block disappears from the inserter. Re-enable it to restore.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Free build (if available)</td><td>On a non-premium build, search the inserter.</td><td>Block does NOT appear (registered only under the premium guard).</td><td class="chk"><b></b></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Regression checks</h2>
+  <table>
+    <thead><tr><th style="width:24%">Area</th><th style="width:52%">Steps</th><th style="width:18%">Expected</th><th>OK</th></tr></thead>
+    <tbody>
+      <tr><td>Base Pricing Table</td><td>Insert <code>bptb/pricing-table</code> on a page; toggle cycles, edit a plan, publish, view front end.</td><td>Works exactly as before — unaffected.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Other variants</td><td>Spot-check at least <code>saas-pricing</code>, <code>hosting-pricing</code> and <code>photography-pricing</code> still insert and render.</td><td>All present, no breakage.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Dashboard</td><td>Open the plugin's Blocks dashboard page.</td><td>Loads without error; lists "Coworking Space Plans" (Pro/Published) alongside the others; enable/disable toggles work.</td><td class="chk"><b></b></td></tr>
+      <tr><td>Plugin version</td><td>Check Plugins screen + readme changelog.</td><td>Version 2.15.0 with a 2.15.0 changelog entry.</td><td class="chk"><b></b></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Pass / fail sign-off</h2>
+  <table class="signoff">
+    <thead><tr><th style="width:34%">Item</th><th style="width:22%">Result (PASS / FAIL)</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>A. Insert &amp; default appearance</td><td><input type="text"></td><td><input type="text"></td></tr>
+      <tr><td>B. Billing toggle</td><td><input type="text"></td><td><input type="text"></td></tr>
+      <tr><td>C. Content &amp; amenities</td><td><input type="text"></td><td><input type="text"></td></tr>
+      <tr><td>D. Settings panels</td><td><input type="text"></td><td><input type="text"></td></tr>
+      <tr><td>E. Responsive</td><td><input type="text"></td><td><input type="text"></td></tr>
+      <tr><td>F. Save → reload → frontend</td><td><input type="text"></td><td><input type="text"></td></tr>
+      <tr><td>G. Pro-gating</td><td><input type="text"></td><td><input type="text"></td></tr>
+      <tr><td>Regression (base + variants + dashboard)</td><td><input type="text"></td><td><input type="text"></td></tr>
+      <tr><td><strong>Overall verdict</strong></td><td><input type="text"></td><td><input type="text"></td></tr>
+      <tr><td>Tester / date</td><td><input type="text"></td><td><input type="text"></td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Automated QA (Phase 3) verdict for <code>bptb/coworking-pricing</code> v2.15.0:
+    <strong>PASS</strong> — build clean, registration &amp; gating correct, no PHP fatals,
+    editor + frontend enqueues confirmed, description 99/110 chars, free-PHP 47,888/50,000 bytes.
+    See <code>bug-report.md</code> in the same folder for evidence.
+  </footer>
+
+</div>
+</body>
+</html>

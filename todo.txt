@@ -1,0 +1,2 @@
+Add suffix of the price
+Icon pick option for feature list

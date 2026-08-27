@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Test Guide — Salon &amp; Spa Pricing (bptb/salon-pricing)</title>
+<style>
+  :root{
+    --blush:#FBF3F1; --ivory:#FFFBF9; --rose:#C97B84; --rosegold:#C08457;
+    --rosewood:#4A2E32; --mauve:#9B7B7E; --hairline:#F1E2DC; --feat:#F6DDD7;
+    --ok:#2e7d32; --warn:#9A5E36;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:0 0 64px; background:var(--blush);
+    color:var(--rosewood);
+    font:16px/1.6 "Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  header{
+    background:linear-gradient(135deg,#FDF8F6,#F6DDD7);
+    border-bottom:1px solid rgba(183,110,110,.35);
+    padding:36px 28px;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px;}
+  h1{font-family:"Playfair Display",Georgia,"Times New Roman",serif; font-size:32px; margin:0 0 6px; letter-spacing:.2px;}
+  h2{font-family:"Playfair Display",Georgia,serif; font-size:23px; margin:38px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--hairline);}
+  h3{font-size:17px; margin:24px 0 8px; color:var(--rosewood);}
+  p{margin:8px 0;}
+  .meta{display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:14px; font-size:14px; color:var(--mauve);}
+  .meta b{color:var(--rosewood);}
+  .pill{display:inline-block; background:var(--rosegold); color:var(--ivory); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; vertical-align:middle;}
+  code,kbd{background:#fff; border:1px solid var(--hairline); border-radius:6px; padding:1px 6px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; color:#7a3d44;}
+  pre{background:#fff; border:1px solid var(--hairline); border-radius:10px; padding:14px 16px; overflow:auto; font-size:13px;}
+  table{width:100%; border-collapse:collapse; background:var(--ivory); border:1px solid var(--hairline); border-radius:12px; overflow:hidden; margin:14px 0;}
+  caption{caption-side:top; text-align:left; font-weight:700; padding:6px 2px; color:var(--rosewood);}
+  th,td{padding:11px 13px; text-align:left; vertical-align:top; border-bottom:1px solid var(--hairline); font-size:14.5px;}
+  th{background:var(--feat); font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--rosewood);}
+  tr:last-child td{border-bottom:none;}
+  td.id{font-weight:700; color:var(--rosegold); white-space:nowrap;}
+  .chk{white-space:nowrap; font-size:18px; color:var(--mauve);}
+  .card{background:var(--ivory); border:1px solid var(--hairline); border-radius:14px; padding:18px 22px; box-shadow:0 14px 36px -18px rgba(150,90,90,.18); margin:14px 0;}
+  .card.feat{background:var(--feat); border-color:rgba(183,110,110,.45);}
+  ol li,ul li{margin:5px 0;}
+  .note{background:rgba(192,132,87,.12); border-left:4px solid var(--rosegold); padding:10px 14px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14.5px; color:var(--warn);}
+  .signoff td{font-size:14.5px;}
+  .signoff th{background:var(--ivory);}
+  footer{max-width:980px; margin:40px auto 0; padding:18px 24px 0; border-top:1px solid var(--hairline); font-size:13px; color:var(--mauve);}
+  .swatch{display:inline-block; width:14px; height:14px; border-radius:4px; border:1px solid rgba(0,0,0,.1); vertical-align:middle; margin-right:5px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Salon &amp; Spa Pricing — Manual Test Guide <span class="pill">Pro only</span></h1>
+    <p>How to manually verify the <code>bptb/salon-pricing</code> block looks and behaves correctly.</p>
+    <div class="meta">
+      <span><b>Block:</b> Salon Pricing (<code>bptb/salon-pricing</code>)</span>
+      <span><b>Plugin:</b> Pricing Table - Block</span>
+      <span><b>Version:</b> 2.11.0</span>
+      <span><b>Date:</b> 2026-06-13</span>
+      <span><b>Local site:</b> <code>http://localhost:8882/</code></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h2>About this block</h2>
+  <p>
+    Salon &amp; Spa Pricing is an industry re-skin of the base
+    <code>bptb/pricing-table</code> block. It reuses the base content model and
+    every control verbatim, differing only in default colors, fonts and sample
+    content: a soft boutique-beauty look — warm blush/cream canvas, pale ivory
+    cards, an elegant Playfair Display serif for plan names &amp; prices, a
+    dusty-rose primary with a restrained rose-gold accent, and a deeper-blush
+    rose-gold-trimmed featured "Radiance" card. It targets salons/spas selling
+    tiered <em>monthly memberships</em> with a "Book"-style call to action.
+  </p>
+  <p><b>Expected palette (visual reference):</b></p>
+  <ul>
+    <li><span class="swatch" style="background:#FBF3F1"></span>Canvas / section background — blush-cream <code>#FBF3F1</code></li>
+    <li><span class="swatch" style="background:#FFFBF9"></span>Standard card — pale ivory <code>#FFFBF9</code></li>
+    <li><span class="swatch" style="background:#F6DDD7"></span>Featured "Radiance" card — deeper blush <code>#F6DDD7</code></li>
+    <li><span class="swatch" style="background:#C97B84"></span>Standard CTA — dusty rose <code>#C97B84</code></li>
+    <li><span class="swatch" style="background:#C08457"></span>Rose-gold accent (toggle, checks, featured CTA, badge) — <code>#C08457</code></li>
+  </ul>
+
+  <h2>Setup</h2>
+  <ol>
+    <li>Ensure the site is running: in a terminal run <code>studio site start --skip-browser</code>, then <code>studio site status</code> to confirm the URL (<code>http://localhost:8882/</code>) and admin credentials.</li>
+    <li>Confirm a <b>Pro license is active</b> (this block is Pro-only and will not appear for free users). The block is registered only inside the <code>BPTB_HAS_PRO &amp;&amp; bptbIsPremium()</code> guard.</li>
+    <li>Log in to <code>http://localhost:8882/wp-admin/</code> as <code>admin</code> (or use the Auto-login URL from <code>studio site status</code>).</li>
+    <li>Create a new Page: <b>Pages → Add New</b>.</li>
+    <li>Click the <b>+</b> (block inserter), search for <kbd>Salon</kbd> (or <kbd>spa</kbd> / <kbd>membership</kbd>), and insert <b>Salon Pricing</b>. It lives in the <em>Widgets</em> category.</li>
+  </ol>
+  <div class="note">If "Salon Pricing" does not appear in the inserter, the license is not active or the block has been disabled on the dashboard <b>Blocks</b> page — both are expected gating behaviors, not bugs.</div>
+
+  <h2>Test matrix</h2>
+  <p>Work through each row. Tick the checkbox column (☐ → ☑) as each expected result is confirmed.</p>
+
+  <table>
+    <caption>A. On-insert appearance &amp; content</caption>
+    <thead><tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr></thead>
+    <tbody>
+      <tr><td class="id">A1</td><td>Default look</td><td>Insert the block; do not edit anything.</td><td>Soft blush/cream canvas, three pale-ivory cards, a deeper-blush middle card. Reads clearly as soft, feminine boutique-beauty — not SaaS/gym/agency.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">A2</td><td>Plan tiers</td><td>Read the three card headings.</td><td>Left = <b>Glow</b>, middle = <b>Radiance</b> (featured), right = <b>Indulgence</b>.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">A3</td><td>Featured badge</td><td>Look at the middle card top.</td><td>Rose-gold "MOST LOVED" pill, ivory uppercase text; the Radiance card is visually lifted/highlighted with a rose-gold hairline border.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">A4</td><td>Prices &amp; period</td><td>Read each price.</td><td>Glow <b>$59</b>, Radiance <b>$129</b>, Indulgence <b>$249</b>, each with a <code>/mo</code> membership period. Currency/period in muted mauve.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">A5</td><td>Serif display</td><td>Look at plan names &amp; price amounts.</td><td>Plan names + price amounts render in an elegant serif (Playfair Display). Body/feature text is clean sans (Manrope). No console font errors.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">A6</td><td>Treatment checklist</td><td>Read the feature rows.</td><td>Service-style rows with rose-gold check chips for included items (e.g. "1 advanced facial / month", "15% off all retail", "Priority booking") and muted mauve-gray excluded rows (e.g. "Free guest pass").</td><td class="chk">☐</td></tr>
+      <tr><td class="id">A7</td><td>CTA copy</td><td>Read each button.</td><td>Glow = "Book Appointment", Radiance = "Become a Member", Indulgence = "Join Now". Standard CTAs are dusty-rose; the featured CTA is rose-gold.</td><td class="chk">☐</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>B. Billing-cycle toggle (the interaction)</caption>
+    <thead><tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr></thead>
+    <tbody>
+      <tr><td class="id">B1</td><td>Toggle present</td><td>Look above the cards.</td><td>A rounded pill switch with "Monthly" and "Annual" segments; "Monthly" active on insert (rose-gold fill, ivory text).</td><td class="chk">☐</td></tr>
+      <tr><td class="id">B2</td><td>Switch to Annual</td><td>Click "Annual".</td><td>Prices swap to the annual figures: Glow <b>$50</b>, Radiance <b>$110</b>, Indulgence <b>$212</b>. The active segment moves to "Annual" (rose-gold).</td><td class="chk">☐</td></tr>
+      <tr><td class="id">B3</td><td>Savings chip</td><td>While Annual is active, look beside the toggle.</td><td>A quiet rose-gold-tint discount chip appears (the "Save 15%" / "SAVE 15%" savings chip). It is absent on Monthly.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">B4</td><td>Switch back</td><td>Click "Monthly".</td><td>Prices return to $59 / $129 / $249; chip disappears.</td><td class="chk">☐</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>C. Inspector controls &amp; settings panels (all Pro-unlocked)</caption>
+    <thead><tr><th>#</th><th>Panel</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr></thead>
+    <tbody>
+      <tr><td class="id">C1</td><td>Stability</td><td>Select the block; open <b>Settings → General → Layout</b> in the Inspector.</td><td>No "block has encountered an error" crash. Panels open normally (the shared General.js optional-chaining fix is intact).</td><td class="chk">☐</td></tr>
+      <tr><td class="id">C2</td><td>Cycles</td><td>Open the Cycles panel; edit a cycle label / toggle the Lifetime cycle on.</td><td>Edits apply live; enabling Lifetime adds a third toggle segment with the per-cycle price.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">C3</td><td>Plans</td><td>Open a plan panel; change a plan name, price, description and CTA label.</td><td>Each edit updates the matching card immediately.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">C4</td><td>Features</td><td>Add/remove a feature row; toggle a row's include/exclude state.</td><td>Row appears/disappears; check icon ↔ excluded style toggles correctly.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">C5</td><td>Columns / gap</td><td>Change <code>columns</code> and <code>columnGap</code>.</td><td>Card grid re-flows; gap widens/narrows live.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">C6</td><td>Deep styling</td><td>Open the Styles panel; change card background, radius and the CTA color.</td><td>All deep-styling controls present &amp; functional (none locked, since this is Pro).</td><td class="chk">☐</td></tr>
+      <tr><td class="id">C7</td><td>Style variations</td><td>In Styles, switch between <b>Basic / Standard / Ultimate</b>.</td><td>All three variations present and re-skinned to the salon palette.</td><td class="chk">☐</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>D. Responsive &amp; alignment</caption>
+    <thead><tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr></thead>
+    <tbody>
+      <tr><td class="id">D1</td><td>Desktop</td><td>Default editor width.</td><td>3 columns side-by-side; the Radiance card is lifted (-14px) above the others.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">D2</td><td>Tablet</td><td>Toolbar device switcher → Tablet (≤ ~782px).</td><td>Layout reflows toward 2 columns; remains tidy.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">D3</td><td>Mobile</td><td>Toolbar device switcher → Mobile (≤768px).</td><td>Cards stack to 1 column; the featured lift collapses so cards stack cleanly (no overlap).</td><td class="chk">☐</td></tr>
+      <tr><td class="id">D4</td><td>Alignment</td><td>Block toolbar → set alignment to Wide, then Full.</td><td>Wrapper alignment changes (<code>alignwide</code> / <code>alignfull</code>); content stays centered &amp; intact.</td><td class="chk">☐</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>E. Save → reload → frontend render</caption>
+    <thead><tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr></thead>
+    <tbody>
+      <tr><td class="id">E1</td><td>Persist</td><td><b>Publish</b> the page, then reload the editor.</td><td>All content/edits persist; no error notice.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">E2</td><td>Frontend (logged out)</td><td>Open the published page in a private/incognito window.</td><td>The React hydration (view.js) reproduces the editor look: blush canvas, ivory + featured-blush cards, toggle, treatment rows, bottom-pinned CTAs.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">E3</td><td>Frontend toggle</td><td>On the public page, click "Annual".</td><td>Prices swap live ($50 / $110 / $212) and the savings chip shows — same as the editor.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">E4</td><td>Hover</td><td>Hover the CTAs on the public page.</td><td>Standard CTA darkens toward <code>#B5646E</code>; featured CTA darkens toward <code>#A86E4C</code>.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">E5</td><td>Console</td><td>Open browser dev-tools console on the public page.</td><td>No JavaScript errors from the block; check chips and bottom-pinned full-width CTA render correctly.</td><td class="chk">☐</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>F. Pro-gated behavior</caption>
+    <thead><tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr></thead>
+    <tbody>
+      <tr><td class="id">F1</td><td>Disable toggle</td><td>WP Admin → Pricing Table dashboard → <b>Blocks</b> page → turn <b>Salon &amp; Spa Pricing</b> off; reload the editor.</td><td>The block disappears from the inserter; existing instances stop registering. Base &amp; other variants are unaffected.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">F2</td><td>Re-enable</td><td>Turn it back on; reload.</td><td>The block returns to the inserter and renders normally.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">F3</td><td>Free build (optional)</td><td>If a free/unlicensed build is available, check the inserter.</td><td>"Salon Pricing" does NOT appear (Pro-only gate).</td><td class="chk">☐</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Regression checks</h2>
+  <table>
+    <caption>G. Existing blocks &amp; dashboard must be unaffected</caption>
+    <thead><tr><th>#</th><th>Target</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr></thead>
+    <tbody>
+      <tr><td class="id">G1</td><td>Base Pricing Table</td><td>Insert <b>Pricing Table</b> (<code>bptb/pricing-table</code>) on a page; edit a plan; publish &amp; view.</td><td>Registers, edits, and renders exactly as before — no visual or functional change.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">G2</td><td>Other Pro variants</td><td>Insert each of <code>saas-pricing</code>, <code>hosting-pricing</code>, <code>gym-pricing</code>, <code>course-pricing</code>, <code>agency-pricing</code>.</td><td>All still appear, render with their own palettes, and are unchanged by the salon addition.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">G3</td><td>Element blocks</td><td>Insert <code>pricing-comparison</code>, <code>price-list</code>, <code>pricing-slider</code>, <code>coupon-box</code>.</td><td>All still register and render normally.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">G4</td><td>Dashboard</td><td>Open the Pricing Table dashboard → Blocks page.</td><td>Loads without errors; "Salon &amp; Spa Pricing" appears as a published Pro entry with its icon; toggling other blocks is unaffected.</td><td class="chk">☐</td></tr>
+      <tr><td class="id">G5</td><td>No PHP errors</td><td>After all the above, check <code>wp-content/debug.log</code>.</td><td>No new fatals or warnings attributable to the salon block on real page loads.</td><td class="chk">☐</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Known cosmetic note (MINOR):</b> the default annual savings chip text is stored as "Save 15%". The research/readme reference an uppercase "SAVE 15%" chip — the visible badge is expected to be uppercased by the chip styling. Verify visually in step B3; the text is freely editable in the Cycles panel.</div>
+
+  <h2>Sign-off</h2>
+  <table class="signoff">
+    <thead><tr><th>Section</th><th>Result</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><th>A. Appearance &amp; content</th><td>☐ Pass&nbsp;&nbsp;☐ Fail</td><td>&nbsp;</td></tr>
+      <tr><th>B. Billing toggle</th><td>☐ Pass&nbsp;&nbsp;☐ Fail</td><td>&nbsp;</td></tr>
+      <tr><th>C. Inspector controls</th><td>☐ Pass&nbsp;&nbsp;☐ Fail</td><td>&nbsp;</td></tr>
+      <tr><th>D. Responsive &amp; alignment</th><td>☐ Pass&nbsp;&nbsp;☐ Fail</td><td>&nbsp;</td></tr>
+      <tr><th>E. Save / frontend</th><td>☐ Pass&nbsp;&nbsp;☐ Fail</td><td>&nbsp;</td></tr>
+      <tr><th>F. Pro gating</th><td>☐ Pass&nbsp;&nbsp;☐ Fail</td><td>&nbsp;</td></tr>
+      <tr><th>G. Regression</th><td>☐ Pass&nbsp;&nbsp;☐ Fail</td><td>&nbsp;</td></tr>
+      <tr><th><b>Overall verdict</b></th><td><b>☐ PASS&nbsp;&nbsp;☐ FAIL</b></td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px;">Tester name: ____________________________ &nbsp;&nbsp; Date: ______________ &nbsp;&nbsp; Signature: ____________________________</p>
+
+</div>
+
+<footer class="wrap">
+  Automated QA (build, registration, Pro/disable gating, no-fatal render, live editor + frontend enqueue,
+  description char-count, free-PHP budget, attribute parity, regression renders) was run in Phase 3 and passed —
+  see <code>bug-report.md</code> in the same folder. This guide covers the human visual/interaction pass that
+  automation cannot verify (exact colors, serif rendering, featured lift, hover states).
+</footer>
+
+</body>
+</html>

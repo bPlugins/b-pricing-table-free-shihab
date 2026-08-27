@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Hosting Pricing Block — Documentation | Pricing Table Block Pro</title>
+<style>
+  :root{
+    --cyan:#22D3EE; --cyan-deep:#06B6D4; --blue:#2563EB;
+    --slate-950:#0B1120; --slate-900:#0F172A; --slate-700:#334155; --slate-500:#64748B; --slate-200:#E5E7EB;
+    --lime:#65A30D; --lime-bg:#ECFCCB; --bg:#F8FAFC;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Manrope,Helvetica,Arial,sans-serif;
+    color:var(--slate-700); background:#fff; line-height:1.65; margin:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:40px 24px 96px;}
+  .breadcrumb{font-size:13px; color:var(--slate-500); margin-bottom:8px;}
+  .breadcrumb a{color:var(--slate-500); text-decoration:none;}
+  h1{font-size:34px; line-height:1.2; color:var(--slate-900); margin:.2em 0 .15em; font-weight:800; letter-spacing:-0.02em;}
+  .lede{font-size:17px; color:var(--slate-500); margin:0 0 8px;}
+  .pill{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--slate-950); background:linear-gradient(90deg,#22D3EE,#2563EB); padding:4px 12px; border-radius:999px; vertical-align:middle;}
+  h2{font-size:24px; color:var(--slate-900); margin:48px 0 12px; padding-top:8px; border-top:1px solid var(--slate-200); font-weight:700; letter-spacing:-0.01em;}
+  h3{font-size:19px; color:var(--slate-900); margin:30px 0 8px; font-weight:700;}
+  h4{font-size:16px; color:var(--slate-900); margin:22px 0 6px; font-weight:700;}
+  p{margin:0 0 14px;}
+  ul,ol{margin:0 0 16px; padding-left:22px;}
+  li{margin:5px 0;}
+  code{background:#ECFEFF; color:var(--cyan-deep); padding:1px 6px; border-radius:5px; font-size:.9em;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+  a{color:var(--blue);}
+  table{border-collapse:collapse; width:100%; margin:16px 0 24px; font-size:14.5px;}
+  th,td{border:1px solid var(--slate-200); padding:9px 12px; text-align:left; vertical-align:top;}
+  th{background:var(--bg); color:var(--slate-900); font-weight:700;}
+  td code{white-space:nowrap;}
+  .toc{background:var(--bg); border:1px solid var(--slate-200); border-radius:12px; padding:18px 22px 18px 40px; margin:28px 0;}
+  .toc h2{border:0; margin:0 0 8px; padding:0; font-size:16px; text-transform:uppercase; letter-spacing:.05em; color:var(--slate-500);}
+  .toc ol{margin:0; padding-left:18px;}
+  .toc a{text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+  .note,.tip,.pro{border-radius:10px; padding:14px 18px; margin:18px 0; font-size:14.5px;}
+  .note{background:#FFFBEB; border:1px solid #FDE68A;}
+  .tip{background:var(--lime-bg); border:1px solid #BEF264;}
+  .pro{background:#ECFEFF; border:1px solid #A5F3FC;}
+  .note strong,.tip strong,.pro strong{color:var(--slate-900);}
+  .shot{background:#fff; border:1px dashed #94A3B8; border-radius:10px; padding:22px; margin:18px 0; text-align:center;
+    color:var(--slate-500); font-size:14px;}
+  .shot .cap{display:block; margin-top:6px; font-style:italic; font-size:13px;}
+  .swatch{display:inline-block; width:12px; height:12px; border-radius:3px; border:1px solid rgba(0,0,0,.12); vertical-align:middle; margin-right:5px;}
+  footer{margin-top:64px; padding-top:20px; border-top:1px solid var(--slate-200); font-size:13px; color:var(--slate-500);}
+  .docnav{display:flex; justify-content:space-between; gap:16px; margin-top:36px; font-size:14px;}
+  .docnav a{text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="breadcrumb"><a href="https://bplugins.com/">Home</a> &rsaquo; <a href="https://bplugins.com/docs/">Docs</a> &rsaquo; Pricing Table &rsaquo; Web Hosting Pricing</div>
+
+  <h1>Web Hosting Pricing <span class="pill">Pro</span></h1>
+  <p class="lede">Welcome to the official documentation for the <strong>Web Hosting Pricing</strong> block — the web-hosting-styled pricing table from <em>Pricing Table Block Pro</em>.</p>
+  <p>This guide walks you through every part of the block with suggested screenshots and tips from the plugin authors. Web Hosting Pricing drops a dark, tech-forward pricing table onto any page — three plan columns on a deep-slate canvas, an electric-cyan accent, a Monthly &harr; Yearly billing toggle with a green savings chip, a glowing "Most popular" plan, and spec-style feature rows tuned for hosting offers (storage, bandwidth, websites, free SSL/domain). It ships finished and on-brand the moment you insert it, and you can fine-tune every detail afterwards.</p>
+
+  <nav class="toc">
+    <h2>Table of contents</h2>
+    <ol>
+      <li><a href="#intro">What is the Web Hosting Pricing block?</a></li>
+      <li><a href="#add">How to add the Web Hosting Pricing block</a></li>
+      <li><a href="#defaults">The hosting look out of the box</a></li>
+      <li><a href="#renewal">The intro-price + renewal-note pattern</a></li>
+      <li><a href="#content">Content settings (General tab)</a></li>
+      <li><a href="#general">General settings &amp; layout</a></li>
+      <li><a href="#style">Style settings</a></li>
+      <li><a href="#toggle">The billing-cycle toggle</a></li>
+      <li><a href="#variations">Block style variations</a></li>
+      <li><a href="#pro">Pro vs Free</a></li>
+      <li><a href="#faq">Tips, FAQ &amp; troubleshooting</a></li>
+      <li><a href="#related">Related links</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="intro">1. What is the Web Hosting Pricing block?</h2>
+  <p>Web Hosting Pricing is a ready-to-use pricing table designed for web hosts, domain registrars, and managed-WordPress providers — shared, cloud, and VPS hosting plans sold in tiers. It is an <strong>industry-styled variant of the core Pricing Table block</strong>: it shares the exact same content model, settings, and deep styling engine, but ships with hosting-tuned design defaults and sample plans so it looks professional instantly.</p>
+  <p>Who it's for:</p>
+  <ul>
+    <li>Web hosting and domain companies that need a tiered pricing page (Starter / Business / Cloud Pro style).</li>
+    <li>Affiliate and review sites that rebuild host pricing tables and want a dark, on-trend tech layout out of the box.</li>
+    <li>Anyone who wants the classic hosting convention of a big discounted intro price with an honest "Renews at $X/mo" note, plus a recommended ("Most popular") plan to guide buyers.</li>
+  </ul>
+  <p>Out of the box you get three plan columns on a dark-slate canvas, a centered billing toggle, spec-style feature rows with cyan check icons, full-width call-to-action buttons, and a lifted, cyan-glowing featured plan — all fully responsive (3 columns on desktop, 2 on tablet, 1 on mobile).</p>
+
+  <div class="shot">[screenshot: the Web Hosting Pricing block on the front end]
+    <span class="cap">Capture the rendered block: dark-slate background, three cards (Starter / Business / Cloud Pro), the middle "Business" card lifted with a 2px cyan border, cyan glow, and a top-center "MOST POPULAR" gradient badge.</span>
+  </div>
+
+  <h2 id="add">2. How to add the Web Hosting Pricing block</h2>
+  <ol>
+    <li>Open the page or post where you want the pricing table in the WordPress block editor.</li>
+    <li>Click the <strong>+</strong> (block inserter) button.</li>
+    <li>Search for <strong>"Web Hosting Pricing"</strong> (or "hosting", "pricing", "domains", "billing toggle").</li>
+    <li>Click the <strong>Web Hosting Pricing</strong> result to insert it. The block appears immediately with its sample plans and hosting styling already applied.</li>
+  </ol>
+  <div class="pro"><strong>This is a Pro block.</strong> Web Hosting Pricing only appears in the inserter when <em>Pricing Table Block Pro</em> is installed with an active license. On free installs you will see only the core <strong>Pricing Table</strong> block. (See <a href="#pro">Pro vs Free</a> below.)</div>
+
+  <div class="shot">[screenshot: block inserter showing the Web Hosting Pricing result]
+    <span class="cap">Capture the inserter search panel with "Web Hosting Pricing" typed and the block result with its server-stack icon highlighted.</span>
+  </div>
+
+  <p>Once inserted, select the block to reveal its settings in the right-hand sidebar (the Inspector), organised into a <strong>General</strong> tab and a <strong>Style</strong> tab.</p>
+
+  <h2 id="defaults">3. The hosting look out of the box</h2>
+  <p>Everything below is configurable, but here is what ships by default so you understand the starting point before you change anything.</p>
+
+  <h3>Sample plans</h3>
+  <table>
+    <thead><tr><th>Plan</th><th>Monthly</th><th>Yearly</th><th>Renews at</th><th>Button</th><th>Featured</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Starter</strong></td><td>$2.99 /mo</td><td>$2.39 /mo</td><td>$7.99/mo</td><td>Get started</td><td>—</td></tr>
+      <tr><td><strong>Business</strong></td><td>$5.99 /mo</td><td>$4.79 /mo</td><td>$12.99/mo</td><td>Choose plan</td><td>Most popular</td></tr>
+      <tr><td><strong>Cloud Pro</strong></td><td>$11.99 /mo</td><td>$9.59 /mo</td><td>$24.99/mo</td><td>Choose plan</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p>Each plan has a short description that begins with its renewal note and a seven-item spec list. Starter has two unchecked (excluded) specs (Daily backups, Priority support); Business and Cloud Pro have all seven checked. The currency is <code>$</code>.</p>
+
+  <h3>Billing cycles</h3>
+  <ul>
+    <li><strong>Monthly</strong> — enabled, set as the default cycle.</li>
+    <li><strong>Yearly</strong> — enabled, with a green "Save 20%" discount chip.</li>
+    <li><strong>Lifetime</strong> — disabled by default (you can switch it on).</li>
+  </ul>
+
+  <h3>Design defaults</h3>
+  <table>
+    <thead><tr><th>Element</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td>Typography</td><td>Manrope throughout (a clean geometric sans, akin to Inter)</td></tr>
+      <tr><td>Canvas / section</td><td><span class="swatch" style="background:#0B1120"></span>Deep slate <code>#0B1120</code> dark-mode backdrop</td></tr>
+      <tr><td>Standard card</td><td><span class="swatch" style="background:#111827"></span>Slate-900 <code>#111827</code> background, 1px <span class="swatch" style="background:#1F2937"></span><code>#1F2937</code> hairline border, 14px radius, soft dark shadow</td></tr>
+      <tr><td>Featured (Business) card</td><td><span class="swatch" style="background:#0F1B2D"></span><code>#0F1B2D</code> panel with a faint cyan top wash, a 2px <span class="swatch" style="background:#22D3EE"></span><code>#22D3EE</code> cyan border, a cyan outer glow, 16px radius, and a slight vertical lift</td></tr>
+      <tr><td>"MOST POPULAR" badge</td><td>Cyan&rarr;blue gradient (<code>#22D3EE</code>&rarr;<code>#2563EB</code>) fill, dark <code>#0B1120</code> uppercase text, anchored to the top of the featured card</td></tr>
+      <tr><td>Featured CTA</td><td>Cyan&rarr;blue gradient fill, dark text &rarr; hover shifts to <code>#06B6D4</code>&rarr;<code>#1D4ED8</code></td></tr>
+      <tr><td>Standard CTAs</td><td>Transparent fill, 1px <span class="swatch" style="background:#334155"></span><code>#334155</code> outline, <code>#E2E8F0</code> text; hover fills to <code>rgba(34,211,238,0.08)</code> with cyan text</td></tr>
+      <tr><td>Spec checks</td><td>Cyan <span class="swatch" style="background:#22D3EE"></span><code>#22D3EE</code> included; muted <span class="swatch" style="background:#475569"></span><code>#475569</code> excluded</td></tr>
+      <tr><td>Spec / feature text</td><td><span class="swatch" style="background:#CBD5E1"></span>Slate-300 <code>#CBD5E1</code></td></tr>
+      <tr><td>Savings chip</td><td>Lime <span class="swatch" style="background:#A3E635"></span><code>rgb(163,230,53)</code> chip with dark uppercase text</td></tr>
+      <tr><td>Active toggle segment</td><td>Cyan <code>#22D3EE</code> fill / dark <code>#0B1120</code> text; inactive segment is Slate-400 on <code>#111827</code></td></tr>
+      <tr><td>Plan name / price</td><td>Name <span class="swatch" style="background:#F8FAFC"></span><code>#F8FAFC</code> (700); price <span class="swatch" style="background:#FFFFFF"></span><code>#FFFFFF</code> (800, 48px desktop); period <code>#94A3B8</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="renewal">4. The intro-price + renewal-note pattern</h2>
+  <p>The defining convention of hosting pricing pages is a big discounted <em>intro</em> price paired with an honest <strong>"Renews at $X/mo"</strong> note. Web Hosting Pricing ships this pattern by default and gives you a no-extra-fields way to maintain it.</p>
+  <p>The renewal note is folded into the front of each plan's <strong>Description</strong>. For example, the Starter plan's description is:</p>
+  <p><code>Renews at $7.99/mo. Everything you need to launch your first website.</code></p>
+  <p>On the card, the description renders as muted Slate-400 text directly under the price, so the leading "Renews at $X/mo." sentence reads as the renewal note. There is no separate "renewal note" field to manage — to change a plan's renewal price, edit the first sentence of its <strong>Description</strong> (see <a href="#content">Content settings</a>).</p>
+  <div class="tip"><strong>Tip:</strong> Keep the pattern consistent across plans — start each Description with <code>Renews at $X/mo.</code> followed by a short benefit sentence. The intro (discounted) price is the big number; the renewal price lives in the note.</div>
+  <div class="note"><strong>Good to know:</strong> The block does not calculate renewal prices or do any pricing math — the renewal note is plain text you control. The Monthly and Yearly amounts shown in the big price are set per plan (see the billing toggle section).</div>
+
+  <h2 id="content">5. Content settings (General tab)</h2>
+  <p>Select the block and open the <strong>General</strong> tab in the Inspector. This is where you edit text, plans, and specs. You can also edit plan names, prices, descriptions, and button labels directly inside the block on the canvas.</p>
+
+  <h3>Choose Style</h3>
+  <p>At the top of the General tab is a <strong>Choose Style</strong> dropdown that selects the table layout/theme. Web Hosting Pricing ships on the <strong>Switchable</strong> layout (the cards + billing-toggle pattern) — this is what gives the hosting look.</p>
+  <div class="note"><strong>Heads up:</strong> Switching this dropdown to a different layout temporarily reverts the settings to that layout's defaults, which drops the hosting palette and sample plans. Leave it on the default Switchable layout to keep the hosting design. Your saved changes are not lost — they are restored when you reload the page if you switch back.</div>
+
+  <h3>Plan Settings (billing cycles)</h3>
+  <p>The <strong>Plan Settings</strong> panel controls the billing cycles shown above the cards. Each cycle has a toggle and, when enabled, the following options:</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Cycle toggle (Monthly / Yearly / Lifetime)</td><td>Enables or disables that billing cycle. At least one cycle must stay enabled (the block prevents you from disabling the last one).</td></tr>
+      <tr><td>Toggle Name</td><td>The label text shown on the toggle segment for an enabled cycle (e.g. rename "Yearly" to "Annual" or to a term length).</td></tr>
+      <tr><td>Discount for &lt;cycle&gt;</td><td>Shows a savings chip on that cycle. Available when more than one cycle is enabled.</td></tr>
+      <tr><td>Discount Text</td><td>The chip text, e.g. <code>Save 20%</code>.</td></tr>
+    </tbody>
+  </table>
+  <p>Per-plan prices for each enabled cycle are edited in the plan repeater below — the Price/Period fields always edit the amount for the cycle currently set as the default.</p>
+
+  <div class="shot">[screenshot: General tab > Plan Settings panel]
+    <span class="cap">Capture the expanded Plan Settings panel showing the Monthly/Yearly/Lifetime toggles, the Toggle Name field, and the Discount toggle + Discount Text field for Yearly.</span>
+  </div>
+
+  <h3>Pricing Table Columns (the plan editor)</h3>
+  <p>The <strong>Pricing Table Columns</strong> panel is the sortable repeater that holds your plan cards. Use it to add, remove, duplicate, and reorder plans (drag to sort). Open any plan to edit its fields:</p>
+  <table>
+    <thead><tr><th>Field</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Popular toggle</strong></td><td>Marks the plan as the featured ("Most popular") plan. Exactly one plan is featured at a time — turning it on for a new plan moves the highlight.</td></tr>
+      <tr><td><strong>Popular Name</strong></td><td>Shown only on the featured plan — the badge wording (default <code>Most popular</code>, rendered uppercase as "MOST POPULAR").</td></tr>
+      <tr><td><strong>Name</strong></td><td>The plan title (e.g. Starter, Business, Cloud Pro). A small tier icon is shown beside it.</td></tr>
+      <tr><td><strong>Currency</strong></td><td>The currency symbol shown before the amount (default <code>$</code>).</td></tr>
+      <tr><td><strong>Price</strong></td><td>The amount shown for the currently-default billing cycle. Switch the default cycle in Plan Settings to edit each cycle's amount.</td></tr>
+      <tr><td><strong>Period</strong></td><td>The period text shown after the price (e.g. "mo").</td></tr>
+      <tr><td><strong>Description</strong></td><td>A short line under the price. This is where the renewal note lives — start it with <code>Renews at $X/mo.</code> (see <a href="#renewal">section 4</a>).</td></tr>
+      <tr><td><strong>Button Icon</strong></td><td>Optional trailing icon on the CTA button (a right-arrow by default), chosen from the icon library.</td></tr>
+      <tr><td><strong>Button Text</strong></td><td>The CTA label (e.g. "Get started", "Choose plan").</td></tr>
+      <tr><td><strong>Button URL</strong></td><td>The CTA destination link.</td></tr>
+      <tr><td><strong>Open In New Tab</strong></td><td>Opens the CTA link in a new browser tab when enabled.</td></tr>
+      <tr><td><strong>Features</strong> (panel)</td><td>The spec checklist. See below.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Features panel (the spec checklist)</h4>
+  <p>Inside each plan, open the <strong>Features</strong> panel to manage its spec rows:</p>
+  <ul>
+    <li><strong>Icon Color</strong> — the global colour of the included (check) icons.</li>
+    <li><strong>UnCheck Icon Color</strong> — the global colour of the excluded (uncheck) icons.</li>
+    <li>For each row: an <strong>Icon Check / Icon UnCheck</strong> toggle (included vs. excluded — the cyan check vs. the muted cross), a label field, and <strong>Duplicate</strong> / <strong>Delete</strong> buttons.</li>
+    <li><strong>+ Add Feature</strong> — adds a new spec row.</li>
+  </ul>
+  <p>Use these rows for hosting specs such as storage, bandwidth, number of websites, free SSL/domain, daily backups, CDN, and uptime — mark the specs a plan does not include as unchecked.</p>
+
+  <div class="shot">[screenshot: General tab > Pricing Table Columns panel, one plan expanded]
+    <span class="cap">Capture the plan repeater with the "Business" plan open, showing the Popular toggle, Name, Currency, Price, Period, Description (with the renewal note), Button Text/URL, and the expanded Features panel with check/uncheck toggles.</span>
+  </div>
+
+  <div class="tip"><strong>Tip:</strong> Keep one plan featured to guide buyers toward your recommended tier — the Business plan is featured by default, mirroring how most hosts highlight their mid tier as "Most popular".</div>
+
+  <h2 id="general">6. General settings &amp; layout</h2>
+  <h3>Layout Settings</h3>
+  <p>Still in the General tab, the <strong>Layout Settings</strong> panel controls how the columns are arranged. These settings are responsive — use the device switcher (desktop / tablet / mobile) at the top of each control to set a different value per breakpoint.</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Width</strong></td><td>Optional fixed/max width of the table per device.</td><td>Auto</td></tr>
+      <tr><td><strong>Columns</strong></td><td>Number of plan columns per device (range 1–4).</td><td>Desktop 3 · Tablet 2 · Mobile 1</td></tr>
+      <tr><td><strong>Columns Gap</strong></td><td>Horizontal space between columns.</td><td>24px (desktop)</td></tr>
+    </tbody>
+  </table>
+  <p>The responsive defaults mean the table automatically stacks to a single column on phones, where the featured-plan vertical lift is removed so the cards line up cleanly.</p>
+
+  <div class="shot">[screenshot: General tab > Layout Settings with the device switcher]
+    <span class="cap">Capture the Layout Settings panel showing the Width, Columns range slider, and Columns Gap field with the desktop/tablet/mobile device tabs.</span>
+  </div>
+
+  <h2 id="style">7. Style settings</h2>
+  <p>Open the <strong>Style</strong> tab in the Inspector to control colours, typography, spacing, borders, and shadows. The controls are grouped into the panels below. Every typography and spacing control is responsive via the device switcher.</p>
+
+  <h3>Plan Toggle Styles</h3>
+  <p>Styles the Monthly/Yearly billing toggle.</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Background Color</td><td>The toggle track (the pill behind the segments).</td></tr>
+      <tr><td>Active Background Color</td><td>Fill of the selected segment (default cyan).</td></tr>
+      <tr><td>Active Text Typography</td><td>Font of the selected segment's label.</td></tr>
+      <tr><td>Active Text Color</td><td>Colour of the selected segment's label (default dark <code>#0B1120</code>).</td></tr>
+      <tr><td>Active Button Shadow</td><td>Shadow behind the active segment (default soft cyan glow).</td></tr>
+      <tr><td>Inactive Background Color</td><td>Fill of the unselected segment(s).</td></tr>
+      <tr><td>Inactive Text Typography</td><td>Font of unselected segment labels.</td></tr>
+      <tr><td>Inactive Text Color</td><td>Colour of unselected segment labels (default Slate-400).</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Discount Style (nested)</h4>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Discount Typography</td><td>Font of the savings chip text.</td></tr>
+      <tr><td>Discount Color</td><td>The chip background/gradient (the green "Save 20%" chip).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="shot">[screenshot: Style tab > Plan Toggle Styles + Discount Style panels]
+    <span class="cap">Capture the Plan Toggle Styles panel expanded with the nested Discount Style panel showing the chip typography and colour controls.</span>
+  </div>
+
+  <h3>Pricing Table Column (standard cards)</h3>
+  <p>Styles every non-featured plan card. Controls in this panel:</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Background Color</td><td>Card background (default Slate-900).</td></tr>
+      <tr><td>Radius</td><td>Card corner rounding.</td></tr>
+      <tr><td>Title Color / Title Typography</td><td>Plan name colour and font.</td></tr>
+      <tr><td>Price Color / Price Typography</td><td>Amount colour and font (large, extra-bold by default).</td></tr>
+      <tr><td>Margin</td><td>Spacing around the price/period block.</td></tr>
+      <tr><td>Period Gap / Period Color / Period Typography</td><td>The "/mo" period label spacing, colour, and font.</td></tr>
+      <tr><td>Button Padding</td><td>Inner spacing of the CTA button.</td></tr>
+      <tr><td>Button Bg Color / Button Bg Hover Color</td><td>CTA background (default transparent) and its hover fill.</td></tr>
+      <tr><td>Button Border</td><td>CTA border width, style, colour, sides, and radius (the dark outline).</td></tr>
+      <tr><td>Button Shadow</td><td>CTA drop shadow.</td></tr>
+      <tr><td>Button Text Color / Button Hover Text Color</td><td>CTA label colour and its hover colour.</td></tr>
+      <tr><td>Button Typography</td><td>CTA label font.</td></tr>
+      <tr><td>Button Icon Color / Icon Hover Color / Icon Size / Icon Gap</td><td>The trailing button icon's colour, hover colour, size, and gap from the label.</td></tr>
+      <tr><td>Description Typography / Description Color / Description Margin</td><td>The plan description (and its renewal note) font, colour, and spacing.</td></tr>
+      <tr><td>Feature Item Gap / Feature Item Margin</td><td>Spacing between and around spec rows.</td></tr>
+      <tr><td>Feature Check Icon Bg / Padding / Border</td><td>Optional chip behind each check icon — background, padding, and border.</td></tr>
+      <tr><td>Feature Icon Size / Uncheck Icon Size</td><td>Size of the included and excluded spec icons.</td></tr>
+      <tr><td>Feature Text Color / Feature Text Typography</td><td>The spec row label colour and font.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Popular Pricing Table Column (featured card)</h3>
+  <p>A parallel set of controls that style <em>only</em> the featured ("Most popular") plan, so it can stand apart from the standard cards. Controls include:</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Background Color</td><td>The featured card background (default cyan-washed dark panel).</td></tr>
+      <tr><td>Radius</td><td>Featured card corner rounding.</td></tr>
+      <tr><td>Title Color / Title Typography</td><td>Featured plan name colour and font.</td></tr>
+      <tr><td>Popular Background Color</td><td>The "MOST POPULAR" badge fill (default cyan&rarr;blue gradient).</td></tr>
+      <tr><td>Popular Text Color / Popular Text Typography</td><td>The badge text colour and font (default dark, uppercase).</td></tr>
+      <tr><td>Popular Button Radius / Popular Button Padding</td><td>The badge pill corner rounding and inner spacing.</td></tr>
+      <tr><td>Price Color / Price Typography</td><td>Featured amount colour and font.</td></tr>
+      <tr><td>Margin / Period Gap / Period Color / Period Typography</td><td>The featured price/period spacing, gap, colour, and font.</td></tr>
+      <tr><td>Button Padding / Button Border / Button Shadow</td><td>The featured CTA spacing, border, and shadow (default cyan glow).</td></tr>
+      <tr><td>Button background &amp; text colours / typography / icon</td><td>The featured CTA fill (default cyan&rarr;blue gradient), hover fill, text colour, and icon — this is how the recommended plan's button wins.</td></tr>
+      <tr><td>Description, Feature list, and check/uncheck controls</td><td>The same description and spec-row controls as the standard card, applied to the featured plan.</td></tr>
+    </tbody>
+  </table>
+  <p>This is how the default featured card gets its cyan border, cyan glow, gradient badge, and gradient CTA.</p>
+
+  <div class="shot">[screenshot: Style tab > Pricing Table Column and Popular Pricing Table Column panels]
+    <span class="cap">Capture both card-style panels in the Style tab, expanded enough to show the background, radius, typography, button, and feature controls.</span>
+  </div>
+
+  <div class="note"><strong>Note on the currency symbol:</strong> In this layout the currency symbol (<code>$</code>) and the amount share the same Price Color, so the <code>$</code> uses the amount colour (white) at a smaller size — the separate currency-colour value is not applied here. To recolour the symbol, change the Price Color (it affects both).</div>
+
+  <h2 id="toggle">8. The billing-cycle toggle (interaction)</h2>
+  <p>The headline interaction in Web Hosting Pricing is the <strong>Monthly &harr; Yearly toggle</strong>. On the front end, clicking a segment swaps every plan's price between its monthly and yearly amounts and updates the period label — all instantly, with no page reload. The green "Save 20%" chip appears beside the toggle for the discounted cycle.</p>
+  <p>To set it up:</p>
+  <ol>
+    <li>In <strong>General &rsaquo; Plan Settings</strong>, enable the cycles you want (Monthly and Yearly are on by default; enable Lifetime if you offer it).</li>
+    <li>Pick which cycle is the default (the one shown when the page first loads — Monthly by default).</li>
+    <li>For each plan in <strong>Pricing Table Columns</strong>, set the Price for the active default cycle, then switch the default cycle and set the other cycle's amount.</li>
+    <li>Turn on <strong>Discount</strong> for the cycle you want to promote (e.g. Yearly) and set the <strong>Discount Text</strong> (e.g. "Save 20%").</li>
+  </ol>
+  <p>The featured-card and CTA hover states are configured under the Style tab's button controls (standard and featured) described above.</p>
+
+  <div class="shot">[screenshot: front-end toggle in the Yearly state]
+    <span class="cap">Capture the rendered block with the Yearly segment active, the green "Save 20%" chip visible, and the Business card showing the discounted $4.79/mo price.</span>
+  </div>
+
+  <h2 id="variations">9. Block style variations</h2>
+  <p>Like the core Pricing Table, Web Hosting Pricing registers three block style variations you can pick from the editor's <strong>Styles</strong> panel:</p>
+  <ul>
+    <li><strong>Basic</strong> (default)</li>
+    <li><strong>Standard</strong></li>
+    <li><strong>Ultimate</strong></li>
+  </ul>
+  <p>The hosting design is baked in as the block's default attributes, so you do <em>not</em> need to apply a variation to get the dark/cyan look — it is already applied on insert. The variations are available for parity with the base block.</p>
+
+  <h2 id="pro">10. Pro vs Free</h2>
+  <div class="pro"><strong>Web Hosting Pricing is a Pro-only block.</strong> It requires an active <em>Pricing Table Block Pro</em> license to register and appear in the inserter.</div>
+  <table>
+    <thead><tr><th></th><th>Free</th><th>Pro</th></tr></thead>
+    <tbody>
+      <tr><td>Core Pricing Table block</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Web Hosting Pricing block in the inserter</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Billing-cycle toggle, featured plan, spec lists</td><td>—</td><td>Yes</td></tr>
+      <tr><td>Deep style controls (typography, colours, borders, shadows, spacing)</td><td>—</td><td>Yes, all unlocked</td></tr>
+    </tbody>
+  </table>
+  <p>If you do not have an active Pro license, the Web Hosting Pricing block will not appear in the editor; it can still be seen (locked) on the plugin's Blocks dashboard. Site administrators can also disable individual Pro blocks from that dashboard, in which case Web Hosting Pricing will not register even with Pro active.</p>
+
+  <h2 id="faq">11. Tips, FAQ &amp; troubleshooting</h2>
+
+  <h4>The block isn't in my inserter — where is it?</h4>
+  <p>Web Hosting Pricing is Pro-only. Confirm that Pricing Table Block Pro is installed and your license is active, and that the block hasn't been disabled on the plugin's Blocks dashboard.</p>
+
+  <h4>How do I change the "Renews at $X/mo" note?</h4>
+  <p>The renewal note is the first sentence of each plan's <strong>Description</strong> (in Pricing Table Columns). Edit it there — for example change <code>Renews at $7.99/mo.</code> to your own renewal price, keeping the short benefit sentence after it.</p>
+
+  <h4>My toggle or cards disappeared after I changed "Choose Style".</h4>
+  <p>Changing the layout in the <strong>Choose Style</strong> dropdown switches to a different table theme and reverts its settings. Switch it back to the default Switchable layout to restore the hosting cards and toggle. Reloading the page also restores previously saved settings.</p>
+
+  <h4>How do I change which plan is "Most popular"?</h4>
+  <p>Open the plan you want in <strong>Pricing Table Columns</strong> and turn on its <strong>Popular</strong> toggle. Only one plan can be featured at a time, so the highlight automatically moves off the previous plan.</p>
+
+  <h4>How do I add a fourth (or more) plan?</h4>
+  <p>Use the add-item button in the Pricing Table Columns panel to add a plan. Then increase the <strong>Columns</strong> count under Layout Settings so all cards fit in one row on desktop.</p>
+
+  <h4>How do I set different prices for Yearly vs Monthly?</h4>
+  <p>Each plan stores a separate amount for every enabled cycle. The Price/Period fields edit the cycle currently set as the default in Plan Settings — switch the default cycle to edit the other amount. The front-end toggle swaps between them automatically.</p>
+
+  <h4>Can I match the table to my brand colour instead of cyan?</h4>
+  <p>Yes. Replace the cyan accents in the Style tab: the active toggle background, the featured card border (Popular Pricing Table Column &rsaquo; Background/Radius and the featured Button background), both standard and featured button background controls, the spec check icon colour, and the badge background.</p>
+
+  <h4>Will it look right on mobile and on a dark page?</h4>
+  <p>Yes. The table is responsive (3 / 2 / 1 columns by default) and the featured-plan lift is removed on small screens so the stacked cards stay tidy. The dark/cyan palette is high-contrast for legibility; use the device switcher on each control to fine-tune per breakpoint.</p>
+
+  <div class="tip"><strong>Tip:</strong> Keep CTA labels action-oriented — the defaults ("Get started", "Choose plan") follow common hosting patterns. Lead each Description with the renewal note so the intro-vs-renewal pricing stays transparent.</div>
+
+  <h2 id="related">12. Related links</h2>
+  <ul>
+    <li><a href="https://bplugins.com/docs/">bPlugins Documentation</a></li>
+    <li><a href="https://bplugins.com/products/pricing-table-block/">Pricing Table Block product page</a></li>
+    <li>Core <strong>Pricing Table</strong> block documentation (Web Hosting Pricing shares its content model and controls)</li>
+    <li><a href="https://bplugins.com/support/">bPlugins Support</a></li>
+  </ul>
+
+  <div class="docnav">
+    <a href="#">&larr; SaaS Pricing</a>
+    <a href="#">Pricing Table &rarr;</a>
+  </div>
+
+  <footer>
+    <p>Web Hosting Pricing is part of <strong>Pricing Table Block Pro</strong> (block name <code>bptb/hosting-pricing</code>, plugin v2.7.0). It is an industry-styled variant of the core Pricing Table block and shares its full feature set; only the design defaults and sample plans differ.</p>
+    <p>Was this article helpful? For questions the docs don't cover, reach out to the bPlugins support team.</p>
+  </footer>
+
+</div>
+</body>
+</html>

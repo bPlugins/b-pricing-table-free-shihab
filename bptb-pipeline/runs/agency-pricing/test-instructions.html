@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Test Guide — Agency Pricing (bptb/agency-pricing)</title>
+<style>
+  :root{
+    --ink:#1C1917; --graphite:#6B6256; --gold:#C4A052; --canvas:#F7F5F1;
+    --card:#FCFBF8; --hair:#E4E0D8; --ok:#1e7a44; --no:#b3261e;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink); background:var(--canvas); margin:0; padding:40px 20px; line-height:1.55;}
+  .wrap{max-width:980px; margin:0 auto;}
+  header{border-bottom:3px solid var(--gold); padding-bottom:18px; margin-bottom:26px;}
+  h1{font-family:Georgia,"Playfair Display",serif; font-size:30px; margin:0 0 6px;}
+  h2{font-family:Georgia,serif; font-size:21px; margin:34px 0 10px; border-left:4px solid var(--gold); padding-left:10px;}
+  h3{font-size:16px; margin:22px 0 8px;}
+  .meta{display:flex; flex-wrap:wrap; gap:10px 26px; font-size:13px; color:var(--graphite);}
+  .meta b{color:var(--ink);}
+  p,li{font-size:14px;}
+  code{background:#efe9df; padding:2px 6px; border-radius:4px; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:12.5px;}
+  pre{background:var(--ink); color:#F5F1E8; padding:12px 14px; border-radius:8px; overflow:auto; font-size:12.5px;}
+  table{width:100%; border-collapse:collapse; margin:12px 0 6px; background:var(--card);
+        border:1px solid var(--hair); border-radius:10px; overflow:hidden;}
+  th,td{text-align:left; padding:9px 11px; border-bottom:1px solid var(--hair); vertical-align:top; font-size:13.5px;}
+  th{background:#efe9df; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--graphite);}
+  td:first-child{white-space:nowrap; font-weight:600; width:42px; color:var(--gold);}
+  .chk{white-space:nowrap; text-align:center; width:64px; font-size:18px; color:var(--graphite);}
+  .badge{display:inline-block; background:var(--gold); color:var(--ink); font-size:11px; font-weight:700;
+         text-transform:uppercase; letter-spacing:.06em; padding:2px 8px; border-radius:20px;}
+  .note{background:#fff; border:1px solid var(--hair); border-left:4px solid var(--gold);
+        padding:12px 14px; border-radius:8px; margin:14px 0; font-size:13.5px;}
+  .pass{color:var(--ok); font-weight:700;}
+  .fail{color:var(--no); font-weight:700;}
+  .signoff td{height:34px;}
+  footer{margin-top:40px; padding-top:16px; border-top:1px solid var(--hair); font-size:12px; color:var(--graphite);}
+  ol.steps{margin:0; padding-left:18px;}
+  ol.steps li{margin-bottom:3px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="badge">Pro-only block</span>
+  <h1>Manual Test Guide — Agency Pricing</h1>
+  <div class="meta">
+    <span><b>Block:</b> <code>bptb/agency-pricing</code> (&ldquo;Agency Pricing&rdquo;)</span>
+    <span><b>Plugin:</b> Pricing Table &mdash; Block</span>
+    <span><b>Version:</b> 2.10.0</span>
+    <span><b>Date:</b> 2026-06-13</span>
+    <span><b>Site:</b> <code>http://localhost:8882/</code></span>
+  </div>
+  <p style="margin-top:12px;color:var(--graphite);">A premium &ldquo;quiet-luxury&rdquo; agency retainer pricing table: warm off-white canvas, light editorial cards, a dark charcoal gold-trimmed featured plan, serif (Playfair Display) plan names &amp; prices, a single restrained gold accent, Monthly/Quarterly retainer framing. It is an industry re-skin of the base <code>bptb/pricing-table</code> &mdash; all base controls are inherited 1:1.</p>
+</header>
+
+<h2>0. Before you start (Setup)</h2>
+<ol class="steps">
+  <li>Confirm the site is running and grab the URL/credentials: run <code>studio site status</code>. Current local URL: <code>http://localhost:8882/</code>, admin user <code>admin</code>.</li>
+  <li>Confirm a <b>premium/Pro license is active</b>. The block only appears for Pro users. (Quick check: <code>studio wp eval 'echo bptbIsPremium()?"premium":"free";'</code> &mdash; should print <code>premium</code>.)</li>
+  <li>Open the editor: <b>WP Admin &rarr; Posts &rarr; Add New</b> (or any page/post).</li>
+  <li>Click the <b>+ (block inserter)</b> and search for <b>&ldquo;Agency Pricing&rdquo;</b>. It lives under the <b>Widgets</b> category. <span class="note" style="display:inline-block;margin:0;padding:6px 10px;">If you are on a FREE (non-Pro) install, this block must <b>NOT</b> appear in the inserter. That is expected &mdash; it is Pro-only.</span></li>
+  <li>Insert the block. With <b>zero edits</b> it should render finished, on-brand sample content.</li>
+</ol>
+
+<h2>1. Test matrix</h2>
+<p>For each row: follow the steps, compare against &ldquo;Expected result,&rdquo; then mark Pass/Fail.</p>
+
+<h3>Content &amp; default rendering</h3>
+<table>
+  <tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th class="chk">P / F</th></tr>
+  <tr><td>1</td><td>Inserter (Pro-gated)</td><td>Open inserter, search &ldquo;Agency Pricing&rdquo;.</td><td>Block appears under <b>Widgets</b> with the gold-trimmed agency icon. On a FREE install it does <b>not</b> appear.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>2</td><td>On-brand on insert</td><td>Insert the block, make no edits.</td><td>Warm off-white canvas; 3 light editorial cards; <b>middle &ldquo;Growth&rdquo; card is dark charcoal with a gold hairline border</b> and a gold <b>RECOMMENDED</b> badge; serif plan names &amp; prices; gold check icons.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>3</td><td>Default plans</td><td>Read the three plan names.</td><td><b>Starter</b>, <b>Growth</b> (featured), <b>Scale</b>, left to right.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>4</td><td>Default prices (Monthly)</td><td>Read each price with the Monthly toggle active.</td><td>Starter <code>$1,500/mo</code>, Growth <code>$3,500/mo</code>, Scale <code>$7,500/mo</code>. Currency <code>$</code>, period reads as a monthly retainer (&ldquo;/mo&rdquo;).</td><td class="chk">&#9744;</td></tr>
+  <tr><td>5</td><td>Deliverables checklist</td><td>Read each card&rsquo;s feature list.</td><td>Rows describe deliverables (channels, content volume, ad management, strategy calls, account manager, creative production). Included rows = gold check; excluded rows = muted warm-gray icon, never harsh red. List renders <b>single-column</b> (intentional).</td><td class="chk">&#9744;</td></tr>
+  <tr><td>6</td><td>CTA labels</td><td>Read the buttons.</td><td>Starter &amp; Growth = <b>&ldquo;Book a Call&rdquo;</b>; Scale = <b>&ldquo;Talk to Us&rdquo;</b>. Light cards have an ink (dark) button; the dark featured card has a <b>gold</b> button.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>7</td><td>Edit content</td><td>Click a plan name / price / feature row and type new text.</td><td>RichText edits inline; changes persist in the block.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>Billing toggle &amp; interaction</h3>
+<table>
+  <tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th><th class="chk">P / F</th></tr>
+  <tr><td>8</td><td>Toggle visible on insert</td><td>Look above the cards.</td><td>A centered rounded pill toggle: <b>Monthly | Quarterly</b>. Monthly is active by default (theme = <code>switchable</code>).</td><td class="chk">&#9744;</td></tr>
+  <tr><td>9</td><td>Switch to Quarterly</td><td>Click <b>Quarterly</b>.</td><td>Prices swap to the quarterly rate: Starter <code>$1,250</code>, Growth <code>$2,900</code>, Scale <code>$6,250</code>. A quiet gold-tint <b>&ldquo;Save 2 months&rdquo;</b> chip appears (only on Quarterly).</td><td class="chk">&#9744;</td></tr>
+  <tr><td>10</td><td>Active-segment styling</td><td>Compare active vs inactive toggle segment.</td><td>Active segment is gold-filled with ink text; inactive is warm-graphite. Switching back to Monthly hides the savings chip.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>11</td><td>Lifetime is hidden</td><td>Look for a Lifetime toggle option.</td><td>Only Monthly &amp; Quarterly show; Lifetime is disabled by default (not rendered).</td><td class="chk">&#9744;</td></tr>
+  <tr><td>12</td><td>CTA hover</td><td>Hover the ink and the gold CTA buttons.</td><td>Ink button darkens (toward <code>#292524</code>); gold button lightens (toward <code>#D9BE7E</code>). No layout jump.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>Settings panels (Inspector) &mdash; inherited from base, all unlocked for Pro</h3>
+<table>
+  <tr><th>#</th><th>Panel / option</th><th>Steps</th><th>Expected result</th><th class="chk">P / F</th></tr>
+  <tr><td>13</td><td>Style variations</td><td>Block toolbar / Styles: switch Basic / Standard / Ultimate.</td><td>Three variations exist and each stays on-brand (agency palette). No errors.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>14</td><td>Plans repeater</td><td>Inspector: add / remove / reorder a plan; toggle the featured plan.</td><td>Columns add/remove correctly; the &ldquo;featured&rdquo; (RECOMMENDED) highlight follows whichever plan is marked featured.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>15</td><td>Cycles editor</td><td>Inspector: rename a cycle, edit per-cycle price, toggle the discount badge text.</td><td>Toggle label and prices update live; the savings chip text reflects your edit.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>16</td><td>Features repeater</td><td>Add a feature row; toggle a row between included / excluded.</td><td>Included = gold check; excluded = muted icon. Row text editable.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>17</td><td>Columns / gaps</td><td>Inspector: change columns (e.g. desktop 3&rarr;2) and column/row gap.</td><td>Grid re-flows immediately; defaults are desktop 3 / tablet 2 / mobile 1, columnGap 30px.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>18</td><td>Deep styling</td><td>Inspector: change a card bg / radius / shadow / typography color.</td><td>Style controls apply live with no console error; serif font picker offers Playfair Display.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>Responsive</h3>
+<table>
+  <tr><th>#</th><th>Viewport</th><th>Steps</th><th>Expected result</th><th class="chk">P / F</th></tr>
+  <tr><td>19</td><td>Desktop</td><td>Editor device = Desktop (or wide browser on frontend).</td><td>3 columns side by side; the featured card sits slightly proud (lifted).</td><td class="chk">&#9744;</td></tr>
+  <tr><td>20</td><td>Tablet (&le;768px)</td><td>Switch editor device to Tablet / narrow the browser.</td><td>Cards re-flow to 2 columns; the featured-card lift collapses; no overlap with the toggle.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>21</td><td>Mobile</td><td>Switch to Mobile / narrow phone width.</td><td>Single column, cards stacked, deliverable rows wrap cleanly; nothing clipped.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>22</td><td>Alignment</td><td>Toolbar: set alignment to <b>Wide</b>, then <b>Full</b>.</td><td>Block widens correctly; the RECOMMENDED badge on the lifted dark card is <b>not clipped</b> at full width.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>Featured card legibility &amp; brand fidelity</h3>
+<table>
+  <tr><th>#</th><th>Check</th><th>Steps</th><th>Expected result</th><th class="chk">P / F</th></tr>
+  <tr><td>23</td><td>Dark-card legibility</td><td>Inspect the Growth card.</td><td>Off-white title/price, gold checks, and the gold CTA all read clearly on the charcoal <code>#1C1917 &rarr; #292524</code> card.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>24</td><td>Serif loads</td><td>Look at plan names &amp; prices in editor and frontend.</td><td>Plan names &amp; prices render in a serif (Playfair Display). If the site blocks Google Fonts, a serif/Manrope fallback still reads premium &mdash; not broken.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>25</td><td>Distinctiveness</td><td>Compare to SaaS / Hosting / Gym / Course variants.</td><td>This reads as premium-neutral &ldquo;quiet luxury&rdquo; (gold + charcoal + warm off-white) &mdash; clearly different from indigo SaaS, cyan hosting, neon-orange gym, emerald course.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>26</td><td>No console errors</td><td>Open the browser devtools console while selecting/editing the block, switching device, and toggling Layout.</td><td>No &ldquo;This block has encountered an error&rdquo; and no <code>fontVariant</code> / TypeError messages.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>Persistence: save &rarr; reload &rarr; frontend</h3>
+<table>
+  <tr><th>#</th><th>Step</th><th>Steps</th><th>Expected result</th><th class="chk">P / F</th></tr>
+  <tr><td>27</td><td>Save &amp; reload editor</td><td>Publish/Update, then reload the editor.</td><td>The block re-renders with all edits intact &mdash; no data loss, no &ldquo;attempt block recovery&rdquo; prompt.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>28</td><td>Frontend render</td><td>View the published page on the frontend.</td><td>Block renders identically (React-hydrated): toggle works, prices swap, featured card dark/gold, CTAs present.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>29</td><td>Frontend toggle</td><td>On the live page, click Quarterly.</td><td>Prices swap and the &ldquo;Save 2 months&rdquo; chip appears, exactly as in the editor.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h2>2. Pro-gating &amp; disable-list checks</h2>
+<table>
+  <tr><th>#</th><th>Check</th><th>Steps</th><th>Expected result</th><th class="chk">P / F</th></tr>
+  <tr><td>30</td><td>Free vs Pro</td><td>If you can switch to a free build, open the inserter.</td><td>Block is absent for free users (registered only inside <code>BPTB_HAS_PRO &amp;&amp; bptbIsPremium()</code>).</td><td class="chk">&#9744;</td></tr>
+  <tr><td>31</td><td>Disable on dashboard</td><td>WP Admin &rarr; Pricing Table &rarr; Blocks page: toggle <b>Agency Pricing</b> OFF.</td><td>The block unregisters and disappears from the inserter; the base Pricing Table stays available.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>32</td><td>Re-enable</td><td>Toggle Agency Pricing back ON.</td><td>The block re-registers and reappears in the inserter.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h2>3. Regression checks</h2>
+<table>
+  <tr><th>#</th><th>Check</th><th>Steps</th><th>Expected result</th><th class="chk">P / F</th></tr>
+  <tr><td>33</td><td>Base Pricing Table</td><td>Insert <code>bptb/pricing-table</code>; edit, save, view frontend.</td><td>Works exactly as before &mdash; no visual/behaviour change from this release.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>34</td><td>Other variants</td><td>Insert SaaS / Hosting / Gym / Course pricing blocks.</td><td>All still render and edit correctly; switching device + Layout panel does not crash them.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>35</td><td>Legacy element blocks</td><td>Insert Pricing Comparison / Price List / Pricing Slider / Coupon Box.</td><td>All four still register and render.</td><td class="chk">&#9744;</td></tr>
+  <tr><td>36</td><td>Dashboard</td><td>Open WP Admin &rarr; Pricing Table dashboard / Blocks page.</td><td>Loads without error; the Blocks list shows &ldquo;Agency Pricing&rdquo; with the new icon and a Pro tag.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<div class="note">
+  <b>Reference (automated layer already verified):</b> build = 0 errors with all bundles present;
+  all 10 blocks register with premium active; <code>debug.log</code> stayed 0 bytes after rendering
+  base + variants + the new block; description = 106 chars; free PHP = 40,573 bytes; the editor and
+  frontend enqueue the right scripts/styles and the wrapper + <code>data-attributes</code> markup is
+  present. The rows above focus on the things a human must confirm in a browser.
+</div>
+
+<h2>4. Sign-off</h2>
+<table class="signoff">
+  <tr><th>Field</th><th>Value</th></tr>
+  <tr><td>Tester name</td><td></td></tr>
+  <tr><td>Date tested</td><td></td></tr>
+  <tr><td>Browser / OS</td><td></td></tr>
+  <tr><td>License state (Free / Pro)</td><td></td></tr>
+  <tr><td>Rows passed</td><td></td></tr>
+  <tr><td>Rows failed (list #)</td><td></td></tr>
+  <tr><td>Overall verdict</td><td><span class="pass">PASS</span> &nbsp; / &nbsp; <span class="fail">FAIL</span></td></tr>
+  <tr><td>Notes</td><td></td></tr>
+</table>
+
+<footer>
+  Generated for the /bptb-pipeline run &mdash; block <code>bptb/agency-pricing</code>, plugin v2.10.0.
+  Open this file directly in a browser. Automated results: see <code>bug-report.md</code> in the same folder.
+</footer>
+
+</div>
+</body>
+</html>

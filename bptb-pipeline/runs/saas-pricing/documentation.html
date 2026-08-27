@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Pricing Block — Documentation | Pricing Table Block Pro</title>
+<style>
+  :root{
+    --indigo:#6366F1; --indigo-deep:#4F46E5; --indigo-50:#EEF2FF;
+    --slate-900:#0F172A; --slate-700:#334155; --slate-500:#64748B; --slate-200:#E5E7EB;
+    --green:#16A34A; --green-bg:#DCFCE7; --bg:#F8FAFC;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Manrope,Helvetica,Arial,sans-serif;
+    color:var(--slate-700); background:#fff; line-height:1.65; margin:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:40px 24px 96px;}
+  .breadcrumb{font-size:13px; color:var(--slate-500); margin-bottom:8px;}
+  .breadcrumb a{color:var(--slate-500); text-decoration:none;}
+  h1{font-size:34px; line-height:1.2; color:var(--slate-900); margin:.2em 0 .15em; font-weight:800; letter-spacing:-0.02em;}
+  .lede{font-size:17px; color:var(--slate-500); margin:0 0 8px;}
+  .pill{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    color:#fff; background:var(--indigo); padding:4px 12px; border-radius:999px; vertical-align:middle;}
+  h2{font-size:24px; color:var(--slate-900); margin:48px 0 12px; padding-top:8px; border-top:1px solid var(--slate-200); font-weight:700; letter-spacing:-0.01em;}
+  h3{font-size:19px; color:var(--slate-900); margin:30px 0 8px; font-weight:700;}
+  h4{font-size:16px; color:var(--slate-900); margin:22px 0 6px; font-weight:700;}
+  p{margin:0 0 14px;}
+  ul,ol{margin:0 0 16px; padding-left:22px;}
+  li{margin:5px 0;}
+  code{background:var(--indigo-50); color:var(--indigo-deep); padding:1px 6px; border-radius:5px; font-size:.9em;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+  a{color:var(--indigo-deep);}
+  table{border-collapse:collapse; width:100%; margin:16px 0 24px; font-size:14.5px;}
+  th,td{border:1px solid var(--slate-200); padding:9px 12px; text-align:left; vertical-align:top;}
+  th{background:var(--bg); color:var(--slate-900); font-weight:700;}
+  td code{white-space:nowrap;}
+  .toc{background:var(--bg); border:1px solid var(--slate-200); border-radius:12px; padding:18px 22px 18px 40px; margin:28px 0;}
+  .toc h2{border:0; margin:0 0 8px; padding:0; font-size:16px; text-transform:uppercase; letter-spacing:.05em; color:var(--slate-500);}
+  .toc ol{margin:0; padding-left:18px;}
+  .toc a{text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+  .note,.tip,.pro{border-radius:10px; padding:14px 18px; margin:18px 0; font-size:14.5px;}
+  .note{background:#FFFBEB; border:1px solid #FDE68A;}
+  .tip{background:var(--green-bg); border:1px solid #86EFAC;}
+  .pro{background:var(--indigo-50); border:1px solid #C7D2FE;}
+  .note strong,.tip strong,.pro strong{color:var(--slate-900);}
+  .shot{background:#fff; border:1px dashed #94A3B8; border-radius:10px; padding:22px; margin:18px 0; text-align:center;
+    color:var(--slate-500); font-size:14px;}
+  .shot .cap{display:block; margin-top:6px; font-style:italic; font-size:13px;}
+  .swatch{display:inline-block; width:12px; height:12px; border-radius:3px; border:1px solid rgba(0,0,0,.12); vertical-align:middle; margin-right:5px;}
+  footer{margin-top:64px; padding-top:20px; border-top:1px solid var(--slate-200); font-size:13px; color:var(--slate-500);}
+  .docnav{display:flex; justify-content:space-between; gap:16px; margin-top:36px; font-size:14px;}
+  .docnav a{text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="breadcrumb"><a href="https://bplugins.com/">Home</a> &rsaquo; <a href="https://bplugins.com/docs/">Docs</a> &rsaquo; Pricing Table &rsaquo; SaaS Pricing</div>
+
+  <h1>SaaS Pricing <span class="pill">Pro</span></h1>
+  <p class="lede">Welcome to the official documentation for the <strong>SaaS Pricing</strong> block — the SaaS-styled pricing table from <em>Pricing Table Block Pro</em>.</p>
+  <p>This guide walks you through every part of the block with suggested screenshots and tips straight from the plugin authors. SaaS Pricing drops a clean, modern, indigo-accented pricing table onto any page — three plan columns, a monthly &harr; yearly billing toggle with an annual-savings chip, a highlighted "Most popular" plan, and green-check feature lists. It ships finished and on-brand the moment you insert it, and you can fine-tune every detail afterwards.</p>
+
+  <nav class="toc">
+    <h2>Table of contents</h2>
+    <ol>
+      <li><a href="#intro">What is the SaaS Pricing block?</a></li>
+      <li><a href="#add">How to add the SaaS Pricing block</a></li>
+      <li><a href="#defaults">The SaaS look out of the box</a></li>
+      <li><a href="#content">Content settings (General tab)</a></li>
+      <li><a href="#general">General settings &amp; layout</a></li>
+      <li><a href="#style">Style settings</a></li>
+      <li><a href="#toggle">The billing-cycle toggle</a></li>
+      <li><a href="#variations">Block style variations</a></li>
+      <li><a href="#pro">Pro vs Free</a></li>
+      <li><a href="#faq">Tips, FAQ &amp; troubleshooting</a></li>
+      <li><a href="#related">Related links</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="intro">1. What is the SaaS Pricing block?</h2>
+  <p>SaaS Pricing is a ready-to-use pricing table designed for software and subscription businesses — SaaS apps, developer tools, productivity software, and any product sold in tiers. It is an <strong>industry-styled variant of the core Pricing Table block</strong>: it shares the exact same content model, settings, and deep styling engine, but ships with SaaS-tuned design defaults and sample plans so it looks professional instantly.</p>
+  <p>Who it's for:</p>
+  <ul>
+    <li>SaaS and subscription products that need a tiered pricing page (Starter / Pro / Business style).</li>
+    <li>Teams that want a clean, on-trend pricing layout with a monthly/yearly toggle and an annual-savings badge.</li>
+    <li>Anyone who wants to highlight a recommended ("Most popular") plan to guide buyers.</li>
+  </ul>
+  <p>Out of the box you get three plan columns, a centered billing toggle, a feature checklist with green checkmarks, full-width call-to-action buttons, and a lifted, accent-bordered featured plan — all fully responsive (3 columns on desktop, 2 on tablet, 1 on mobile).</p>
+
+  <div class="shot">[screenshot: the SaaS Pricing block on the front end]
+    <span class="cap">Capture the rendered block: Monthly toggle active, three white cards (Starter / Pro / Business), the middle "Pro" card lifted with an indigo border and "Most popular" badge.</span>
+  </div>
+
+  <h2 id="add">2. How to add the SaaS Pricing block</h2>
+  <ol>
+    <li>Open the page or post where you want the pricing table in the WordPress block editor.</li>
+    <li>Click the <strong>+</strong> (block inserter) button.</li>
+    <li>Search for <strong>"SaaS Pricing"</strong> (or "pricing", "saas", "subscription", "billing toggle").</li>
+    <li>Click the <strong>SaaS Pricing</strong> result to insert it. The block appears immediately with its sample plans and SaaS styling already applied.</li>
+  </ol>
+  <div class="pro"><strong>This is a Pro block.</strong> SaaS Pricing only appears in the inserter when <em>Pricing Table Block Pro</em> is installed with an active license. On free installs you will see only the core <strong>Pricing Table</strong> block. (See <a href="#pro">Pro vs Free</a> below.)</div>
+
+  <div class="shot">[screenshot: block inserter showing the SaaS Pricing result]
+    <span class="cap">Capture the inserter search panel with "SaaS Pricing" typed and the block result with its icon highlighted.</span>
+  </div>
+
+  <p>Once inserted, select the block to reveal its settings in the right-hand sidebar (the Inspector), organised into a <strong>General</strong> tab and a <strong>Style</strong> tab.</p>
+
+  <h2 id="defaults">3. The SaaS look out of the box</h2>
+  <p>Everything below is configurable, but here is what ships by default so you understand the starting point before you change anything.</p>
+
+  <h3>Sample plans</h3>
+  <table>
+    <thead><tr><th>Plan</th><th>Monthly</th><th>Yearly</th><th>Button</th><th>Featured</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Starter</strong></td><td>$0 /mo</td><td>$0 /mo billed yearly</td><td>Get started</td><td>—</td></tr>
+      <tr><td><strong>Pro</strong></td><td>$29 /mo</td><td>$23 /mo billed yearly</td><td>Start free trial</td><td>Most popular</td></tr>
+      <tr><td><strong>Business</strong></td><td>$79 /mo</td><td>$63 /mo billed yearly</td><td>Contact sales</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p>Each plan has a short description and a five-item feature list. Starter has two unchecked (excluded) features; Pro and Business have all features checked. The currency is <code>$</code>.</p>
+
+  <h3>Billing cycles</h3>
+  <ul>
+    <li><strong>Monthly</strong> — enabled, set as the default cycle.</li>
+    <li><strong>Yearly</strong> — enabled, with a green "Save 20%" discount chip.</li>
+    <li><strong>Lifetime</strong> — disabled by default (you can switch it on).</li>
+  </ul>
+
+  <h3>Design defaults</h3>
+  <table>
+    <thead><tr><th>Element</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td>Typography</td><td>Manrope throughout (a clean geometric sans, akin to Inter)</td></tr>
+      <tr><td>Standard card</td><td><span class="swatch" style="background:#fff"></span>White background, 1px <span class="swatch" style="background:#E5E7EB"></span><code>#E5E7EB</code> hairline border, 16px radius, soft shadow</td></tr>
+      <tr><td>Featured (Pro) card</td><td>White card with a 2px <span class="swatch" style="background:#6366F1"></span><code>#6366F1</code> indigo border, an Indigo-50 &rarr; white gradient wash, a stronger elevation shadow, and a slight vertical lift</td></tr>
+      <tr><td>"Most popular" badge</td><td>Indigo fill, white uppercase text, anchored to the top of the featured card</td></tr>
+      <tr><td>Featured CTA</td><td>Solid indigo <code>#6366F1</code> &rarr; hover <code>#4F46E5</code>, white label</td></tr>
+      <tr><td>Standard CTAs</td><td>White / outline indigo, hover fills to Indigo-50 <code>#EEF2FF</code></td></tr>
+      <tr><td>Feature checks</td><td>Green <span class="swatch" style="background:#22C55E"></span><code>#22C55E</code> included; muted <span class="swatch" style="background:#CBD5E1"></span><code>#CBD5E1</code> excluded</td></tr>
+      <tr><td>Savings chip</td><td>Green <code>#16A34A</code> text on a soft <span class="swatch" style="background:#DCFCE7"></span><code>#DCFCE7</code> chip</td></tr>
+      <tr><td>Active toggle segment</td><td>Indigo fill / white text; inactive segment is slate</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="content">4. Content settings (General tab)</h2>
+  <p>Select the block and open the <strong>General</strong> tab in the Inspector. This is where you edit text, plans, and features. You can also edit plan names, prices, descriptions, and button labels directly inside the block on the canvas.</p>
+
+  <h3>Choose Style</h3>
+  <p>At the top of the General tab is a <strong>Choose Style</strong> dropdown that selects the table layout/theme. SaaS Pricing ships on the <strong>Switchable</strong> layout (the cards + billing-toggle pattern) — this is what gives the SaaS look.</p>
+  <div class="note"><strong>Heads up:</strong> Switching this dropdown to a different layout resets the block's settings to that layout's defaults, which drops the SaaS palette and sample plans. Leave it on the default layout to keep the SaaS design. (Your saved data is restored on page reload if you switch back — but the cleanest path is simply to leave it untouched.)</div>
+
+  <h3>Plan Settings (billing cycles)</h3>
+  <p>The <strong>Plan Settings</strong> panel controls the billing cycles shown above the cards. Each cycle has a toggle and, when enabled, the following options:</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Cycle toggle (Monthly / Yearly / Lifetime)</td><td>Enables or disables that billing cycle. At least one cycle must stay enabled.</td></tr>
+      <tr><td>Toggle Name</td><td>The label text shown on the toggle segment (e.g. rename "Yearly" to "Annual").</td></tr>
+      <tr><td>Discount for &lt;cycle&gt;</td><td>Shows a savings chip on that cycle. Available when more than one cycle is enabled.</td></tr>
+      <tr><td>Discount Text</td><td>The chip text, e.g. <code>Save 20%</code>.</td></tr>
+    </tbody>
+  </table>
+  <p>Per-plan prices for each enabled cycle (monthly / annual / lifetime amounts and their period labels) are edited in the plan repeater below.</p>
+
+  <div class="shot">[screenshot: General tab > Plan Settings panel]
+    <span class="cap">Capture the expanded Plan Settings panel showing the Monthly/Yearly/Lifetime toggles, the Toggle Name field, and the Discount toggle + Discount Text field for Yearly.</span>
+  </div>
+
+  <h3>Pricing Table Columns (the plan editor)</h3>
+  <p>The <strong>Pricing Table Columns</strong> panel is the repeater that holds your plan cards. Use it to add, remove, duplicate, and reorder plans (drag to sort). Open any plan to edit its fields:</p>
+  <table>
+    <thead><tr><th>Field</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Plan Name</strong></td><td>The plan title (e.g. Starter, Pro, Business).</td></tr>
+      <tr><td><strong>Name Icon</strong></td><td>Optional small icon shown beside the plan name; can be enabled/disabled and replaced.</td></tr>
+      <tr><td><strong>Price &amp; per-cycle prices</strong></td><td>The amount shown for each enabled billing cycle (monthly / annual / lifetime), plus each cycle's period label (e.g. "mo", "mo billed yearly").</td></tr>
+      <tr><td><strong>Currency</strong></td><td>The currency symbol shown before the amount (default <code>$</code>).</td></tr>
+      <tr><td><strong>Period</strong></td><td>The period text shown next to the price.</td></tr>
+      <tr><td><strong>Description</strong></td><td>A short line under the price explaining who the plan is for.</td></tr>
+      <tr><td><strong>Features</strong></td><td>The checklist. Each row has an include/exclude checkbox (green check vs. muted cross) and a label. Add or remove rows freely.</td></tr>
+      <tr><td><strong>Button Label</strong></td><td>The CTA text (e.g. "Start free trial").</td></tr>
+      <tr><td><strong>Link</strong></td><td>The CTA destination URL, with an option to open in a new tab.</td></tr>
+      <tr><td><strong>Link Icon</strong></td><td>Optional trailing icon on the button (a right-arrow by default).</td></tr>
+      <tr><td><strong>Featured</strong></td><td>Marks the plan as "Most popular". Exactly one plan is featured at a time — marking a new one moves the highlight.</td></tr>
+      <tr><td><strong>Custom style (per plan)</strong></td><td>Optional per-card colour overrides for background, name, price, period, description, features, check/uncheck, and button (including hover) — useful when one plan needs a unique look.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="shot">[screenshot: General tab > Pricing Table Columns panel, one plan expanded]
+    <span class="cap">Capture the plan repeater with the "Pro" plan open, showing Plan Name, Price, Currency, Period, the feature checklist with checkboxes, Button Label, Link, and the Featured control.</span>
+  </div>
+
+  <div class="tip"><strong>Tip:</strong> Keep one plan featured to guide buyers toward your recommended tier. Pricing pages with a highlighted "recommended" plan are a long-standing SaaS best practice. The Pro plan is featured by default.</div>
+
+  <h2 id="general">5. General settings &amp; layout</h2>
+  <h3>Layout Settings</h3>
+  <p>Still in the General tab, the <strong>Layout Settings</strong> panel controls how the columns are arranged. These settings are responsive — use the device switcher (desktop / tablet / mobile) at the top of each control to set a different value per breakpoint.</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Width</strong></td><td>Optional fixed/max width per device.</td><td>Auto</td></tr>
+      <tr><td><strong>Columns</strong></td><td>Number of plan columns per device (range 1–4).</td><td>Desktop 3 · Tablet 2 · Mobile 1</td></tr>
+      <tr><td><strong>Columns Gap</strong></td><td>Horizontal space between columns.</td><td>24px (desktop)</td></tr>
+    </tbody>
+  </table>
+  <p>The responsive defaults mean the table automatically stacks to a single column on phones, where the featured-plan vertical lift is removed so the cards line up cleanly.</p>
+
+  <div class="shot">[screenshot: General tab > Layout Settings with the device switcher]
+    <span class="cap">Capture the Layout Settings panel showing the Columns range slider and Columns Gap field with the desktop/tablet/mobile device tabs.</span>
+  </div>
+
+  <h2 id="style">6. Style settings</h2>
+  <p>Open the <strong>Style</strong> tab in the Inspector to control colours, typography, spacing, borders, and shadows. The controls are grouped into the panels below. Every typography and spacing control is responsive via the device switcher.</p>
+
+  <h3>Plan Toggle Styles</h3>
+  <p>Styles the monthly/yearly billing toggle.</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Background Color</td><td>The toggle track (the pill behind the segments).</td></tr>
+      <tr><td>Active Background Color</td><td>Fill of the selected segment (default indigo).</td></tr>
+      <tr><td>Active Text Typography / Color</td><td>Font and colour of the selected segment's label.</td></tr>
+      <tr><td>Active Button Shadow</td><td>Shadow behind the active segment.</td></tr>
+      <tr><td>Inactive Background Color</td><td>Fill of the unselected segment(s).</td></tr>
+      <tr><td>Inactive Text Typography / Color</td><td>Font and colour of unselected segment labels.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Discount Style (nested)</h4>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Discount Typography</td><td>Font of the savings chip text.</td></tr>
+      <tr><td>Discount Color</td><td>The chip colour/background (the "Save 20%" chip).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="shot">[screenshot: Style tab > Plan Toggle Styles + Discount Style panels]
+    <span class="cap">Capture the Plan Toggle Styles panel expanded with the nested Discount Style panel showing the chip typography and colour controls.</span>
+  </div>
+
+  <h3>Pricing Table Column (standard cards)</h3>
+  <p>Styles every non-featured plan card. Controls include:</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Background Color</td><td>Card background (default white).</td></tr>
+      <tr><td>Radius</td><td>Card corner rounding.</td></tr>
+      <tr><td>Title Color / Typography</td><td>Plan name colour and font.</td></tr>
+      <tr><td>Price Color / Typography</td><td>Amount colour and font (large, extra-bold by default).</td></tr>
+      <tr><td>Margin</td><td>Spacing around the price/period block.</td></tr>
+      <tr><td>Period Gap / Color / Typography</td><td>The "/mo" period label spacing, colour, and font.</td></tr>
+      <tr><td>Button Padding</td><td>Inner spacing of the CTA button.</td></tr>
+      <tr><td>Button Bg Color / Bg Hover Color</td><td>CTA background and its hover colour.</td></tr>
+      <tr><td>Button Border</td><td>CTA border width, style, colour, sides, and radius.</td></tr>
+      <tr><td>Button Shadow</td><td>CTA drop shadow.</td></tr>
+    </tbody>
+  </table>
+  <p>Additional controls in this area cover the description text, the feature list (text colour/typography, list gap, check icon size, uncheck icon size), card padding, and border — letting you restyle the whole standard card.</p>
+
+  <h3>Popular Pricing Table Column (featured card)</h3>
+  <p>A parallel set of controls that style <em>only</em> the featured ("Most popular") plan, so it can stand apart from the standard cards. These mirror the standard-card controls — background, gradient/fill, border, radius, shadow, padding, the title / price / period / description typography and colours, the feature list, and a dedicated featured button (background, hover, text, icon, border, radius, padding, shadow). This is how the default featured card gets its indigo border, gradient wash, elevation, and solid-indigo CTA.</p>
+
+  <div class="shot">[screenshot: Style tab > Pricing Table Column and Popular Pricing Table Column panels]
+    <span class="cap">Capture both card-style panels in the Style tab, expanded enough to show the background, border, typography, feature, and button controls.</span>
+  </div>
+
+  <h3>"Most popular" badge styling</h3>
+  <p>The featured-plan badge text (default <code>Most popular</code>) and its styling — typography, background colour, text colour, corner radius, padding, and margin — are part of the block's options. You can change the badge wording per block and restyle the chip to match your brand.</p>
+
+  <h2 id="toggle">7. The billing-cycle toggle (interaction)</h2>
+  <p>The headline interaction in SaaS Pricing is the <strong>monthly &harr; yearly toggle</strong>. On the front end, clicking a segment swaps every plan's price between its monthly and yearly amounts and updates the period label — all instantly, with no page reload.</p>
+  <p>To set it up:</p>
+  <ol>
+    <li>In <strong>General &rsaquo; Plan Settings</strong>, enable the cycles you want (Monthly and Yearly are on by default; enable Lifetime if you offer it).</li>
+    <li>Pick which cycle is the default (the one shown when the page first loads).</li>
+    <li>For each plan in <strong>Pricing Table Columns</strong>, set the price for each enabled cycle.</li>
+    <li>Turn on <strong>Discount</strong> for the cycle you want to promote (e.g. Yearly) and set the <strong>Discount Text</strong> (e.g. "Save 20%").</li>
+  </ol>
+  <p>The featured-card hover and CTA hover states are configured under the Style tab's button controls (standard and featured) described above.</p>
+
+  <div class="shot">[screenshot: front-end toggle in the Yearly state]
+    <span class="cap">Capture the rendered block with the Yearly segment active, the green "Save 20%" chip visible, and the Pro card showing the discounted $23/mo price.</span>
+  </div>
+
+  <h2 id="variations">8. Block style variations</h2>
+  <p>Like the core Pricing Table, SaaS Pricing registers three block style variations you can pick from the editor's <strong>Styles</strong> panel:</p>
+  <ul>
+    <li><strong>Basic</strong> (default)</li>
+    <li><strong>Standard</strong></li>
+    <li><strong>Ultimate</strong></li>
+  </ul>
+  <p>The SaaS design is baked in as the block's default attributes, so you do <em>not</em> need to apply a variation to get the SaaS look — it is already applied on insert. The variations are available for parity with the base block.</p>
+
+  <h2 id="pro">9. Pro vs Free</h2>
+  <div class="pro"><strong>SaaS Pricing is a Pro-only block.</strong> It requires an active <em>Pricing Table Block Pro</em> license to register and appear in the inserter.</div>
+  <table>
+    <thead><tr><th></th><th>Free</th><th>Pro</th></tr></thead>
+    <tbody>
+      <tr><td>Core Pricing Table block</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>SaaS Pricing block in the inserter</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Billing-cycle toggle, featured plan, feature lists</td><td>—</td><td>Yes</td></tr>
+      <tr><td>Deep style controls (typography, colours, borders, shadows, spacing, per-plan overrides)</td><td>—</td><td>Yes, all unlocked</td></tr>
+    </tbody>
+  </table>
+  <p>If you do not have an active Pro license, the SaaS Pricing block will not appear in the editor; it can still be seen (locked) on the plugin's Blocks dashboard. Site administrators can also disable individual Pro blocks from that dashboard, in which case SaaS Pricing will not register even with Pro active.</p>
+
+  <h2 id="faq">10. Tips, FAQ &amp; troubleshooting</h2>
+
+  <h4>The block isn't in my inserter — where is it?</h4>
+  <p>SaaS Pricing is Pro-only. Confirm that Pricing Table Block Pro is installed and your license is active, and that the block hasn't been disabled on the plugin's Blocks dashboard.</p>
+
+  <h4>My toggle or cards disappeared after I changed "Choose Style".</h4>
+  <p>Changing the layout in the <strong>Choose Style</strong> dropdown switches to a different table theme and resets its settings. Switch it back to the default Switchable layout to restore the SaaS cards and toggle. Reloading the page also restores previously saved settings.</p>
+
+  <h4>How do I change which plan is "Most popular"?</h4>
+  <p>Open the plan you want in <strong>Pricing Table Columns</strong> and mark it as <strong>Featured</strong>. Only one plan can be featured at a time, so the highlight automatically moves off the previous plan.</p>
+
+  <h4>How do I add a fourth (or more) plan?</h4>
+  <p>Use the <strong>Add New Price</strong> / add-item button in the Pricing Table Columns panel. Then increase the <strong>Columns</strong> count under Layout Settings so all cards fit in one row on desktop.</p>
+
+  <h4>How do I change the prices shown for yearly vs monthly?</h4>
+  <p>Each plan stores a separate amount for every enabled cycle. Edit them in the plan's fields; the front-end toggle swaps between them automatically.</p>
+
+  <h4>Can I match the table to my brand colour?</h4>
+  <p>Yes. Replace the indigo accents in the Style tab: the active toggle background, the featured card border, both button background controls, and the badge background. For one-off plans, use the per-plan custom-style overrides in the plan editor.</p>
+
+  <h4>Will it look right on mobile?</h4>
+  <p>Yes. The table is responsive (3 / 2 / 1 columns by default) and the featured-plan lift is removed on small screens so the stacked cards stay tidy. Use the device switcher on each control to fine-tune per breakpoint.</p>
+
+  <div class="tip"><strong>Tip:</strong> Keep CTA labels action-oriented and distinct per tier — e.g. "Get started" (free), "Start free trial" (recommended), "Contact sales" (enterprise). The defaults already follow this pattern.</div>
+
+  <h2 id="related">11. Related links</h2>
+  <ul>
+    <li><a href="https://bplugins.com/docs/">bPlugins Documentation</a></li>
+    <li><a href="https://bplugins.com/products/pricing-table-block/">Pricing Table Block product page</a></li>
+    <li>Core <strong>Pricing Table</strong> block documentation (SaaS Pricing shares its content model and controls)</li>
+    <li><a href="https://bplugins.com/support/">bPlugins Support</a></li>
+  </ul>
+
+  <div class="docnav">
+    <a href="#">&larr; Pricing Table</a>
+    <a href="#">Hosting Pricing &rarr;</a>
+  </div>
+
+  <footer>
+    <p>SaaS Pricing is part of <strong>Pricing Table Block Pro</strong> (block name <code>bptb/saas-pricing</code>, plugin v2.6.0). It is an industry-styled variant of the core Pricing Table block and shares its full feature set; only the design defaults and sample plans differ.</p>
+    <p>Was this article helpful? For questions the docs don't cover, reach out to the bPlugins support team.</p>
+  </footer>
+
+</div>
+</body>
+</html>

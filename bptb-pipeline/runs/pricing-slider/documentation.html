@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing Slider — Documentation | Pricing Table Block Pro</title>
+<style>
+	:root {
+		--ink: #0f172a;
+		--muted: #64748b;
+		--accent: #6366f1;
+		--border: #e2e8f0;
+		--surface: #f8fafc;
+		--code-bg: #f1f5f9;
+	}
+	* { box-sizing: border-box; }
+	body {
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+		color: var(--ink);
+		line-height: 1.65;
+		margin: 0;
+		background: #ffffff;
+	}
+	.wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+	h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 6px; }
+	h2 { font-size: 1.5rem; margin: 2.6em 0 0.6em; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+	h3 { font-size: 1.15rem; margin: 1.8em 0 0.5em; color: var(--ink); }
+	h4 { font-size: 1rem; margin: 1.4em 0 0.4em; }
+	p, li { color: #334155; }
+	.subtitle { color: var(--muted); font-size: 1.05rem; margin-top: 0; }
+	.meta { font-size: 0.85rem; color: var(--muted); margin: 14px 0 0; }
+	.badge {
+		display: inline-block; background: var(--accent); color: #fff;
+		font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+		padding: 3px 10px; border-radius: 999px; vertical-align: middle; margin-left: 8px;
+	}
+	a { color: var(--accent); }
+	code {
+		background: var(--code-bg); border: 1px solid var(--border);
+		border-radius: 4px; padding: 1px 6px; font-size: 0.88em;
+		font-family: "SF Mono", SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+	}
+	table { border-collapse: collapse; width: 100%; margin: 14px 0 22px; font-size: 0.92rem; }
+	th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
+	th { background: var(--surface); font-weight: 700; }
+	tr:nth-child(even) td { background: #fcfdfe; }
+	.toc {
+		background: var(--surface); border: 1px solid var(--border);
+		border-radius: 12px; padding: 20px 28px; margin: 28px 0;
+	}
+	.toc h2 { margin-top: 0; border: none; font-size: 1.1rem; padding-bottom: 0; }
+	.toc ol { margin: 8px 0 0; padding-left: 20px; }
+	.toc ol ol { margin: 2px 0; }
+	.toc li { margin: 3px 0; }
+	.screenshot {
+		background: var(--surface); border: 2px dashed #cbd5e1; border-radius: 10px;
+		padding: 28px 20px; text-align: center; color: var(--muted);
+		font-size: 0.9rem; margin: 18px 0;
+	}
+	.screenshot strong { color: #475569; display: block; margin-bottom: 4px; }
+	.note {
+		background: #eef2ff; border-left: 4px solid var(--accent);
+		border-radius: 0 8px 8px 0; padding: 12px 18px; margin: 18px 0; font-size: 0.94rem;
+	}
+	.note.warn { background: #fffbeb; border-left-color: #f59e0b; }
+	.kbd {
+		border: 1px solid #cbd5e1; border-bottom-width: 2px; border-radius: 4px;
+		background: #fff; padding: 0 6px; font-size: 0.85em;
+		font-family: "SF Mono", Consolas, Menlo, monospace;
+	}
+	dt { font-weight: 700; margin-top: 14px; }
+	dd { margin: 4px 0 0 0; color: #334155; }
+	footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+	<h1>Pricing Slider <span class="badge">Pro</span></h1>
+	<p class="subtitle">Usage-based pricing block for Pricing Table Block Pro — an interactive slider that calculates and displays a live price as your visitors choose how much they need.</p>
+	<p class="meta">Block: <code>bptb/pricing-slider</code> &nbsp;·&nbsp; Plugin: Pricing Table - Block, version 2.4.0+ &nbsp;·&nbsp; Requires an active Pro license</p>
+</header>
+
+<div class="screenshot"><strong>[screenshot: pricing-slider-hero.png]</strong>The Pricing Slider with its default content on the frontend — split layout, “Pricing that scales with you” header, billing switch with “Save 20%” badge, slider at 12 users, and the Growth plan card with the “Recommended” badge on the right.</div>
+
+<nav class="toc">
+	<h2>Table of contents</h2>
+	<ol>
+		<li><a href="#intro">What is the Pricing Slider?</a></li>
+		<li><a href="#add-block">How to add the block</a></li>
+		<li><a href="#how-it-works">How pricing is calculated</a></li>
+		<li><a href="#general-settings">General settings</a>
+			<ol>
+				<li><a href="#unit-slider">Unit &amp; Slider</a></li>
+				<li><a href="#pricing-tiers">Pricing Tiers</a></li>
+				<li><a href="#billing-toggle">Billing Toggle</a></li>
+				<li><a href="#price-format">Price Format</a></li>
+				<li><a href="#plan-card">Plan Card</a></li>
+				<li><a href="#overflow">Enterprise / Overflow</a></li>
+				<li><a href="#header">Header</a></li>
+				<li><a href="#layout">Layout</a></li>
+			</ol>
+		</li>
+		<li><a href="#style-settings">Style settings</a>
+			<ol>
+				<li><a href="#style-container">Container</a></li>
+				<li><a href="#style-slider">Slider</a></li>
+				<li><a href="#style-unit-readout">Unit &amp; Readout</a></li>
+				<li><a href="#style-plan-card">Plan Card</a></li>
+				<li><a href="#style-price">Price</a></li>
+				<li><a href="#style-tier-features">Tier Name &amp; Features</a></li>
+				<li><a href="#style-cta">CTA Button</a></li>
+				<li><a href="#style-badge">Badge</a></li>
+				<li><a href="#style-toggle">Billing Toggle</a></li>
+				<li><a href="#style-header">Header</a></li>
+			</ol>
+		</li>
+		<li><a href="#frontend">Frontend interaction &amp; accessibility</a></li>
+		<li><a href="#pro-free">Pro vs Free</a></li>
+		<li><a href="#tips">Tips &amp; recipes</a></li>
+		<li><a href="#faq">FAQ</a></li>
+		<li><a href="#troubleshooting">Troubleshooting</a></li>
+		<li><a href="#related">Related links</a></li>
+	</ol>
+</nav>
+
+<h2 id="intro">1. What is the Pricing Slider?</h2>
+<p>The <strong>Pricing Slider</strong> is a Pro block in the Pricing Table Block plugin that turns your pricing page into an interactive calculator. Instead of static price columns, your visitor drags a slider — “How many team members?”, “How much storage?”, “How many API calls?” — and the block instantly computes and animates the matching price.</p>
+<p>As the slider crosses your tier breakpoints, the recommended <em>plan card</em> cross-fades to the new plan: its name, description, feature checklist, badge, and call-to-action button all update to match. An optional Monthly / Yearly billing toggle re-calculates prices with your discount, and an optional <em>overflow</em> state captures enterprise leads when the visitor drags past your maximum (“Need more than 200 seats? Talk to sales”).</p>
+<p>It is ideal for:</p>
+<ul>
+	<li>SaaS products priced per seat, user, or workspace</li>
+	<li>Hosting, storage, and bandwidth plans priced per GB</li>
+	<li>API products priced per request volume</li>
+	<li>Email/SMS tools priced by contacts or sends</li>
+	<li>Agencies and freelancers offering scaled retainers</li>
+</ul>
+<p>The block ships with polished default content (a 3-tier per-seat example: Starter, Growth, Scale) so it looks complete the moment you insert it — you only need to swap in your own numbers and links.</p>
+
+<h2 id="add-block">2. How to add the block</h2>
+<div class="note"><strong>Pro block.</strong> The Pricing Slider is available only in <strong>Pricing Table Block Pro</strong> with an active license. If the Pro plugin is not installed and activated, the block does not appear in the editor’s block inserter.</div>
+<ol>
+	<li>Make sure <strong>Pricing Table - Block</strong> and the <strong>Pro</strong> add-on are installed and your license is active.</li>
+	<li>Edit any post or page in the block editor (Gutenberg).</li>
+	<li>Click the <strong>+</strong> (block inserter) button and search for <strong>“Pricing Slider”</strong>. You can also find it by searching “price calculator”, “usage based”, or “saas pricing”.</li>
+	<li>Click the block to insert it. It appears immediately with the default sample content.</li>
+	<li>Select the block and open the right-hand sidebar (<span class="kbd">⚙</span> Settings) to configure it. The inspector has two tabs: <strong>General</strong> (content and behavior) and <strong>Style</strong> (appearance).</li>
+</ol>
+<div class="screenshot"><strong>[screenshot: pricing-slider-inserter.png]</strong>The block inserter with “pricing slider” typed in the search field and the Pricing Slider block highlighted in the results.</div>
+<div class="note">You can manage Pro blocks from the plugin’s admin dashboard (<strong>Pricing Tables → Blocks</strong>). Disabling “Pricing Slider” there removes it from the inserter without affecting already-published pages’ other blocks.</div>
+
+<h2 id="how-it-works">3. How pricing is calculated</h2>
+<p>The block resolves the price in three steps every time the slider moves:</p>
+<ol>
+	<li><strong>Find the active tier.</strong> Each tier has an <em>Up To</em> value. The first visible tier whose <em>Up To</em> is greater than or equal to the current slider value wins. With the defaults, 1–10 = Starter, 11–50 = Growth, 51–200 = Scale.</li>
+	<li><strong>Compute the price</strong> using the tier’s <em>Pricing Mode</em>:
+		<ul>
+			<li><strong>Per Unit</strong> — <code>value × Price / Unit</code> (e.g. 12 users × $4 = $48)</li>
+			<li><strong>Flat</strong> — a fixed price for the whole tier, regardless of the slider value</li>
+			<li><strong>Base + Unit</strong> — <code>Base Price + (value × Price / Unit)</code></li>
+		</ul>
+	</li>
+	<li><strong>Apply the billing cycle.</strong> When <strong>Yearly</strong> is selected, the block uses the tier’s explicit yearly prices if you entered them; otherwise it computes <code>monthly × 12 × (1 − discount%)</code>. With <em>Show Yearly as Monthly</em> on, the yearly total is divided by 12 and shown next to the struck-through regular monthly price with a savings note.</li>
+</ol>
+<p><strong>Worked example (default content):</strong> slider at 12 users → Growth tier at $4/user → <strong>$48/mo</strong>. Yearly with the 20% discount → $48 × 12 × 0.8 = <strong>$460.80/yr</strong>, displayed as <strong>$38.40/mo</strong> (billed annually) when <em>Show Yearly as Monthly</em> is on.</p>
+
+<h2 id="general-settings">4. General settings</h2>
+<p>Select the block and open the <strong>General</strong> tab in the sidebar. It contains eight panels.</p>
+<div class="screenshot"><strong>[screenshot: pricing-slider-general-tab.png]</strong>The block sidebar with the General tab active, showing all eight collapsed panels: Unit &amp; Slider, Pricing Tiers, Billing Toggle, Price Format, Plan Card, Enterprise / Overflow, Header, Layout.</div>
+
+<h3 id="unit-slider">4.1 Unit &amp; Slider</h3>
+<p>Defines <em>what</em> the slider measures and how the slider control looks and behaves. This panel is open by default.</p>
+<table>
+	<tr><th>Option</th><th>Default</th><th>What it does</th></tr>
+	<tr><td>Question / Label</td><td>“How many team members?”</td><td>The question shown above the slider.</td></tr>
+	<tr><td>Unit (singular) / Unit (plural)</td><td>“user” / “users”</td><td>The unit names used in the value readout and bubble — e.g. “1 user”, “12 users”.</td></tr>
+	<tr><td>Min / Max</td><td>1 / 200</td><td>The slider range.</td></tr>
+	<tr><td>Step</td><td>1</td><td>The increment when dragging or using arrow keys.</td></tr>
+	<tr><td>Default Value</td><td>12</td><td>The slider position when the page first loads.</td></tr>
+	<tr><td>Value Prefix / Value Suffix</td><td>empty / empty</td><td>Text wrapped around the number in the readout — e.g. a “ GB” suffix for storage plans.</td></tr>
+	<tr><td>Show Number Input</td><td>On</td><td>Shows an editable number field next to the readout, kept in sync with the slider in both directions.</td></tr>
+	<tr><td>Snap Points (optional)</td><td>empty</td><td>A comma-separated list of stops (e.g. <code>1, 5, 10, 25, 50, 100, 200</code>). When set, the slider snaps between exactly these values instead of linear steps; typed values in the number input also snap to the nearest stop.</td></tr>
+	<tr><td>Thumb Style</td><td>Circle</td><td>The drag handle shape: <em>Circle</em>, <em>Square</em>, or <em>Pill</em>.</td></tr>
+	<tr><td>Value Bubble</td><td>On</td><td>A floating bubble above the thumb showing the current value.</td></tr>
+	<tr><td>Bubble Content</td><td>Value + Unit</td><td>What the bubble shows: just the number (<em>Value</em>) or number plus unit name (<em>Value + Unit</em>, e.g. “12 users”).</td></tr>
+	<tr><td>Show Tick Marks</td><td>On</td><td>Tick marks on the track at every tier breakpoint (and at snap points when set). The active tier’s tick lights up.</td></tr>
+	<tr><td>Show Tier Zones</td><td>On</td><td>Colored segments on the track, one per tier, so visitors can see the breakpoints at a glance.</td></tr>
+	<tr><td>Show Tier Labels</td><td>On</td><td>Tier names under the track, positioned over their zone. The active tier’s label is highlighted.</td></tr>
+	<tr><td>Show Min/Max Labels</td><td>On</td><td>The minimum and maximum values at the ends of the track (e.g. “1” and “200+” when overflow is enabled).</td></tr>
+</table>
+<div class="screenshot"><strong>[screenshot: pricing-slider-unit-panel.png]</strong>The Unit &amp; Slider panel expanded, with the label, unit names, min/max/step fields, snap points field, thumb style buttons, and the bubble/ticks/zones/labels toggles visible.</div>
+
+<h3 id="pricing-tiers">4.2 Pricing Tiers</h3>
+<p>The heart of the block: a repeater of pricing tiers. At the top of the panel a row of tier buttons (Starter, Growth, Scale…) lets you switch which tier you are editing. The fields below always apply to the highlighted tier.</p>
+<p><strong>Managing tiers:</strong></p>
+<ul>
+	<li><strong>Add New Tier</strong> — adds a tier after the last one and selects it.</li>
+	<li><strong>Duplicate</strong> — copies the current tier in place.</li>
+	<li><strong>Remove</strong> — deletes the current tier (the last remaining tier can’t be removed).</li>
+	<li><strong>Move up / Move down</strong> — reorders the tier. Tip: keep tiers sorted by their <em>Up To</em> values so breakpoints behave predictably.</li>
+</ul>
+<table>
+	<tr><th>Option</th><th>Default (Growth tier)</th><th>What it does</th></tr>
+	<tr><td>Name</td><td>“Growth”</td><td>The tier name, shown on the plan card and in the tier labels under the track.</td></tr>
+	<tr><td>Up To</td><td>50</td><td>The tier applies while the slider value is at most this number. The last tier’s <em>Up To</em> should equal the slider <em>Max</em>.</td></tr>
+	<tr><td>Pricing Mode</td><td>Per Unit</td><td><em>Per Unit</em>, <em>Flat</em>, or <em>Base + Unit</em> — see <a href="#how-it-works">How pricing is calculated</a>. The price fields below change to match the mode.</td></tr>
+	<tr><td>Price / Unit</td><td>4</td><td>The per-unit price (shown for Per Unit and Base + Unit modes).</td></tr>
+	<tr><td>Flat Price / Base Price</td><td>0</td><td>The fixed price (Flat mode) or the base added on top of per-unit pricing (Base + Unit mode).</td></tr>
+	<tr><td>Yearly Price / Unit, Yearly Flat / Yearly Base</td><td>empty (“Auto”)</td><td>Optional explicit yearly prices. Leave empty to compute yearly prices automatically from the <em>Yearly Discount</em> in the Billing Toggle panel; fill them in to override the formula for this tier only.</td></tr>
+	<tr><td>Description</td><td>“Best for fast-moving teams…”</td><td>A one-line description shown under the plan name on the card.</td></tr>
+	<tr><td>Features</td><td>4 sample rows</td><td>The checklist shown on the plan card for this tier. Use <strong>Add Feature</strong> to append a row and the <strong>×</strong> button to remove one.</td></tr>
+	<tr><td>Show Badge / Badge Text</td><td>On / “Recommended”</td><td>A pill badge on the plan card while this tier is active. The badged tier also receives the highlight ring (see <a href="#style-plan-card">Plan Card styles</a>).</td></tr>
+	<tr><td>Custom CTA for this Tier</td><td>Off</td><td>When enabled, this tier gets its own CTA Text, CTA URL, and Open in New Tab settings, overriding the default button from the <a href="#plan-card">Plan Card</a> panel.</td></tr>
+	<tr><td>Accent Color (override)</td><td>empty</td><td>Optional color override for this tier’s track zone and badge — handy for color-coding tiers.</td></tr>
+	<tr><td>Visible</td><td>On</td><td>Temporarily hides the tier from the slider and card without deleting it.</td></tr>
+</table>
+<div class="screenshot"><strong>[screenshot: pricing-slider-tiers-panel.png]</strong>The Pricing Tiers panel with the Growth tier selected in the tier navigation, showing the pricing mode buttons, price fields, feature rows, the enabled “Recommended” badge, and the Move/Remove/Duplicate action row.</div>
+
+<h3 id="billing-toggle">4.3 Billing Toggle</h3>
+<p>The Monthly / Yearly switcher rendered above the slider.</p>
+<table>
+	<tr><th>Option</th><th>Default</th><th>What it does</th></tr>
+	<tr><td>Enable Billing Toggle</td><td>On</td><td>Show or hide the cycle switcher. When off, the block always shows monthly prices.</td></tr>
+	<tr><td>Monthly Label / Yearly Label</td><td>“Monthly” / “Yearly”</td><td>The labels on either side of the toggle.</td></tr>
+	<tr><td>Yearly Discount (%)</td><td>20</td><td>Discount applied when computing yearly prices for tiers without explicit yearly overrides (0–100).</td></tr>
+	<tr><td>Show Save Badge / Save Badge Text</td><td>On / “Save 20%”</td><td>A small pill next to the Yearly label advertising the discount.</td></tr>
+	<tr><td>Default Cycle</td><td>Monthly</td><td>Which cycle is selected when the page loads: <em>Monthly</em> or <em>Yearly</em>.</td></tr>
+	<tr><td>Toggle Style</td><td>Switch</td><td><em>Switch</em> — a pill switch between the two labels; <em>Pills</em> — two selectable pill buttons.</td></tr>
+	<tr><td>Show Yearly as Monthly</td><td>On</td><td>When yearly is active, show the yearly price divided by 12 (e.g. “$38.40/mo”) together with the struck-through regular monthly price and a “Billed annually” savings note, instead of the full annual figure.</td></tr>
+</table>
+<div class="screenshot"><strong>[screenshot: pricing-slider-billing-panel.png]</strong>The Billing Toggle panel with the discount slider at 20%, the save badge enabled, and the Switch/Pills style buttons.</div>
+
+<h3 id="price-format">4.4 Price Format</h3>
+<p>Controls how the computed number is rendered and animated.</p>
+<table>
+	<tr><th>Option</th><th>Default</th><th>What it does</th></tr>
+	<tr><td>Currency</td><td>“$”</td><td>The currency symbol or code.</td></tr>
+	<tr><td>Position</td><td>Before</td><td>Whether the currency appears <em>Before</em> ($48) or <em>After</em> (48 €) the amount.</td></tr>
+	<tr><td>Decimals</td><td>0</td><td>Number of decimal places (0–2).</td></tr>
+	<tr><td>Decimal Separator / Thousands Separator</td><td>“.” / “,”</td><td>Characters used in the formatted number — set to “,” and “.” for European formats.</td></tr>
+	<tr><td>Monthly Suffix / Yearly Suffix</td><td>“/mo” / “/yr”</td><td>Text after the price for each billing cycle.</td></tr>
+	<tr><td>Price Note</td><td>“per workspace, cancel anytime”</td><td>Microcopy under the price. When yearly is shown as monthly, the savings note replaces it.</td></tr>
+	<tr><td>Animate Price (Count Up)</td><td>On</td><td>Smoothly counts the price up or down when the value changes. Automatically disabled for visitors with reduced-motion preferences.</td></tr>
+	<tr><td>Animation Duration (ms)</td><td>350</td><td>Length of the count-up animation (100–2000 ms).</td></tr>
+</table>
+
+<h3 id="plan-card">4.5 Plan Card</h3>
+<p>The recommended-plan card that swaps content as the slider crosses tier breakpoints.</p>
+<table>
+	<tr><th>Option</th><th>Default</th><th>What it does</th></tr>
+	<tr><td>Show Plan Card</td><td>On</td><td>Show or hide the card entirely. With the card off, the block becomes a pure slider + price readout.</td></tr>
+	<tr><td>Card Position</td><td>Right</td><td>Where the card sits relative to the slider panel: <em>Right</em>, <em>Left</em>, or <em>Below</em>.</td></tr>
+	<tr><td>Show Tier Name</td><td>On</td><td>The active tier’s name on the card.</td></tr>
+	<tr><td>Show Description</td><td>On</td><td>The tier’s one-line description.</td></tr>
+	<tr><td>Show Features</td><td>On</td><td>The tier’s feature checklist.</td></tr>
+	<tr><td>Show Badge</td><td>On</td><td>The tier badge (e.g. “Recommended”), for tiers that have one enabled.</td></tr>
+	<tr><td>Show Unit Summary</td><td>On</td><td>A small line under the price showing the math, e.g. “12 users × $4/mo”.</td></tr>
+	<tr><td>Feature Icon</td><td>Check</td><td>The bullet icon for feature rows: <em>Check</em>, <em>Arrow</em>, <em>Dot</em>, or <em>None</em>.</td></tr>
+	<tr><td>Show CTA Button</td><td>On</td><td>The call-to-action button at the bottom of the card.</td></tr>
+	<tr><td>CTA Text / CTA URL / Open in New Tab</td><td>“Get started” / “#” / Off</td><td>The default button used by all tiers (a tier’s own <em>Custom CTA</em> overrides it).</td></tr>
+	<tr><td>Append Selection to URL</td><td>Off</td><td>Adds <code>?units=&lt;n&gt;&amp;cycle=&lt;monthly|yearly&gt;</code> to the CTA URL so the visitor’s choice carries into your checkout or signup flow. Not applied to plain <code>#</code> anchors or to the overflow CTA.</td></tr>
+</table>
+<div class="screenshot"><strong>[screenshot: pricing-slider-card-panel.png]</strong>The Plan Card panel with the position buttons, the five show/hide toggles, the feature icon buttons, and the CTA fields with “Append Selection to URL” visible.</div>
+
+<h3 id="overflow">4.6 Enterprise / Overflow</h3>
+<p>An optional extra stop <em>past</em> the slider maximum that turns the card into an enterprise lead-capture state — perfect for “Need more? Talk to sales.”</p>
+<table>
+	<tr><th>Option</th><th>Default</th><th>What it does</th></tr>
+	<tr><td>Enable Overflow State</td><td>On</td><td>Adds one stop after the max. Dragging onto it swaps the plan card to the enterprise content below.</td></tr>
+	<tr><td>Max Label Suffix</td><td>“+”</td><td>Appended to the max label on the track — e.g. “+” turns “200” into “200+”.</td></tr>
+	<tr><td>Title</td><td>“Need more than 200 seats?”</td><td>The headline shown on the card in the overflow state.</td></tr>
+	<tr><td>Description</td><td>“Tell us about your team and we will tailor a plan for you.”</td><td>Supporting text under the title.</td></tr>
+	<tr><td>Price Text</td><td>“Custom”</td><td>Replaces the computed price (no number is calculated in the overflow state).</td></tr>
+	<tr><td>CTA Text / CTA URL / Open in New Tab</td><td>“Talk to sales” / “#” / Off</td><td>The overflow call-to-action. The <code>?units=&amp;cycle=</code> parameters are never appended to this link.</td></tr>
+</table>
+<div class="screenshot"><strong>[screenshot: pricing-slider-overflow.png]</strong>The frontend with the slider dragged fully right: the track reads “200+”, and the card shows “Need more than 200 seats?”, the “Custom” price text, and the “Talk to sales” button.</div>
+
+<h3 id="header">4.7 Header</h3>
+<table>
+	<tr><th>Option</th><th>Default</th><th>What it does</th></tr>
+	<tr><td>Show Header</td><td>On</td><td>Show or hide the title/subtitle area above the block.</td></tr>
+	<tr><td>Title</td><td>“Pricing that scales with you”</td><td>The heading text.</td></tr>
+	<tr><td>Subtitle</td><td>“Drag the slider — pay only for the seats you use.”</td><td>The supporting line under the title.</td></tr>
+</table>
+
+<h3 id="layout">4.8 Layout</h3>
+<table>
+	<tr><th>Option</th><th>Default</th><th>What it does</th></tr>
+	<tr><td>Preset</td><td>Split</td><td><em>Split</em> — slider panel and plan card side by side; <em>Stacked</em> — slider above the card; <em>Centered</em> — a narrower, center-aligned stacked arrangement for hero sections and narrow columns.</td></tr>
+	<tr><td>Content Width</td><td>100% (all devices)</td><td>Maximum width of the block content. Responsive — use the device switcher (desktop / tablet / mobile) next to the label. Units: %, px, em.</td></tr>
+	<tr><td>Gap</td><td>40px / 28px / 22px</td><td>Space between the slider panel and the plan card. Responsive. Units: px, em, rem.</td></tr>
+	<tr><td>Align</td><td>Left</td><td>Aligns the block content <em>Left</em> or <em>Center</em> within its area.</td></tr>
+	<tr><td>Stack Split Layout On</td><td>Tablet</td><td>The breakpoint at which the Split preset collapses to a single column: <em>Tablet</em> or <em>Mobile</em>.</td></tr>
+</table>
+<div class="note">The block also supports the editor toolbar’s <strong>Wide</strong> and <strong>Full</strong> alignments.</div>
+
+<h2 id="style-settings">5. Style settings</h2>
+<p>Switch to the <strong>Style</strong> tab in the sidebar to customize every visual aspect of the block. It contains ten panels. Typography controls open a full set (font family, size per device, weight, transform, spacing, and more); shadow controls let you stack multiple shadow layers; padding, width, and gap controls marked <em>responsive</em> have a desktop / tablet / mobile device switcher.</p>
+<div class="screenshot"><strong>[screenshot: pricing-slider-style-tab.png]</strong>The Style tab showing the ten panels: Container, Slider, Unit &amp; Readout, Plan Card, Price, Tier Name &amp; Features, CTA Button, Badge, Billing Toggle, Header.</div>
+
+<h3 id="style-container">5.1 Container</h3>
+<p>The outer wrapper around the whole block.</p>
+<table>
+	<tr><th>Control</th><th>Default</th><th>Notes</th></tr>
+	<tr><td>Width</td><td>100%</td><td>Responsive; %, px, or em.</td></tr>
+	<tr><td>Background</td><td>Solid <code>#f8fafc</code></td><td>Solid color, gradient, or image.</td></tr>
+	<tr><td>Border</td><td>1px solid <code>#e2e8f0</code></td><td>Color, width, and style.</td></tr>
+	<tr><td>Border Radius</td><td>20px all corners</td><td>Per-corner box control.</td></tr>
+	<tr><td>Shadow</td><td>Soft indigo drop shadow</td><td>Multi-layer shadow control.</td></tr>
+	<tr><td>Padding</td><td>40px / 32px / 24–16px</td><td>Responsive box control.</td></tr>
+</table>
+
+<h3 id="style-slider">5.2 Slider</h3>
+<p>Everything that makes up the slider control — its panel, track, thumb, value bubble, ticks, and tier labels.</p>
+<table>
+	<tr><th>Control</th><th>Default</th><th>Notes</th></tr>
+	<tr><td>Panel Background</td><td>transparent</td><td>Background of the slider panel area; supports gradients and images.</td></tr>
+	<tr><td>Panel Radius / Panel Padding</td><td>16px / 0</td><td>Padding is responsive.</td></tr>
+	<tr><td>Track Height</td><td>10px</td><td>The height of the slider rail.</td></tr>
+	<tr><td>Track Background</td><td><code>#e2e8f0</code></td><td>The unfilled part of the rail.</td></tr>
+	<tr><td>Track Fill</td><td>Indigo → violet gradient</td><td>The filled part up to the thumb — a Background control, so solid colors and gradients both work.</td></tr>
+	<tr><td>Track Radius</td><td>999px (fully rounded)</td><td></td></tr>
+	<tr><td>Thumb Size</td><td>24px</td><td></td></tr>
+	<tr><td>Thumb Background</td><td><code>#ffffff</code></td><td></td></tr>
+	<tr><td>Thumb Border</td><td>3px solid <code>#6366f1</code></td><td></td></tr>
+	<tr><td>Thumb Shadow</td><td>Soft indigo shadow</td><td></td></tr>
+	<tr><td>Focus/Hover Ring</td><td><code>#6366f133</code></td><td>The halo around the thumb on hover and keyboard focus.</td></tr>
+	<tr><td>Bubble Typography / Background / Text</td><td>Manrope 600 12px / <code>#0f172a</code> / <code>#ffffff</code></td><td>The floating value bubble above the thumb.</td></tr>
+	<tr><td>Bubble Radius / Bubble Shadow</td><td>8px / dark soft shadow</td><td></td></tr>
+	<tr><td>Tick Color / Active Tick Color / Tick Size</td><td><code>#cbd5e1</code> / <code>#6366f1</code> / 8px</td><td>Breakpoint tick marks; the active tier’s tick uses the active color.</td></tr>
+	<tr><td>Tier Label Typography / Color / Active Tier Label</td><td>Manrope 700 11px uppercase / <code>#94a3b8</code> / <code>#6366f1</code></td><td>The tier names under the track.</td></tr>
+</table>
+<div class="note warn">If you raise the <strong>Track Height</strong> far above the default (for example 40px or more), test the drag feel on the frontend — the invisible drag area is tuned around the default track size.</div>
+
+<h3 id="style-unit-readout">5.3 Unit &amp; Readout</h3>
+<table>
+	<tr><th>Control</th><th>Default</th><th>Notes</th></tr>
+	<tr><td>Unit Label Typography / Color</td><td>Manrope 600 15px / <code>#334155</code></td><td>The question above the slider.</td></tr>
+	<tr><td>Value Typography / Value Color</td><td>Manrope 800 32px / <code>#0f172a</code></td><td>The big current-value readout.</td></tr>
+	<tr><td>Unit Name Color</td><td><code>#64748b</code></td><td>The “users” part of “12 users”.</td></tr>
+	<tr><td>Input Background / Input Border / Input Text Color</td><td><code>#ffffff</code> / 1px <code>#e2e8f0</code> / <code>#0f172a</code></td><td>The synced number input (when enabled).</td></tr>
+</table>
+
+<h3 id="style-plan-card">5.4 Plan Card</h3>
+<table>
+	<tr><th>Control</th><th>Default</th><th>Notes</th></tr>
+	<tr><td>Background</td><td>Solid <code>#ffffff</code></td><td>Supports gradients and images.</td></tr>
+	<tr><td>Border</td><td>1px solid <code>#e2e8f0</code></td><td></td></tr>
+	<tr><td>Radius</td><td>16px</td><td></td></tr>
+	<tr><td>Shadow / Hover Shadow</td><td>Soft dark / soft indigo</td><td>The hover shadow appears when the visitor mouses over the card.</td></tr>
+	<tr><td>Padding</td><td>32px / 26px / 20–18px</td><td>Responsive.</td></tr>
+	<tr><td>Highlight — Ring Color / Ring Width / Wash</td><td><code>#6366f1</code> / 2px / <code>#6366f10a</code></td><td>Applied while a <em>badged</em> tier is active: a colored ring around the card plus a faint background wash.</td></tr>
+</table>
+
+<h3 id="style-price">5.5 Price</h3>
+<table>
+	<tr><th>Control</th><th>Default</th><th>Notes</th></tr>
+	<tr><td>Price Typography / Color</td><td>Manrope 800 48px / <code>#0f172a</code></td><td>The big animated price. Digits use tabular numerals so the layout doesn’t shift during the count-up.</td></tr>
+	<tr><td>Suffix Typography / Color</td><td>Manrope 600 16px / <code>#64748b</code></td><td>The “/mo” or “/yr” suffix.</td></tr>
+	<tr><td>Note Typography / Color</td><td>Manrope 400 13px / <code>#94a3b8</code></td><td>The microcopy under the price.</td></tr>
+	<tr><td>Old Price Typography / Color</td><td>Manrope 500 16px / <code>#94a3b8</code></td><td>The struck-through monthly price shown when yearly pricing is displayed as a monthly equivalent.</td></tr>
+</table>
+
+<h3 id="style-tier-features">5.6 Tier Name &amp; Features</h3>
+<table>
+	<tr><th>Control</th><th>Default</th><th>Notes</th></tr>
+	<tr><td>Tier Name Typography / Color</td><td>Manrope 800 13px uppercase / <code>#6366f1</code></td><td>The plan name on the card.</td></tr>
+	<tr><td>Description Typography / Color</td><td>Manrope 400 14px / <code>#64748b</code></td><td>The one-line tier description.</td></tr>
+	<tr><td>Features Typography / Color</td><td>Manrope 500 14px / <code>#334155</code></td><td>Feature checklist text.</td></tr>
+	<tr><td>Feature Icon Color</td><td><code>#10b981</code></td><td>The check/arrow/dot bullet color.</td></tr>
+	<tr><td>Row Gap</td><td>10px</td><td>Vertical space between feature rows (px or em).</td></tr>
+</table>
+
+<h3 id="style-cta">5.7 CTA Button</h3>
+<table>
+	<tr><th>Control</th><th>Default</th><th>Notes</th></tr>
+	<tr><td>Typography</td><td>Manrope 700 15px</td><td></td></tr>
+	<tr><td>Text Color / Hover Text Color</td><td><code>#ffffff</code> / <code>#ffffff</code></td><td></td></tr>
+	<tr><td>Background / Hover Background</td><td>Indigo → violet gradient / darker gradient</td><td>Both are full Background controls, so gradients are supported.</td></tr>
+	<tr><td>Border</td><td>0px (none)</td><td></td></tr>
+	<tr><td>Radius / Padding</td><td>12px / 14px 24px</td><td></td></tr>
+	<tr><td>Shadow / Hover Shadow</td><td>Indigo glow / stronger glow</td><td></td></tr>
+	<tr><td>Full Width</td><td>On</td><td>Stretches the button across the card.</td></tr>
+</table>
+
+<h3 id="style-badge">5.8 Badge</h3>
+<table>
+	<tr><th>Control</th><th>Default</th><th>Notes</th></tr>
+	<tr><td>Typography</td><td>Manrope 700 11px uppercase</td><td></td></tr>
+	<tr><td>Background / Text Color</td><td><code>#6366f1</code> / <code>#ffffff</code></td><td>Tiers with an <em>Accent Color</em> override use that color instead.</td></tr>
+	<tr><td>Radius / Padding</td><td>999px (pill) / 4px 12px</td><td></td></tr>
+</table>
+
+<h3 id="style-toggle">5.9 Billing Toggle</h3>
+<table>
+	<tr><th>Control</th><th>Default</th><th>Notes</th></tr>
+	<tr><td>Label Typography / Label Color</td><td>Manrope 600 14px / <code>#64748b</code></td><td>The inactive cycle label.</td></tr>
+	<tr><td>Active Label Typography / Active Label Color</td><td>Manrope 700 14px / <code>#0f172a</code></td><td>The currently selected cycle label.</td></tr>
+	<tr><td>Track Color / Active Track Color</td><td><code>#e2e8f0</code> / <code>#6366f1</code></td><td>The switch rail (or active pill background in Pills style).</td></tr>
+	<tr><td>Knob Color</td><td><code>#ffffff</code></td><td>The sliding knob of the switch.</td></tr>
+	<tr><td>Save Badge Background / Save Badge Text</td><td><code>#d1fae5</code> / <code>#047857</code></td><td>The “Save 20%” pill.</td></tr>
+	<tr><td>Margin</td><td>0 0 28px 0</td><td>Space around the whole toggle row.</td></tr>
+</table>
+
+<h3 id="style-header">5.10 Header</h3>
+<table>
+	<tr><th>Control</th><th>Default</th><th>Notes</th></tr>
+	<tr><td>Title Typography / Title Color</td><td>Manrope 800 30px / <code>#0f172a</code></td><td></td></tr>
+	<tr><td>Subtitle Typography / Subtitle Color</td><td>Manrope 400 15px / <code>#64748b</code></td><td></td></tr>
+	<tr><td>Alignment</td><td>Center</td><td>Left, Center, or Right.</td></tr>
+	<tr><td>Margin</td><td>0 0 28px 0</td><td>Space under the header.</td></tr>
+</table>
+
+<h2 id="frontend">6. Frontend interaction &amp; accessibility</h2>
+<p>On the published page the block behaves as follows:</p>
+<ul>
+	<li><strong>Drag, tap, or use the keyboard.</strong> The slider is a real native range input under the hood, so it works with mouse, touch, and the <span class="kbd">←</span>/<span class="kbd">→</span> arrow keys, <span class="kbd">Home</span>/<span class="kbd">End</span>, and <span class="kbd">Page Up</span>/<span class="kbd">Page Down</span>.</li>
+	<li><strong>Live price.</strong> The price counts up or down (when Count Up is enabled) and the gradient track fill follows the thumb.</li>
+	<li><strong>Tier crossing.</strong> Crossing a breakpoint cross-fades the plan card to the new tier and highlights that tier’s tick and label.</li>
+	<li><strong>Billing toggle.</strong> The switch is keyboard operable; the Pills style is an arrow-key navigable radio group. Switching cycles re-animates the price.</li>
+	<li><strong>Screen readers.</strong> The slider announces its value in plain language (e.g. “12 users”) via <code>aria-valuetext</code>; in the overflow state it announces the overflow title. <em>Note:</em> rely on the slider’s own value announcement — the plan card’s content change itself may not be announced consistently by all screen readers.</li>
+	<li><strong>Reduced motion.</strong> If the visitor’s operating system requests reduced motion, the count-up snaps instantly and the card/CTA animations are disabled.</li>
+	<li><strong>Multiple instances.</strong> You can place several Pricing Slider blocks on one page; each keeps its own state and styling.</li>
+</ul>
+
+<h2 id="pro-free">7. Pro vs Free</h2>
+<table>
+	<tr><th>Capability</th><th>Free (Pricing Table - Block)</th><th>Pro</th></tr>
+	<tr><td>Pricing Table block (static columns)</td><td>Included</td><td>Included</td></tr>
+	<tr><td><strong>Pricing Slider</strong> (this block)</td><td>—</td><td>Included</td></tr>
+	<tr><td>Pricing Comparison block</td><td>—</td><td>Included</td></tr>
+	<tr><td>Price List block</td><td>—</td><td>Included</td></tr>
+</table>
+<p>The Pricing Slider is registered only when the Pro add-on is active with a valid license. If the license expires or Pro is deactivated, the block is no longer registered; reactivating Pro restores it (your saved content is preserved in the post).</p>
+
+<h2 id="tips">8. Tips &amp; recipes</h2>
+<dl>
+	<dt>Storage / hosting pricing (per GB)</dt>
+	<dd>Set the unit to “GB” (singular and plural), add a <em>Value Suffix</em> of “ GB”, and use <strong>Snap Points</strong> like <code>10, 50, 100, 250, 500, 1000</code> so the slider walks realistic plan sizes instead of every gigabyte.</dd>
+	<dt>API pricing with a free allowance</dt>
+	<dd>Make the first tier <em>Flat</em> at price 0 (e.g. “Free — up to 1,000 requests”), then use <em>Base + Unit</em> for paid tiers to charge a platform fee plus per-request pricing.</dd>
+	<dt>Carry the selection into checkout</dt>
+	<dd>Turn on <strong>Append Selection to URL</strong> in the Plan Card panel and point the CTA at your signup page — the link arrives as <code>https://example.com/signup?units=12&amp;cycle=yearly</code>, ready for your form to pre-fill.</dd>
+	<dt>Color-code your tiers</dt>
+	<dd>Give each tier its own <strong>Accent Color (override)</strong> in the Pricing Tiers panel; the track zones and badges pick it up automatically.</dd>
+	<dt>Narrow columns and sidebars</dt>
+	<dd>Switch the Layout <strong>Preset</strong> to <em>Centered</em> (or set <strong>Card Position</strong> to <em>Below</em>) so the block reads well in a single column.</dd>
+	<dt>Whole annual figure instead of monthly equivalent</dt>
+	<dd>Turn <strong>Show Yearly as Monthly</strong> off in the Billing Toggle panel to display the full yearly total with the “/yr” suffix.</dd>
+</dl>
+
+<h2 id="faq">9. FAQ</h2>
+<dl>
+	<dt>The Pricing Slider doesn’t appear in my block inserter.</dt>
+	<dd>It is a Pro block: confirm the Pro add-on is installed, activated, and licensed. Also check the plugin dashboard’s <strong>Blocks</strong> page — if the Pricing Slider is toggled off there, it is hidden from the inserter.</dd>
+	<dt>How are yearly prices calculated?</dt>
+	<dd>By default, <code>monthly × 12 × (1 − Yearly Discount%)</code>. To override the formula for a specific tier, fill in that tier’s <em>Yearly Price / Unit</em> (or Yearly Flat / Yearly Base) fields — explicit values always win.</dd>
+	<dt>Can a price stay the same across part of the range?</dt>
+	<dd>Yes — set that tier’s <strong>Pricing Mode</strong> to <em>Flat</em>. The price is fixed for the whole tier no matter where the slider sits within it.</dd>
+	<dt>What happens at the very top of the slider?</dt>
+	<dd>If <strong>Enterprise / Overflow</strong> is enabled, there is one extra stop past the maximum (labelled e.g. “200+”). Landing on it swaps the card to your enterprise title, “Custom” price text, and sales CTA. Disable the overflow state to make the maximum value the final stop.</dd>
+	<dt>Can I hide a tier without deleting it?</dt>
+	<dd>Yes — turn off the tier’s <strong>Visible</strong> toggle in the Pricing Tiers panel.</dd>
+	<dt>Does the slider work without JavaScript styling hacks or page builders?</dt>
+	<dd>Yes. It is a native Gutenberg block; the frontend uses a real range input, so it inherits keyboard and touch support from the browser.</dd>
+	<dt>Can I use decimals in prices?</dt>
+	<dd>Yes. Enter decimal per-unit or flat prices and set <strong>Decimals</strong> in the Price Format panel to 1 or 2 so they display.</dd>
+</dl>
+
+<h2 id="troubleshooting">10. Troubleshooting</h2>
+<table>
+	<tr><th>Symptom</th><th>Likely cause &amp; fix</th></tr>
+	<tr><td>The wrong tier is active for a given value.</td><td>Tiers are matched by their <em>Up To</em> values in order. Make sure each tier’s <em>Up To</em> is larger than the previous tier’s, and that the last tier’s <em>Up To</em> equals the slider <em>Max</em>.</td></tr>
+	<tr><td>Yearly prices look wrong.</td><td>Check whether the tier has explicit yearly overrides (they win over the discount formula), and whether <em>Show Yearly as Monthly</em> is on — it divides the yearly total by 12 for display.</td></tr>
+	<tr><td>The slider only stops at a few values.</td><td>You have <strong>Snap Points</strong> set. Clear the field to return to linear stepping with the <em>Step</em> value.</td></tr>
+	<tr><td>The “?units=…&amp;cycle=…” parameters aren’t added to my button link.</td><td>Enable <strong>Append Selection to URL</strong> in the Plan Card panel, and use a full URL — parameters are intentionally not added to plain <code>#</code> anchors or to the overflow CTA.</td></tr>
+	<tr><td>The price doesn’t animate.</td><td>Either <strong>Animate Price (Count Up)</strong> is off, or the visitor’s system has “reduce motion” enabled — the block respects that preference and snaps instantly.</td></tr>
+	<tr><td>Dragging feels misaligned after styling.</td><td>Extreme <strong>Track Height</strong> values can shift the drag area. Return the height closer to the default (10px) or test on the frontend after changes.</td></tr>
+	<tr><td>The split layout doesn’t collapse on small screens the way I want.</td><td>Adjust <strong>Stack Split Layout On</strong> (Tablet vs Mobile) in the Layout panel, or switch the preset to <em>Stacked</em>.</td></tr>
+</table>
+
+<h2 id="related">11. Related links</h2>
+<ul>
+	<li><a href="https://bplugins.com/" target="_blank" rel="noopener">bPlugins — plugin home</a></li>
+	<li><a href="https://bplugins.com/docs/" target="_blank" rel="noopener">bPlugins documentation hub</a></li>
+	<li>Pricing Table Block docs: Getting Started · Pricing Table (base block) · Pricing Comparison · Price List</li>
+	<li><a href="https://wordpress.org/support/" target="_blank" rel="noopener">WordPress.org support forums</a></li>
+	<li><a href="https://bplugins.com/support/" target="_blank" rel="noopener">bPlugins support — still stuck? How can we help?</a></li>
+</ul>
+
+<footer>
+	<p>Pricing Slider block documentation · Pricing Table Block Pro v2.4.0 · Last updated June 2026.</p>
+	<p>Was this article helpful to you? Let us know via the support channel above.</p>
+</footer>
+
+</div>
+</body>
+</html>

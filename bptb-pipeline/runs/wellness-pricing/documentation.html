@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wellness Pricing Block — Documentation | Pricing Table Block Pro</title>
+<style>
+  :root{
+    --sage:#7A8A5F; --sage-deep:#65754B; --terra:#C77B53; --terra-deep:#A8623D;
+    --bark:#3D3A2E; --olive:#4F4C3E; --muted:#8A8A72;
+    --line:#E4DCCB; --canvas:#F4EFE6; --oat:#FCFAF4; --featured:#E3E7D6;
+    --sage-soft:#F2F4EB;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Manrope,Helvetica,Arial,sans-serif;
+    color:var(--olive); background:#fff; line-height:1.65; margin:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:40px 24px 96px;}
+  .breadcrumb{font-size:13px; color:var(--muted); margin-bottom:8px;}
+  .breadcrumb a{color:var(--muted); text-decoration:none;}
+  h1{font-family:"Playfair Display",Georgia,"Times New Roman",serif; font-size:36px; line-height:1.15; color:var(--bark); margin:.2em 0 .15em; font-weight:700; letter-spacing:-0.01em;}
+  .lede{font-size:17px; color:var(--muted); margin:0 0 8px;}
+  .pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--oat); background:var(--terra); padding:4px 12px; border-radius:999px; vertical-align:middle;}
+  h2{font-family:"Playfair Display",Georgia,serif; font-size:25px; color:var(--bark); margin:48px 0 12px; padding-top:8px; border-top:1px solid var(--line); font-weight:700; letter-spacing:-0.01em;}
+  h3{font-size:19px; color:var(--bark); margin:30px 0 8px; font-weight:700;}
+  h4{font-size:16px; color:var(--bark); margin:22px 0 6px; font-weight:700;}
+  p{margin:0 0 14px;}
+  ul,ol{margin:0 0 16px; padding-left:22px;}
+  li{margin:5px 0;}
+  code{background:var(--sage-soft); color:var(--sage-deep); padding:1px 6px; border-radius:5px; font-size:.9em;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+  a{color:var(--sage-deep);}
+  table{border-collapse:collapse; width:100%; margin:16px 0 24px; font-size:14.5px;}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top;}
+  th{background:var(--canvas); color:var(--bark); font-weight:700;}
+  td code{white-space:nowrap;}
+  .toc{background:var(--canvas); border:1px solid var(--line); border-radius:12px; padding:18px 22px 18px 40px; margin:28px 0;}
+  .toc h2{border:0; margin:0 0 8px; padding:0; font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-family:inherit;}
+  .toc ol{margin:0; padding-left:18px;}
+  .toc a{text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+  .note,.tip,.pro{border-radius:10px; padding:14px 18px; margin:18px 0; font-size:14.5px;}
+  .note{background:#FBF7E8; border:1px solid #E8DCB0;}
+  .tip{background:var(--sage-soft); border:1px solid #DCE2C8;}
+  .pro{background:#FBF1EA; border:1px solid #EBD3C2;}
+  .note strong,.tip strong,.pro strong{color:var(--bark);}
+  .shot{background:var(--oat); border:1px dashed #C8BFA6; border-radius:10px; padding:22px; margin:18px 0; text-align:center;
+    color:var(--muted); font-size:14px;}
+  .shot .cap{display:block; margin-top:6px; font-style:italic; font-size:13px;}
+  .swatch{display:inline-block; width:12px; height:12px; border-radius:3px; border:1px solid rgba(0,0,0,.12); vertical-align:middle; margin-right:5px;}
+  footer{margin-top:64px; padding-top:20px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);}
+  .docnav{display:flex; justify-content:space-between; gap:16px; margin-top:36px; font-size:14px;}
+  .docnav a{text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="breadcrumb"><a href="https://bplugins.com/">Home</a> &rsaquo; <a href="https://bplugins.com/docs/">Docs</a> &rsaquo; Pricing Table &rsaquo; Wellness Pricing</div>
+
+  <h1>Wellness Pricing <span class="pill">Pro</span></h1>
+  <p class="lede">Welcome to the official documentation for the <strong>Wellness Pricing</strong> block &mdash; the yoga &amp; wellness&ndash;studio&ndash;styled pricing table from <em>Pricing Table Block Pro</em>.</p>
+  <p>This guide walks you through every part of the block with suggested screenshots and tips straight from the plugin authors. Wellness Pricing drops a calm, grounded "earthy-zen" membership table onto any page &mdash; a warm sand/oat canvas, soft oat plan cards, a muted sage-green primary with a terracotta earth-tone accent, a deeper-sage terracotta&ndash;trimmed featured plan, a Monthly &harr; Annual billing toggle, class-pack and class/access checklists, and "Start Practicing"&ndash;style call-to-action buttons. It ships finished and on-brand the moment you insert it, and you can fine-tune every detail afterwards.</p>
+
+  <nav class="toc">
+    <h2>Table of contents</h2>
+    <ol>
+      <li><a href="#intro">What is the Wellness Pricing block?</a></li>
+      <li><a href="#add">How to add the Wellness Pricing block</a></li>
+      <li><a href="#defaults">The wellness look out of the box</a></li>
+      <li><a href="#content">Content settings (General tab)</a></li>
+      <li><a href="#general">General settings &amp; layout</a></li>
+      <li><a href="#style">Style settings</a></li>
+      <li><a href="#toggle">The billing-cycle toggle</a></li>
+      <li><a href="#variations">Block style variations</a></li>
+      <li><a href="#pro">Pro vs Free</a></li>
+      <li><a href="#faq">Tips, FAQ &amp; troubleshooting</a></li>
+      <li><a href="#related">Related links</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="intro">1. What is the Wellness Pricing block?</h2>
+  <p>Wellness Pricing is a ready-to-use pricing table designed for movement and wellness studios that sell tiered <strong>monthly memberships and class packs</strong> &mdash; yoga studios, pilates &amp; barre studios, meditation &amp; breathwork studios, and broader fitness/wellness studios. Instead of an instant self-serve checkout, it frames each tier as a per-month membership and routes students to a sign-up action ("Start Practicing", "Join the Studio", "Become a Member").</p>
+  <p>It is an <strong>industry-styled variant of the core Pricing Table block</strong>: it shares the exact same content model, settings, and deep styling engine, but ships with wellness-tuned design defaults and sample membership tiers so it looks serene and finished instantly. The look is deliberately <em>calm and grounded</em> &mdash; warm, organic, meditative, sage-and-terracotta on sand &mdash; rather than the brighter or cooler look of the other variants.</p>
+  <p>Who it's for:</p>
+  <ul>
+    <li>Yoga, pilates, barre, and meditation studios that present good / better / best membership tiers (e.g. Ground / Flow / Sanctuary).</li>
+    <li>Studios that list classes, access, and perks (classes per month, on-demand video library, guest passes, workshop discounts) rather than software feature specs.</li>
+    <li>Anyone who wants a serene, "balance and renewal" pricing layout with a Monthly/Annual toggle and a clearly recommended "most-practiced" tier.</li>
+  </ul>
+  <p>Out of the box you get three plan columns, a centered billing toggle, single-column class/access checklists with sage check icons, full-width call-to-action buttons, and a lifted deeper-sage featured plan with a terracotta "MOST PRACTICED" badge &mdash; all fully responsive (3 columns on desktop, 2 on tablet, 1 on mobile).</p>
+
+  <div class="shot">[screenshot: the Wellness Pricing block on the front end]
+    <span class="cap">Capture the rendered block on a warm sand/oat background: Monthly toggle active, two oat cards (Ground and Sanctuary) flanking the deeper-sage "Flow" card, which is lifted with a sage hairline border, a terracotta "MOST PRACTICED" badge, and a terracotta "Join the Studio" button.</span>
+  </div>
+
+  <h2 id="add">2. How to add the Wellness Pricing block</h2>
+  <ol>
+    <li>Open the page or post where you want the pricing table in the WordPress block editor.</li>
+    <li>Click the <strong>+</strong> (block inserter) button.</li>
+    <li>Search for <strong>"Wellness Pricing"</strong> (or "pricing", "yoga", "wellness", "studio", "membership", "fitness", "billing toggle").</li>
+    <li>Click the <strong>Wellness Pricing</strong> result to insert it. The block appears immediately with its sample membership tiers and wellness styling already applied.</li>
+  </ol>
+  <div class="pro"><strong>This is a Pro block.</strong> Wellness Pricing only appears in the inserter when <em>Pricing Table Block Pro</em> is installed with an active license. On free installs you will see only the core <strong>Pricing Table</strong> block. (See <a href="#pro">Pro vs Free</a> below.)</div>
+
+  <div class="shot">[screenshot: block inserter showing the Wellness Pricing result]
+    <span class="cap">Capture the inserter search panel with "Wellness Pricing" typed and the block result with its icon highlighted (a sage leaf with a terracotta-trimmed featured card).</span>
+  </div>
+
+  <p>Once inserted, select the block to reveal its settings in the right-hand sidebar (the Inspector), organised into a <strong>General</strong> tab and a <strong>Style</strong> tab. The block defaults to wide alignment; you can switch to full-width from the toolbar if you want the table to span the content area edge to edge.</p>
+
+  <h2 id="defaults">3. The wellness look out of the box</h2>
+  <p>Everything below is configurable, but here is what ships by default so you understand the starting point before you change anything.</p>
+
+  <h3>Sample membership tiers</h3>
+  <table>
+    <thead><tr><th>Membership</th><th>Monthly</th><th>Annual</th><th>Button</th><th>Featured</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Ground</strong></td><td>$79 /mo</td><td>$66 /mo billed annually</td><td>Start Practicing</td><td>&mdash;</td></tr>
+      <tr><td><strong>Flow</strong></td><td>$129 /mo</td><td>$108 /mo billed annually</td><td>Join the Studio</td><td>MOST PRACTICED</td></tr>
+      <tr><td><strong>Sanctuary</strong></td><td>$179 /mo</td><td>$149 /mo billed annually</td><td>Become a Member</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+  <p>Each membership has a short positioning description and a six-item class/access checklist. The included rows show a sage check; not-yet-included rows show a muted minus so students can see what the next tier up adds. The currency is <code>$</code> and the period reads <code>/mo</code> to reinforce the monthly-membership model.</p>
+  <ul>
+    <li><strong>Ground</strong> &mdash; "Ease into a steady, mindful practice." Four included rows (6 classes / month, All class styles, On-demand video library, Free intro workshop); two excluded (Unlimited in-studio, Guest passes).</li>
+    <li><strong>Flow</strong> (featured) &mdash; "Our most-loved plan for an unlimited, balanced routine." Five included rows (Unlimited in-studio classes, All class styles, On-demand video library, 10% off workshops &amp; retail, 1 guest pass / month); one excluded (Family sharing).</li>
+    <li><strong>Sanctuary</strong> &mdash; "All-access for you and your household." Six included rows (Unlimited classes up to 4 members, All class styles + retreats, On-demand video library, 20% off workshops &amp; retail, Unlimited guest passes, Priority workshop booking).</li>
+  </ul>
+  <p>The sample prices are illustrative placeholders grounded in typical yoga/wellness membership ranges &mdash; replace them with your own.</p>
+
+  <h3>Billing cycles</h3>
+  <ul>
+    <li><strong>Monthly</strong> &mdash; enabled, set as the default cycle.</li>
+    <li><strong>Annual</strong> &mdash; enabled, with a sage&ndash;tint "Save 2 Months" discount chip (the annual per-month price is lower to reward the longer commitment).</li>
+    <li><strong>Lifetime</strong> &mdash; disabled by default (you can switch it on, though it is rarely used for memberships).</li>
+  </ul>
+
+  <h3>Design defaults</h3>
+  <table>
+    <thead><tr><th>Element</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td>Display typography</td><td>Playfair Display (a calm editorial serif) for plan names and price amounts, with a system-serif fallback (Georgia / Times) if Google Fonts are unavailable</td></tr>
+      <tr><td>Body typography</td><td>Manrope (a clean, soft sans) for descriptions, class/access rows, period labels, toggle, and buttons</td></tr>
+      <tr><td>Section canvas</td><td>Warm sand/oat <span class="swatch" style="background:#F4EFE6"></span><code>#F4EFE6</code> (not pure white) for a soft, grounded feel</td></tr>
+      <tr><td>Standard card</td><td><span class="swatch" style="background:#FCFAF4"></span>Warm oat <code>#FCFAF4</code>, 1px <span class="swatch" style="background:#E4DCCB"></span><code>#E4DCCB</code> hairline border, 18px radius, soft diffuse shadow, roomy 40px padding</td></tr>
+      <tr><td>Featured (Flow) card</td><td>Deeper muted sage <span class="swatch" style="background:#E3E7D6"></span><code>#E3E7D6</code> with a subtle <code>#E7EBDB &rarr; #D8DFC6</code> wash, a 1px sage hairline border, 20px radius, a softer elevation shadow, and a slight vertical lift &mdash; still light; the contrast is warmth and saturation, never darkness</td></tr>
+      <tr><td>"MOST PRACTICED" badge</td><td>Terracotta <span class="swatch" style="background:#C77B53"></span><code>#C77B53</code> pill, warm-cream uppercase text, anchored to the top of the featured card</td></tr>
+      <tr><td>Standard CTAs</td><td>Solid sage <span class="swatch" style="background:#7A8A5F"></span><code>#7A8A5F</code> button, warm-cream label, hover <span class="swatch" style="background:#65754B"></span><code>#65754B</code></td></tr>
+      <tr><td>Featured CTA</td><td>Solid terracotta <code>#C77B53</code> button with warm-cream text, hover <span class="swatch" style="background:#A8623D"></span><code>#A8623D</code> &mdash; the single moment terracotta becomes a fill</td></tr>
+      <tr><td>Class/access checks</td><td>Sage <code>#7A8A5F</code> included, in a soft sage&ndash;tint chip; muted sage-gray <span class="swatch" style="background:#B7B49E"></span><code>#B7B49E</code> excluded (never harsh red)</td></tr>
+      <tr><td>Savings chip</td><td>Sage&ndash;tint chip beside the toggle when Annual is active</td></tr>
+      <tr><td>Active toggle segment</td><td>Terracotta fill / warm-cream text; inactive segment is muted sage-gray on a faint oat track</td></tr>
+      <tr><td>Class/access list</td><td>Single column (one item per row) for an unhurried, scannable feel</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip"><strong>Why a serif?</strong> The serif-plus-sans pairing (Playfair Display headings + Manrope body) is the canonical 2026 wellness combination &mdash; it makes the table read as an intentional, serene studio menu rather than a bargain grid. Playfair Display is sourced from the fonts already bundled with the block's font picker, so no extra font dependency is added. If your site blocks Google Fonts, the block falls back to a system serif and still reads calm thanks to the weight and spacing settings.</div>
+
+  <h2 id="content">4. Content settings (General tab)</h2>
+  <p>Select the block and open the <strong>General</strong> tab in the Inspector. This is where you edit the billing cycles, memberships, and class/access rows. You can also edit plan names, prices, descriptions, and button labels directly inside the block on the canvas.</p>
+
+  <h3>Choose Style</h3>
+  <p>At the top of the General tab is a <strong>Choose Style</strong> dropdown that selects the table layout/theme. Wellness Pricing ships on the <strong>Switchable</strong> layout (the cards + billing-toggle pattern) &mdash; this is what gives the wellness look and makes the Monthly/Annual toggle visible on insert.</p>
+  <div class="note"><strong>Heads up:</strong> Switching this dropdown to a different layout resets the block's settings to that layout's defaults, which drops the wellness palette and sample memberships. Leave it on the default Switchable layout to keep the wellness design. (Your saved data is restored on page reload if you switch back &mdash; but the cleanest path is simply to leave it untouched.)</div>
+
+  <h3>Plan Settings (billing cycles)</h3>
+  <p>The <strong>Plan Settings</strong> panel controls the billing cycles shown above the cards. Each cycle has a toggle and, when enabled, the following options:</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Cycle toggle (Monthly / Annual / Lifetime)</td><td>Enables or disables that billing cycle. At least one cycle must stay enabled.</td></tr>
+      <tr><td>Toggle Name</td><td>The label text shown on the toggle segment (e.g. rename "Annual" to "Yearly").</td></tr>
+      <tr><td>Discount for &lt;cycle&gt;</td><td>Shows a savings chip on that cycle. Available when more than one cycle is enabled.</td></tr>
+      <tr><td>Discount Text</td><td>The chip text, e.g. <code>Save 2 Months</code>.</td></tr>
+    </tbody>
+  </table>
+  <p>Per-plan prices for each enabled cycle (the monthly / annual amount and its period label) are edited in the membership repeater below.</p>
+
+  <div class="shot">[screenshot: General tab &gt; Plan Settings panel]
+    <span class="cap">Capture the expanded Plan Settings panel showing the Monthly / Annual / Lifetime toggles, the Toggle Name field, and the Discount toggle + Discount Text field ("Save 2 Months") for Annual.</span>
+  </div>
+
+  <h3>Pricing Table Columns (the membership editor)</h3>
+  <p>The <strong>Pricing Table Columns</strong> panel is the repeater that holds your membership cards (open it from the <strong>Add or Remove Prices</strong> panel). Use it to add, remove, duplicate, and reorder memberships. Open any membership to edit its fields:</p>
+  <table>
+    <thead><tr><th>Field</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Plan Name</strong></td><td>The membership title (e.g. Ground, Flow, Sanctuary).</td></tr>
+      <tr><td><strong>Price</strong> &amp; per-cycle amounts</td><td>The amount shown for each enabled billing cycle (monthly / annual), plus each cycle's period label (e.g. "mo", "mo billed annually").</td></tr>
+      <tr><td><strong>Currency</strong></td><td>The currency symbol shown before the amount (default <code>$</code>).</td></tr>
+      <tr><td><strong>Period</strong></td><td>The period text shown next to the price (default <code>mo</code>).</td></tr>
+      <tr><td><strong>Features</strong> (classes &amp; access)</td><td>The checklist. Each row has an include/exclude toggle (sage check vs. muted minus) and a label describing a class, access level, or perk. Add rows with <strong>Add New Feature</strong> and remove any row freely.</td></tr>
+      <tr><td><strong>Button Label</strong></td><td>The CTA label (e.g. "Start Practicing", "Join the Studio", "Become a Member").</td></tr>
+      <tr><td><strong>Link</strong></td><td>The CTA destination &mdash; point this at your class sign-up or membership-join page. An "Open in new tab" option is available.</td></tr>
+      <tr><td><strong>Color</strong></td><td>The base accent colour used for the membership's icon/CTA where applicable (default sage <code>#7A8A5F</code>).</td></tr>
+      <tr><td><strong>Featured</strong></td><td>Marks the membership as "MOST PRACTICED". Exactly one membership is featured at a time &mdash; marking a new one moves the highlight (and the deeper-sage terracotta&ndash;trimmed treatment) to it.</td></tr>
+      <tr><td><strong>Custom style (per membership)</strong></td><td>Optional per-card colour overrides for background, name, price, period, description, features, check/uncheck, and button (including hover) &mdash; useful when one membership needs a unique look.</td></tr>
+    </tbody>
+  </table>
+  <p>The badge text for the featured membership (default <code>MOST PRACTICED</code>) and an optional plan-name icon glyph are also part of each membership; the default content ships a small sage line glyph (lotus / leaf / sun motif) on each tier and a trailing-arrow icon on each CTA.</p>
+
+  <div class="shot">[screenshot: General tab &gt; Pricing Table Columns panel, the Flow membership expanded]
+    <span class="cap">Capture the membership repeater with the "Flow" membership open, showing Plan Name, Price, Currency, Period, the class/access checklist with check/uncheck toggles, Button Label, Link, and the Featured control.</span>
+  </div>
+
+  <div class="tip"><strong>Tip:</strong> Keep one membership featured to steer students toward your recommended tier &mdash; the Flow membership is featured by default. Write rows as classes, access, and perks ("Unlimited in-studio classes", "On-demand video library", "1 guest pass / month") rather than technical specs, and point each CTA at your class sign-up or membership page.</div>
+
+  <h2 id="general">5. General settings &amp; layout</h2>
+  <h3>Layout Settings</h3>
+  <p>Still in the General tab, the <strong>Layout Settings</strong> panel controls how the columns are arranged. These settings are responsive &mdash; use the device switcher (desktop / tablet / mobile) at the top of each control to set a different value per breakpoint.</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Width</strong></td><td>Optional fixed width for each column (left blank by default, so the columns share the row equally).</td><td>&mdash; (auto)</td></tr>
+      <tr><td><strong>Columns</strong></td><td>Number of membership columns per device.</td><td>Desktop 3 &middot; Tablet 2 &middot; Mobile 1</td></tr>
+      <tr><td><strong>Columns Gap</strong></td><td>Horizontal space between columns.</td><td>30px (24px tablet / 18px mobile)</td></tr>
+    </tbody>
+  </table>
+  <p>The generous column gap reinforces the roomy, whitespace-forward studio feel. The responsive defaults mean the table automatically stacks to a single column on phones, where the featured-membership vertical lift is removed so the cards line up cleanly.</p>
+
+  <div class="shot">[screenshot: General tab &gt; Layout Settings with the device switcher]
+    <span class="cap">Capture the Layout Settings panel showing the Width field, the Columns range slider, and the Columns Gap field with the desktop/tablet/mobile device tabs.</span>
+  </div>
+
+  <h2 id="style">6. Style settings</h2>
+  <p>Open the <strong>Style</strong> tab in the Inspector to control colours, typography, spacing, borders, and shadows. The controls are grouped into the panels below. Every typography and spacing control is responsive via the device switcher.</p>
+
+  <h3>Plan Toggle Styles</h3>
+  <p>Styles the Monthly/Annual billing toggle.</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Background Color</td><td>The toggle track (the pill behind the segments). Default faint oat <code>#E4DCCB</code>.</td></tr>
+      <tr><td>Active Background Color</td><td>Fill of the selected segment (default terracotta <code>#C77B53</code>).</td></tr>
+      <tr><td>Active Text Typography / Color</td><td>Font and colour of the selected segment's label (default warm-cream <code>#FCFAF4</code> text).</td></tr>
+      <tr><td>Active Button Shadow</td><td>Shadow behind the active segment.</td></tr>
+      <tr><td>Inactive Background Color</td><td>Fill of the unselected segment(s).</td></tr>
+      <tr><td>Inactive Text Typography / Color</td><td>Font and colour of unselected segment labels (default muted sage-gray <code>#8A8A72</code>).</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Discount Style (nested)</h4>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Discount Typography</td><td>Font of the savings chip text (uppercase, tracked, by default).</td></tr>
+      <tr><td>Discount Color</td><td>The chip colour/background (the sage&ndash;tint "Save 2 Months" chip).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="shot">[screenshot: Style tab &gt; Plan Toggle Styles + Discount Style panels]
+    <span class="cap">Capture the Plan Toggle Styles panel expanded with the nested Discount Style panel showing the chip typography and colour controls.</span>
+  </div>
+
+  <h3>Pricing Table Column (standard cards)</h3>
+  <p>The <strong>Pricing Table Column</strong> panel styles every non-featured membership card (this is the panel used for the Switchable layout). Controls include:</p>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Background Color</td><td>Card background (default warm oat <code>#FCFAF4</code>).</td></tr>
+      <tr><td>Text Container Padding</td><td>Inner spacing of the card body (default 40px desktop / 34px tablet / 30px mobile).</td></tr>
+      <tr><td>Radius</td><td>Card corner rounding (default 18px).</td></tr>
+      <tr><td>Border Color / Shadow</td><td>The hairline border (default oat <code>#E4DCCB</code>) and the soft diffuse card shadow.</td></tr>
+      <tr><td>Title Color / Typography / Margin</td><td>Membership name colour, font (default bark <code>#3D3A2E</code>, Playfair Display serif), and spacing.</td></tr>
+      <tr><td>Amount Typography / Color</td><td>The price amount font (large serif by default) and colour, plus the currency typography.</td></tr>
+      <tr><td>Period Typography / Color / Margin</td><td>The "/mo" period label font, colour (default muted sage-gray <code>#8A8A72</code>), and spacing.</td></tr>
+      <tr><td>Description Typography / Color / Margin</td><td>The positioning line under the price.</td></tr>
+      <tr><td>Feature Text Typography / Color</td><td>The class/access-row text (default warm taupe-olive <code>#4F4C3E</code>).</td></tr>
+      <tr><td>Feature Padding / Gap / Icon Size / UnCheck Size</td><td>The list's inner padding, the spacing between rows, the check icon size, and the uncheck icon size; the sage check colour and uncheck colour live with the feature controls.</td></tr>
+      <tr><td>Button Typography / Text Color</td><td>The CTA label font and colour (default warm-cream).</td></tr>
+      <tr><td>Button Bg Color / Bg Hover Color / Hover Text Color</td><td>CTA background and its hover colour (default sage <code>#7A8A5F</code> &rarr; <code>#65754B</code>).</td></tr>
+      <tr><td>Button Radius / Padding / Shadow</td><td>The CTA corner rounding (default 13px), inner spacing, and drop shadow.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Popular Pricing Table Column (featured card)</h3>
+  <p>The <strong>Popular Pricing Table Column</strong> panel is a parallel set of controls that style <em>only</em> the featured ("MOST PRACTICED") membership, so it can stand apart from the standard cards. These mirror the standard-card controls &mdash; background, gradient/fill, border, radius, shadow, padding, the title / price / period / description typography and colours, the class/access list, and a dedicated featured button (background, hover, text, icon, border, radius, padding, shadow). This is how the default featured card gets its deeper-sage wash, sage hairline border, elevation, bark text, sage check icons, and solid terracotta CTA.</p>
+
+  <div class="shot">[screenshot: Style tab &gt; Pricing Table Column and Popular Pricing Table Column panels]
+    <span class="cap">Capture both card-style panels in the Style tab, expanded enough to show the background, border, typography, list, and button controls &mdash; note the deeper-sage fill and terracotta accents on the Popular panel.</span>
+  </div>
+
+  <h3>"MOST PRACTICED" badge styling</h3>
+  <p>The featured-membership badge text (default <code>MOST PRACTICED</code>) and its styling &mdash; typography, background colour, text colour, corner radius, padding, and margin &mdash; are part of the block's options. You can change the badge wording (set the featured membership's badge / Popular Name field) and restyle the terracotta chip to match your brand.</p>
+
+  <h2 id="toggle">7. The billing-cycle toggle (interaction)</h2>
+  <p>The headline interaction in Wellness Pricing is the <strong>Monthly &harr; Annual toggle</strong>. On the front end, clicking a segment swaps every membership's price between its monthly and annual amounts and updates the period label &mdash; all instantly, with no page reload.</p>
+  <p>To set it up:</p>
+  <ol>
+    <li>In <strong>General &rsaquo; Plan Settings</strong>, enable the cycles you want (Monthly and Annual are on by default; enable Lifetime only if you offer a one-off package).</li>
+    <li>Pick which cycle is the default (the one shown when the page first loads &mdash; Monthly by default).</li>
+    <li>For each membership in <strong>Pricing Table Columns</strong>, set the price for each enabled cycle (the annual amount is typically a lower per-month figure to reward the commitment &mdash; the defaults shift roughly 15% / "two months" lower).</li>
+    <li>Turn on <strong>Discount</strong> for the cycle you want to promote (e.g. Annual) and set the <strong>Discount Text</strong> (e.g. "Save 2 Months").</li>
+  </ol>
+  <p>The CTA hover states (standard sage button and featured terracotta button) are configured under the Style tab's button controls described above.</p>
+
+  <div class="shot">[screenshot: front-end toggle in the Annual state]
+    <span class="cap">Capture the rendered block with the Annual segment active, the sage "Save 2 Months" chip visible, and the Flow card showing the discounted $108 /mo billed annually price.</span>
+  </div>
+
+  <h2 id="variations">8. Block style variations</h2>
+  <p>Like the core Pricing Table, Wellness Pricing registers three block style variations you can pick from the editor's <strong>Styles</strong> panel:</p>
+  <ul>
+    <li><strong>Basic</strong> (default)</li>
+    <li><strong>Standard</strong></li>
+    <li><strong>Ultimate</strong></li>
+  </ul>
+  <p>The wellness design is baked in as the block's default attributes, so you do <em>not</em> need to apply a variation to get the calm earthy-zen look &mdash; it is already applied on insert. The variations are available for parity with the base block.</p>
+
+  <h2 id="pro">9. Pro vs Free</h2>
+  <div class="pro"><strong>Wellness Pricing is a Pro-only block.</strong> It requires an active <em>Pricing Table Block Pro</em> license to register and appear in the inserter.</div>
+  <table>
+    <thead><tr><th></th><th>Free</th><th>Pro</th></tr></thead>
+    <tbody>
+      <tr><td>Core Pricing Table block</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Wellness Pricing block in the inserter</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Billing-cycle toggle, featured membership, class/access lists</td><td>&mdash;</td><td>Yes</td></tr>
+      <tr><td>Deep style controls (typography, colours, borders, shadows, spacing, per-membership overrides)</td><td>&mdash;</td><td>Yes, all unlocked</td></tr>
+    </tbody>
+  </table>
+  <p>If you do not have an active Pro license, the Wellness Pricing block will not appear in the editor; it can still be seen (locked) on the plugin's Blocks dashboard, where it is listed as "Yoga &amp; Wellness Pricing". Site administrators can also disable individual Pro blocks from that dashboard, in which case Wellness Pricing will not register even with Pro active.</p>
+
+  <h2 id="faq">10. Tips, FAQ &amp; troubleshooting</h2>
+
+  <h4>The block isn't in my inserter — where is it?</h4>
+  <p>Wellness Pricing is Pro-only. Confirm that Pricing Table Block Pro is installed and your license is active, and that the block hasn't been disabled on the plugin's Blocks dashboard (look for "Yoga &amp; Wellness Pricing").</p>
+
+  <h4>My toggle or cards disappeared after I changed "Choose Style".</h4>
+  <p>Changing the layout in the <strong>Choose Style</strong> dropdown switches to a different table theme and resets its settings. Switch it back to the default Switchable layout to restore the wellness cards and toggle. Reloading the page also restores previously saved settings.</p>
+
+  <h4>The plan names and prices look like a plain sans-serif, not the calm serif in the screenshots.</h4>
+  <p>The display serif is Playfair Display, loaded via Google Fonts (it is already in the block's font picker, so the plugin adds no new font dependency). If your site blocks external fonts (or a privacy plugin disables Google Fonts), the block falls back to your system serif (Georgia / Times). The layout still reads calm because of the weight and letter-spacing settings; if you need the exact look, allow the Google Fonts request or pick another serif from the typography control on the name and price fields.</p>
+
+  <h4>How do I change which membership is "MOST PRACTICED"?</h4>
+  <p>Open the membership you want in <strong>Pricing Table Columns</strong> and mark it as <strong>Featured</strong>. Only one membership can be featured at a time, so the deeper-sage terracotta&ndash;trimmed highlight automatically moves off the previous membership.</p>
+
+  <h4>The "Save 2 Months" chip shows in capitals — can I change that?</h4>
+  <p>Yes. The default chip text is stored as "Save 2 Months" and is displayed in capitals by the chip's uppercase styling. Edit the wording in <strong>Plan Settings &rsaquo; Discount Text</strong> for the cycle, and adjust the casing under <strong>Style &rsaquo; Plan Toggle Styles &rsaquo; Discount Style</strong> (Discount Typography) if you prefer mixed case.</p>
+
+  <h4>How do I add a fourth (or more) membership?</h4>
+  <p>Use the <strong>Add New Price</strong> button in the Pricing Table Columns panel. Then increase the <strong>Columns</strong> count under Layout Settings so all cards fit in one row on desktop.</p>
+
+  <h4>How do I change the prices shown for annual vs monthly?</h4>
+  <p>Each membership stores a separate amount for every enabled cycle. Edit them in the membership's fields; the front-end toggle swaps between them automatically.</p>
+
+  <h4>Is there a "reassurance" line under the button (e.g. "Cancel anytime")?</h4>
+  <p>There is no separate dedicated reassurance field. If you want a short reassurance line such as "Cancel anytime. First class free." you can fold it into the membership's <strong>Description</strong>, or add it as a final feature row. The design works cleanly either way.</p>
+
+  <h4>Can I match the table to my brand colour?</h4>
+  <p>Yes. Replace the sage and terracotta accents in the Style tab: the active toggle background, the featured card border, the class/access check colour, the featured button background, and the badge background. The deeper-sage featured card colour lives in the Popular Pricing Table Column panel. For one-off memberships, use the per-membership custom-style overrides in the membership editor.</p>
+
+  <h4>The CTAs go to "#" — how do I link them to my sign-up page?</h4>
+  <p>Each CTA defaults to a placeholder link. Open each membership in <strong>Pricing Table Columns</strong> and set the <strong>Link</strong> to your class sign-up or membership-join page; enable <strong>Open in new tab</strong> if you prefer.</p>
+
+  <h4>Will it look right on mobile?</h4>
+  <p>Yes. The table is responsive (3 / 2 / 1 columns by default) and the featured-membership lift is removed on small screens so the stacked cards stay tidy. Use the device switcher on each control to fine-tune per breakpoint.</p>
+
+  <div class="tip"><strong>Tip:</strong> Keep CTA labels practice-oriented and distinct per tier &mdash; e.g. "Start Practicing" (entry), "Join the Studio" (recommended), and "Become a Member" (top tier). The defaults already follow this pattern, which suits a membership/sign-up flow better than a self-serve "Buy now".</div>
+
+  <h2 id="related">11. Related links</h2>
+  <ul>
+    <li><a href="https://bplugins.com/docs/">bPlugins Documentation</a></li>
+    <li><a href="https://bplugins.com/products/pricing-table-block/">Pricing Table Block product page</a></li>
+    <li>Core <strong>Pricing Table</strong> block documentation (Wellness Pricing shares its content model and controls)</li>
+    <li><a href="https://bplugins.com/support/">bPlugins Support</a></li>
+  </ul>
+
+  <div class="docnav">
+    <a href="#">&larr; Salon Pricing</a>
+    <a href="#">Pricing Table &rarr;</a>
+  </div>
+
+  <footer>
+    <p>Wellness Pricing is part of <strong>Pricing Table Block Pro</strong> (block name <code>bptb/wellness-pricing</code>, plugin v2.12.0). It is an industry-styled variant of the core Pricing Table block and shares its full feature set; only the design defaults and sample memberships differ.</p>
+    <p>Was this article helpful? For questions the docs don't cover, reach out to the bPlugins support team.</p>
+  </footer>
+
+</div>
+</body>
+</html>

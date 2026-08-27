@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Test Guide — Online Course Pricing (bptb/course-pricing)</title>
+<style>
+  :root{
+    --emerald:#10B981; --emerald-deep:#059669; --amber:#F59E0B;
+    --ink:#0F2E22; --slate:#5B6F66; --line:#E3EAE5; --canvas:#F8FAF8;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:#33453D; background:var(--canvas); margin:0; padding:0 0 64px; line-height:1.55;}
+  header{background:linear-gradient(135deg,var(--emerald) 0%,var(--emerald-deep) 100%); color:#fff;
+    padding:32px 24px;}
+  header h1{margin:0 0 6px; font-size:26px; font-weight:700;}
+  header .sub{opacity:.92; font-size:15px;}
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px;}
+  .meta{display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:14px; font-size:13.5px;}
+  .meta b{color:#fff;}
+  .meta span{color:#ECFDF5;}
+  section{background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 24px;
+    margin:22px 0; box-shadow:0 10px 30px -18px rgba(16,64,40,.18);}
+  h2{font-size:20px; color:var(--ink); margin:0 0 12px; border-bottom:2px solid #ECFDF5; padding-bottom:8px;}
+  h3{font-size:16px; color:var(--ink); margin:18px 0 8px;}
+  p{margin:8px 0;}
+  ol,ul{margin:8px 0 8px 4px; padding-left:22px;}
+  li{margin:5px 0;}
+  code,kbd{background:#ECFDF5; color:#065F46; padding:1px 6px; border-radius:5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px;}
+  .pill{display:inline-block; background:var(--emerald); color:#fff; font-size:11px; font-weight:700;
+    letter-spacing:.04em; padding:3px 10px; border-radius:999px; text-transform:uppercase;}
+  .pill.amber{background:#FEF3C7; color:#B45309;}
+  table{width:100%; border-collapse:collapse; margin:12px 0; font-size:14px;}
+  th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top;}
+  th{background:#ECFDF5; color:var(--ink); font-weight:700;}
+  tbody tr:nth-child(even){background:#FAFDFB;}
+  .chk{white-space:nowrap; font-weight:700; color:var(--slate);}
+  .note{background:#FEF9EC; border-left:4px solid var(--amber); padding:10px 14px; border-radius:0 8px 8px 0;
+    margin:14px 0; font-size:14px;}
+  .ok{color:#065F46;} .danger{color:#B45309;}
+  .signoff td{height:42px;}
+  footer{max-width:980px; margin:30px auto 0; padding:0 24px; color:var(--slate); font-size:13px;}
+  .legend{font-size:13px; color:var(--slate); margin-top:6px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Manual Test Guide — Online Course Pricing</h1>
+    <div class="sub">Block: <code style="background:rgba(255,255,255,.18);color:#fff">bptb/course-pricing</code> &nbsp;·&nbsp; an industry re-skin of the base Pricing Table block</div>
+    <div class="meta">
+      <span><b>Plugin:</b> Pricing Table Block Pro</span>
+      <span><b>Version:</b> 2.9.0</span>
+      <span><b>Date:</b> 2026-06-13</span>
+      <span><b>Site:</b> http://localhost:8882/</span>
+      <span><b>Admin:</b> admin</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2>About this block</h2>
+    <p><span class="pill">Pro only</span> The Online Course Pricing block is a re-skin of the base
+    <code>bptb/pricing-table</code>. It reuses the base block's components verbatim with
+    <b>zero new functional attributes</b> — it differs only in default values and sample content:
+    a light off-white canvas, growth-green emerald (<code>#10B981</code>) + warm amber (<code>#F59E0B</code>)
+    accents, an emerald-tinted "Best value" featured card, "What's included" learning checklists,
+    Starter / Pro / Premium tiers, and "Enroll"-style CTAs.</p>
+    <p class="note">This block is registered <b>only for users with an active Pro license</b>
+    (the <code>BPTB_HAS_PRO &amp;&amp; bptbIsPremium()</code> gate). Free users will not see it in the inserter.
+    It also respects the dashboard <b>Blocks</b> disable list.</p>
+  </section>
+
+  <section>
+    <h2>Setup</h2>
+    <ol>
+      <li>Confirm the site is running: in a terminal at the site root run <code>studio site status</code>
+      (note the Site URL and admin password). If offline, run <code>studio site start --skip-browser</code>.</li>
+      <li>Log in to <code>http://localhost:8882/wp-admin/</code> with user <code>admin</code> (password from
+      <code>studio site status</code>). Or use the Auto-login URL from that command.</li>
+      <li>Create a new Page: <b>Pages → Add New</b>.</li>
+      <li>Click the <b>+</b> inserter and search for <kbd>Course Pricing</kbd> (or "Online Course Pricing").
+      It appears under the <b>Widgets</b> category. <span class="danger">It must appear only with Pro active.</span></li>
+      <li>Insert the block. It should look finished immediately (3 tiers, emerald featured middle card, sample content).</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Test matrix</h2>
+    <p class="legend">Tick <span class="chk">[ ]</span> when the expected result is observed. "Editor" = block editor canvas; "Frontend" = the published page.</p>
+    <table>
+      <thead>
+        <tr><th style="width:42px">#</th><th style="width:26%">Feature / option</th><th>Steps</th><th style="width:30%">Expected result</th><th style="width:50px">Pass</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td><td>Inserter presence (Pro)</td>
+          <td>Open the <b>+</b> inserter, search "Course Pricing".</td>
+          <td>Block listed under <b>Widgets</b> with its icon. With Pro active only.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>2</td><td>Default content on insert</td>
+          <td>Insert the block.</td>
+          <td>Three tiers render: <b>Starter</b> $19/mo, <b>Pro</b> $39/mo (highlighted), <b>Premium</b> $79/mo.
+          Light off-white background, white rounded cards, emerald accents.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>3</td><td>Featured "Best value" card</td>
+          <td>Look at the middle (Pro) card.</td>
+          <td>Emerald-tinted mint→white card, 2px emerald border, soft emerald glow, slightly lifted, with a
+          top-center <span class="pill">Best value</span> badge. Stays light/friendly — <b>not dark</b>.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>4</td><td>Billing toggle (Monthly default)</td>
+          <td>Find the pill toggle above the cards.</td>
+          <td><b>Monthly</b> is the active (emerald-filled) segment by default. Prices show $19 / $39 / $79.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>5</td><td>Switch to Yearly + savings chip</td>
+          <td>Click <b>Yearly</b>.</td>
+          <td>All three prices update to discounted monthly-equivalents ($13 / $27 / $55). An amber
+          <span class="pill amber">Save 30%</span> chip appears beside the toggle (amber bg, brown text — not emerald).</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>6</td><td>Lifetime cycle disabled</td>
+          <td>Inspect the toggle options.</td>
+          <td>Only Monthly &amp; Yearly are shown; Lifetime is disabled by default (not offered).</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>7</td><td>Learning checklists (included)</td>
+          <td>Read each card's feature rows.</td>
+          <td>Included items show an emerald check in a soft mint chip. Starter shows 4 included
+          (lessons, worksheets, self-paced, mobile/desktop).</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>8</td><td>Learning checklists (excluded)</td>
+          <td>Look at the Starter card's last two rows.</td>
+          <td>"Private student community" and "Certificate of completion" render in muted slate — clearly
+          "not in this plan," never harsh red.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>9</td><td>CTA hierarchy</td>
+          <td>Compare the buttons.</td>
+          <td>Featured (Pro) CTA is emerald-<b>filled</b> ("Enroll Now", white text); Starter &amp; Premium CTAs
+          are emerald-<b>outline</b> on white. Hover: outline buttons fill emerald; filled button deepens to #059669.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>10</td><td>CTA labels &amp; links</td>
+          <td>Select a plan; open the plan's link settings in the Inspector.</td>
+          <td>Labels read "Enroll Now" (Starter/Pro) and "Get Started" (Premium). Link URL + "open in new tab"
+          fields are editable.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>11</td><td>Inspector — General panel</td>
+          <td>With the block selected, open the right sidebar (Settings/Style).</td>
+          <td>Full base inspector available and unlocked: cycles editor, plan/feature editors, columns,
+          typography, colors, featured settings, button styling — no locked/Pro-upsell controls.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>12</td><td>Edit content</td>
+          <td>Change a plan name, price, and a feature label.</td>
+          <td>Edits reflect live in the canvas; no console errors.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>13</td><td>Columns / responsive — desktop</td>
+          <td>View editor at full width (or device preview "Desktop").</td>
+          <td>3 columns side by side.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>14</td><td>Responsive — tablet</td>
+          <td>Editor toolbar → Preview/device → Tablet (or resize browser ~800px).</td>
+          <td>2 columns.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>15</td><td>Responsive — mobile</td>
+          <td>Device preview → Mobile (or resize ≤768px) on the published page.</td>
+          <td>1 column, cards stacked; featured lift collapses so cards stack cleanly; toggle, prices,
+          checklist rows and CTAs remain legible and tappable.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>16</td><td>Block style variations</td>
+          <td>Styles tab → switch between Basic / Standard / Ultimate.</td>
+          <td>All three apply without error (parity with base block).</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>17</td><td>Typography (no font dependency)</td>
+          <td>Open browser DevTools → Network, reload the editor/page.</td>
+          <td>Type renders in Manrope (sentence-case, friendly). <b>No Google Fonts / Poppins network request</b>.
+          No <code>getTypoCSS</code> console error.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>18</td><td>Save → reload → frontend</td>
+          <td>Publish the page. Open it on the frontend; reload.</td>
+          <td>Block renders identically to the editor: toggle, prices, checklists, featured card and CTAs all
+          present. Toggling Monthly/Yearly swaps prices on the frontend too.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>19</td><td>Editor vs frontend parity</td>
+          <td>Compare editor canvas to the live page.</td>
+          <td>Same component tree / visuals. In the editor the CTA does not navigate (cursor: default).</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>20</td><td>Pro-gated registration (free)</td>
+          <td>(Optional) Simulate no premium, or confirm via the gate: the block is registered only inside
+          <code>BPTB_HAS_PRO &amp;&amp; bptbIsPremium()</code>.</td>
+          <td>Free users do not see the block in the inserter; the base Pricing Table block still works.</td><td class="chk">[ ]</td>
+        </tr>
+        <tr>
+          <td>21</td><td>Disable list</td>
+          <td>In the plugin dashboard <b>Blocks</b> page, disable "Online Course Pricing"; reload the editor.</td>
+          <td>The block disappears from the inserter; the base block and other Pro blocks remain available.
+          Re-enabling restores it.</td><td class="chk">[ ]</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Regression checks</h2>
+    <table>
+      <thead><tr><th style="width:42px">#</th><th>Check</th><th>Expected</th><th style="width:50px">Pass</th></tr></thead>
+      <tbody>
+        <tr><td>R1</td><td>Base block <code>bptb/pricing-table</code></td>
+          <td>Insert it on a page — renders and edits normally; its own Pro features still gate as before.</td><td class="chk">[ ]</td></tr>
+        <tr><td>R2</td><td>Sibling re-skins (saas / hosting / gym pricing)</td>
+          <td>Each still inserts and renders correctly; not removed or broken.</td><td class="chk">[ ]</td></tr>
+        <tr><td>R3</td><td>Legacy Pro blocks (pricing-comparison, price-list, pricing-slider, coupon-box)</td>
+          <td>All still registered and insertable.</td><td class="chk">[ ]</td></tr>
+        <tr><td>R4</td><td>Plugin dashboard</td>
+          <td>Dashboard loads; "Online Course Pricing" appears in the blocks list as a published Pro block;
+          no PHP notices.</td><td class="chk">[ ]</td></tr>
+        <tr><td>R5</td><td>No PHP errors</td>
+          <td>Open editor + frontend; <code>wp-content/debug.log</code> shows no new fatals/warnings.</td><td class="chk">[ ]</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Sign-off</h2>
+    <table class="signoff">
+      <tbody>
+        <tr><td style="width:32%"><b>Tester name</b></td><td></td></tr>
+        <tr><td><b>Date tested</b></td><td></td></tr>
+        <tr><td><b>Plugin / block version</b></td><td>2.9.0 / bptb/course-pricing</td></tr>
+        <tr><td><b>Overall result</b></td><td>&#9744; PASS &nbsp;&nbsp; &#9744; FAIL</td></tr>
+        <tr><td><b>Notes / blockers</b></td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+<footer>
+  Automated QA (Phase 3) verdict for this build: <b class="ok">PASS</b> — build clean, block registered Pro-only,
+  no PHP fatals, editor + frontend enqueues present, description 103 chars, free PHP 39,110 bytes.
+  See <code>bug-report.md</code> in the same folder for command-level evidence.
+</footer>
+
+</body>
+</html>

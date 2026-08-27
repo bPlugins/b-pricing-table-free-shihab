@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Test Guide — Restaurant &amp; Catering Pricing (bptb/restaurant-pricing)</title>
+<style>
+  :root{
+    --espresso:#1a1614; --espresso2:#211b18; --card:#262019; --gold:#d6b26e;
+    --cream:#f7f2e9; --burgundy:#6e2b2b; --ink:#26201a; --parchment:#c7bca9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:#26201a;background:#faf8f4;line-height:1.55;font-size:15px}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 22px 80px}
+  header.hero{background:linear-gradient(180deg,var(--espresso),var(--espresso2));color:var(--cream);
+       border-radius:16px;padding:34px 32px;border:1px solid rgba(214,178,110,.28)}
+  header.hero h1{font-family:Georgia,"Playfair Display",serif;font-weight:700;margin:0 0 6px;font-size:30px;
+       color:#f1e9dc;letter-spacing:.3px}
+  header.hero p.sub{color:var(--parchment);margin:0 0 18px}
+  .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;margin-top:14px}
+  .meta div{font-size:13.5px;color:var(--parchment)}
+  .meta b{color:var(--gold);font-weight:600}
+  .badge{display:inline-block;background:var(--burgundy);color:var(--cream);font-size:11px;font-weight:600;
+       letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+  h2{font-family:Georgia,serif;font-size:22px;margin:38px 0 10px;color:#211b18;border-bottom:2px solid var(--gold);
+       padding-bottom:7px}
+  h3{font-size:16.5px;margin:24px 0 8px;color:#3a2f25}
+  p,li{color:#3a3329}
+  code{background:#efe9df;border:1px solid #e0d6c4;border-radius:5px;padding:1px 6px;font-size:13px;
+       font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#5a4a2a}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:#fff;
+       border:1px solid #e6ddcd;border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #efe7d8;vertical-align:top}
+  th{background:#2b241d;color:var(--cream);font-weight:600;font-size:13px;letter-spacing:.02em}
+  tr:last-child td{border-bottom:none}
+  td.no{width:34px;text-align:center;color:#9a8c74;font-weight:700}
+  .chk{width:46px;text-align:center}
+  .box{display:inline-block;width:18px;height:18px;border:2px solid var(--gold);border-radius:4px}
+  .callout{background:#fdf7e9;border:1px solid var(--gold);border-left:5px solid var(--gold);
+       border-radius:8px;padding:14px 16px;margin:16px 0}
+  .callout.warn{background:#fbeeee;border-color:var(--burgundy);border-left-color:var(--burgundy)}
+  ol.steps{margin:8px 0;padding-left:20px}
+  ol.steps li{margin:5px 0}
+  .signoff{background:#fff;border:1px solid #e6ddcd;border-radius:10px;padding:18px 20px;margin-top:18px}
+  .signoff label{display:block;margin:8px 0;font-size:14px}
+  .pill{display:inline-block;background:rgba(214,178,110,.18);color:#6a531f;border:1px solid var(--gold);
+       border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
+  footer{margin-top:40px;font-size:12.5px;color:#8a7d68;text-align:center}
+  .swatch{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid rgba(0,0,0,.15);
+       vertical-align:middle;margin-right:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">Manual QA Guide</span>
+    <h1>Restaurant &amp; Catering Pricing</h1>
+    <p class="sub">A moody fine-dining &ldquo;dark-mode&rdquo; catering pricing table &mdash; an industry re-skin of the base Pricing Table block.</p>
+    <div class="meta">
+      <div><b>Block name:</b> <code>bptb/restaurant-pricing</code></div>
+      <div><b>Block title:</b> Restaurant &amp; Catering Pricing</div>
+      <div><b>Plugin:</b> Pricing Table Block (b-pricing-table)</div>
+      <div><b>Version:</b> 2.13.0</div>
+      <div><b>Date:</b> 2026-06-13</div>
+      <div><b>Local site:</b> <code>http://localhost:8882/</code></div>
+      <div><b>Availability:</b> Pro-only (premium license)</div>
+      <div><b>Inserter category:</b> Widgets</div>
+    </div>
+  </header>
+
+  <div class="callout">
+    <b>Before you start.</b> This block only appears when the plugin&rsquo;s <b>Pro/premium license is active</b>.
+    Free users will not see it in the inserter &mdash; that is by design, not a bug. On this Studio site premium is
+    already active, so the block is available. Log in to <code>http://localhost:8882/wp-admin/</code>
+    (user <code>admin</code>) before testing.
+  </div>
+
+  <h2>1. Setup</h2>
+  <ol class="steps">
+    <li>Open <code>http://localhost:8882/wp-admin/</code> and log in as <code>admin</code>.</li>
+    <li>Create a new Page (<b>Pages &rarr; Add New</b>) or Post.</li>
+    <li>Click the <b>+</b> (block inserter) and search for <b>&ldquo;Restaurant&rdquo;</b> or <b>&ldquo;Catering&rdquo;</b>.</li>
+    <li>You should see <b>Restaurant &amp; Catering Pricing</b> (a serving-cloche icon). Click to insert it.</li>
+    <li>The block should appear fully styled with sample catering content &mdash; <b>no editing required</b> to look finished.</li>
+  </ol>
+
+  <h2>2. First-look (on insert) acceptance</h2>
+  <p>With nothing edited, confirm the inserted block matches the fine-dining design language:</p>
+  <table>
+    <tr><th class="chk">Done</th><th>What to verify</th><th>Expected result</th></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Section background</td>
+      <td>Deep, warm <b>espresso</b> gradient canvas (<span class="swatch" style="background:#1a1614"></span><code>#1A1614</code> &rarr; <span class="swatch" style="background:#211b18"></span><code>#211B18</code>). NOT a light page or a cool slate/navy.</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Standard cards (left &amp; right)</td>
+      <td>Dark plum-charcoal (<span class="swatch" style="background:#262019"></span><code>#262019</code>) with a faint champagne-gold hairline border and light off-white / parchment text.</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Featured &ldquo;Chef&rsquo;s Choice&rdquo; card (middle)</td>
+      <td>The single <b>warm-cream</b> card (<span class="swatch" style="background:#f7f2e9"></span><code>#F7F2E9</code>) with a 2px champagne-gold border, dark espresso text, and a <b>vertical lift</b> (sits higher than its neighbours).</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Featured badge ribbon</td>
+      <td>A burgundy pill above the cream card reading <b>CHEF&rsquo;S CHOICE</b> (a real apostrophe, not <code>&amp;#039;</code>).</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Accent colour</td>
+      <td>Champagne / antique gold (<span class="swatch" style="background:#d6b26e"></span><code>#D6B26E</code>) used on prices, icons, the toggle outline, check chips and CTAs.</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Typography</td>
+      <td>Plan names &amp; big prices in an elegant <b>serif</b> (Playfair Display); body / features / toggle / CTA in a clean <b>sans</b> (Manrope).</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Plan names &amp; prices</td>
+      <td>The Social <code>$32</code> &middot; The Signature <code>$58</code> &middot; The Grand <code>$89</code>, each showing <b>/ guest</b>.</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>CTAs</td>
+      <td>&ldquo;Request a Quote&rdquo; / &ldquo;Reserve This Menu&rdquo; (cream card) / &ldquo;Book a Tasting&rdquo;.</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Distinctiveness</td>
+      <td>Reads as a warm dark-mode catering table &mdash; clearly NOT a recolour of the Agency block (which is a light canvas with a dark featured card).</td></tr>
+  </table>
+
+  <h2>3. Feature / option test matrix</h2>
+  <p>Edit the inserted block and exercise each control. The block reuses every panel from the base Pricing Table, so the inspector (right sidebar) shows the full Theme / Cycles / Plan columns / Styling engine.</p>
+  <table>
+    <tr><th class="chk">Pass</th><th>Feature / option</th><th>Steps</th><th>Expected result</th></tr>
+
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Billing toggle swaps prices</td>
+      <td>On the canvas, click the centered pill toggle between <b>Buffet</b> and <b>Plated</b>.</td>
+      <td>Prices switch: The Social $32&rarr;$46, The Signature $58&rarr;$74, The Grand $89&rarr;$118. No layout jump; text stays readable in both states (no dark-on-dark / light-on-light).</td></tr>
+
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Discount chip</td>
+      <td>Switch the toggle to <b>Plated</b>.</td>
+      <td>A small gold-tint chip reads <b>Chef Plated</b> next to the Plated label.</td></tr>
+
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Featured plan highlight</td>
+      <td>Observe the middle (The Signature) card.</td>
+      <td>It is the cream, lifted, gold-bordered card with the CHEF&rsquo;S CHOICE ribbon &mdash; exactly one featured card at all times.</td></tr>
+
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Feature checklist rows</td>
+      <td>Read each card&rsquo;s feature list.</td>
+      <td>Gold check glyphs in soft gold-tint chips for included items; dim parchment / muted style for excluded rows (The Social has 2 excluded, The Signature 1, The Grand 0).</td></tr>
+
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Edit plan name / price / description</td>
+      <td>Click a plan&rsquo;s name, price and description text and type new values.</td>
+      <td>Rich-text edits in place; changes persist.</td></tr>
+
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Edit CTA label &amp; link</td>
+      <td>Select a card, in the inspector set the button label and a URL; toggle &ldquo;open in new tab&rdquo;.</td>
+      <td>Button label updates; link + target stored.</td></tr>
+
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Plan icon</td>
+      <td>In the inspector, change a plan&rsquo;s name icon.</td>
+      <td>Icon updates in gold next to the plan name.</td></tr>
+
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Styling engine (colors / typography / spacing)</td>
+      <td>Open the styling panels; change a card background, a text color, a font size, padding/margins.</td>
+      <td>Each change reflects live on the canvas (the deep-styling engine emits per-attribute CSS).</td></tr>
+
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Block style variations</td>
+      <td>In the block toolbar/sidebar &ldquo;Styles&rdquo;, switch between <b>Basic / Standard / Ultimate</b>.</td>
+      <td>Card framing changes per variation; content and colours stay intact.</td></tr>
+
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Block alignment</td>
+      <td>Use the toolbar alignment control (wide / full / none).</td>
+      <td>Section width changes accordingly; defaults to <b>wide</b>.</td></tr>
+
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Responsive columns &mdash; Desktop</td>
+      <td>Editor &ldquo;Preview&rdquo; &rarr; Desktop.</td>
+      <td>3 columns side by side; featured card lifted.</td></tr>
+
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Responsive columns &mdash; Tablet</td>
+      <td>Preview &rarr; Tablet.</td>
+      <td>2 columns.</td></tr>
+
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Responsive columns &mdash; Mobile</td>
+      <td>Preview &rarr; Mobile (or narrow the browser below 768px on the frontend).</td>
+      <td>Cards stack 1-up; the featured card&rsquo;s vertical lift collapses (no <code>translateY</code>) so cards stack cleanly.</td></tr>
+  </table>
+
+  <h2>4. Interaction &amp; hover (frontend)</h2>
+  <p>Save the page, then open it on the public frontend (logged in or in a private window).</p>
+  <table>
+    <tr><th class="chk">Pass</th><th>Interaction</th><th>Expected result</th></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>CTA hover on dark standard cards</td>
+      <td>Gold-outline button (transparent fill) <b>fills gold</b> on hover with dark text.</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>CTA hover on cream featured card</td>
+      <td>Solid champagne-gold button shifts to <b>burgundy</b> with cream text on hover.</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Billing toggle (frontend)</td>
+      <td>Clicking Buffet/Plated swaps all three prices, identical to the editor.</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>CTA link navigates</td>
+      <td>Clicking a button opens the configured URL (new tab if set).</td></tr>
+  </table>
+
+  <h2>5. Save &rarr; reload &rarr; frontend render</h2>
+  <ol class="steps">
+    <li>Publish/Update the page. <b>Reload the editor</b> &mdash; the block should render unchanged (no &ldquo;attempt block recovery&rdquo; / invalid-content notice).</li>
+    <li>Open the published page on the frontend.</li>
+    <li>Confirm the wrapper <code>div.wp-block-bptb-restaurant-pricing</code> is present and the React-hydrated table renders identically to the editor.</li>
+    <li>Confirm <b>CHEF&rsquo;S CHOICE</b> renders with a normal apostrophe (not <code>&amp;#039;</code>).</li>
+  </ol>
+
+  <h2>6. Pro-gating behaviour</h2>
+  <table>
+    <tr><th class="chk">Pass</th><th>Scenario</th><th>Expected result</th></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Premium active (this site)</td>
+      <td>Block appears in inserter and renders; all internal controls unlocked.</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Disable on dashboard</td>
+      <td><b>Pricing Table &rarr; Blocks</b> dashboard: toggle <b>Restaurant &amp; Catering Pricing</b> off. The block is removed from the inserter and unregistered; the base Pricing Table and all other variants stay available. Toggle it back on to restore.</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Free user (informational)</td>
+      <td>Without a premium license the block is never registered &mdash; not visible to free users.</td></tr>
+  </table>
+
+  <h2>7. Regression checks (must still work)</h2>
+  <div class="callout warn">
+    These confirm the new variant did not break the rest of the plugin. All passed in automated QA &mdash; re-verify manually if you touch shared components.
+  </div>
+  <table>
+    <tr><th class="chk">Pass</th><th>Area</th><th>Expected result</th></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Base <code>bptb/pricing-table</code></td>
+      <td>Insert it on a page &mdash; renders and edits normally, unaffected by the new block.</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Other variants</td>
+      <td>SaaS, Hosting, Gym, Course, Agency, Salon, Wellness pricing blocks (and the 4 legacy element blocks: Pricing Comparison, Price List, Pricing Slider, Coupon Box) all still insert and render.</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>Dashboard / Blocks page</td>
+      <td>Opens without errors; lists Restaurant &amp; Catering Pricing alongside the others with a working enable/disable toggle.</td></tr>
+    <tr><td class="chk"><span class="box"></span></td>
+      <td>No PHP errors</td>
+      <td>No new entries in <code>wp-content/debug.log</code> after loading the editor and frontend.</td></tr>
+  </table>
+
+  <h2>8. Sign-off</h2>
+  <div class="signoff">
+    <p><span class="pill">Tester</span> &nbsp; ______________________________ &nbsp;&nbsp; <span class="pill">Date</span> &nbsp; ____________</p>
+    <label><input type="checkbox"> Section 2 &mdash; First-look acceptance: <b>PASS / FAIL</b></label>
+    <label><input type="checkbox"> Section 3 &mdash; Feature / option matrix: <b>PASS / FAIL</b></label>
+    <label><input type="checkbox"> Section 4 &mdash; Interaction &amp; hover: <b>PASS / FAIL</b></label>
+    <label><input type="checkbox"> Section 5 &mdash; Save / reload / frontend: <b>PASS / FAIL</b></label>
+    <label><input type="checkbox"> Section 6 &mdash; Pro gating: <b>PASS / FAIL</b></label>
+    <label><input type="checkbox"> Section 7 &mdash; Regression: <b>PASS / FAIL</b></label>
+    <p style="margin-top:14px"><b>Overall verdict:</b> &nbsp; PASS &nbsp;/&nbsp; FAIL &nbsp;&mdash; notes: __________________________________</p>
+  </div>
+
+  <footer>
+    Generated for the /bptb-pipeline QA phase &middot; Automated checks recorded in
+    <code>bug-report.md</code> (same folder) &middot; Verdict: PASS.
+  </footer>
+
+</div>
+</body>
+</html>

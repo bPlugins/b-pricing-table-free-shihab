@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Test Guide — Price List Block (bptb/price-list)</title>
+<style>
+  :root { --ink:#1c1917; --muted:#57534e; --accent:#b45309; --line:#e7e5e4; --bg:#fffdf8; }
+  * { box-sizing:border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color:var(--ink); background:var(--bg); margin:0; line-height:1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+  header.doc { border-bottom: 3px solid var(--accent); padding-bottom: 18px; margin-bottom: 28px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 40px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 24px 0 8px; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .meta strong { color: var(--ink); }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0 24px; font-size: 14px; background:#fff; }
+  th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: #f5f5f4; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  td.num { width: 34px; text-align:center; font-weight:700; color:var(--accent); }
+  td.chk { width: 64px; text-align:center; font-size: 18px; }
+  code { background: #f5f5f4; border: 1px solid var(--line); border-radius: 4px;
+         padding: 1px 5px; font-size: 13px; font-family: ui-monospace, Menlo, monospace; }
+  .note { background: #fef3c7; border-left: 4px solid var(--accent); padding: 10px 14px;
+          border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 14px; }
+  .pill { display:inline-block; background:var(--accent); color:#fff; border-radius:999px;
+          font-size:11px; font-weight:700; padding:2px 10px; vertical-align:middle; letter-spacing:.04em; }
+  ol.steps { margin: 6px 0; padding-left: 20px; }
+  ol.steps li { margin: 3px 0; }
+  .signoff { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 24px; margin-top:24px; }
+  .signoff table td { border:none; border-bottom:1px solid var(--line); padding:12px 8px; }
+  ul { margin: 6px 0; padding-left: 22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <h1>Manual Test Guide — Price List / Menu <span class="pill">PRO</span></h1>
+  <p class="meta">
+    Block: <strong><code>bptb/price-list</code></strong> &nbsp;•&nbsp;
+    Plugin: <strong>Pricing Table Block Pro (b-pricing-table) v2.3.0</strong> &nbsp;•&nbsp;
+    Date: <strong>2026-06-12</strong><br>
+    Local site: <strong><code>http://localhost:8882/</code></strong> (run <code>studio site status</code> for the current URL and admin credentials)
+  </p>
+</header>
+
+<h2>1. Setup</h2>
+<ol class="steps">
+  <li>Start the site: <code>studio site start --skip-browser</code>, then open the Auto-login URL from <code>studio site status</code> (or log in at <code>/wp-login.php</code> with the admin credentials shown there).</li>
+  <li>Go to <strong>Pages → Add New Page</strong>. In the block inserter (the <strong>+</strong> button), search for <strong>"Price List"</strong> (also matches "menu", "restaurant menu", "salon").</li>
+  <li><strong>Pro-only:</strong> this block appears in the inserter only when the Pro version is installed and the premium license is active. On a free install it must NOT appear at all (see Test 22).</li>
+  <li>Insert the block. It must immediately render polished sample content with <em>zero</em> configuration: a 2-category salon/spa list ("Hair &amp; Styling", "Spa &amp; Massage"), 8 items, filter tabs, dotted price leaders, one "Popular" badge, one sale price (struck-through regular price), one item image, one highlighted item.</li>
+</ol>
+<div class="note"><strong>Tip:</strong> after every test that changes settings, also do Test 21 (save → reload → frontend) at least once per session — the frontend renders via JavaScript and must match the editor.</div>
+
+<h2>2. Test matrix</h2>
+
+<h3>A. Content entry (General tab → Items / Categories / Header)</h3>
+<table>
+<tr><th></th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+<tr><td class="num">1</td><td>Edit an item</td>
+  <td><ol class="steps"><li>Select the block → sidebar → <strong>General → Items</strong>.</li><li>Open item 1; change Name, Description, Price.</li></ol></td>
+  <td>Edits appear live in the canvas. Long names wrap without breaking the dotted-leader row.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">2</td><td>Add / remove / reorder / duplicate items</td>
+  <td>Use the Add Item button, the up/down arrows, Duplicate and Remove on items.</td>
+  <td>List order in the canvas follows; removing never errors; duplicate copies all fields.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">3</td><td>Price prefix / suffix / currency</td>
+  <td>On an item set Prefix = <code>from</code>, Suffix = <code>/60 min</code>, change the currency symbol.</td>
+  <td>Renders as e.g. "from $85 /60 min", styled smaller/lighter than the main price.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">4</td><td>Sale price</td>
+  <td>Enable <strong>Sale</strong> on an item and enter a sale amount.</td>
+  <td>Regular price shows struck through (grey) next to the sale price (red by default). Check the Sale style controls (old/new colors, gap) in Style → Price &amp; Sale.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">5</td><td>Item image</td>
+  <td>Enable <strong>Image</strong> on an item, pick one via the media library, set Alt text.</td>
+  <td>Image shows beside the item (64px rounded by default); alt text present in markup; image obeys Layout → image position/shape settings.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">6</td><td>Badge + per-item colors</td>
+  <td>Enable <strong>Badge</strong> on an item, set text (e.g. "Chef's pick") and override its bg/text colors.</td>
+  <td>Pill badge renders next to the name; per-item colors override the global badge style (Style → Badge). With Badge position = "On Image" (Style → Badge), the badge sits on the item image (requires image enabled — see Test 19).</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">7</td><td>Linked item</td>
+  <td>Enable <strong>Link</strong> on an item, set a URL and toggle "open in new tab". Save and view the frontend page.</td>
+  <td>Editor: row is NOT clickable (no navigation). Frontend: the whole row is an <code>&lt;a&gt;</code>; new-tab links carry <code>rel="noopener noreferrer"</code> (check via browser dev tools → Inspect).</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">8</td><td>Highlight + visibility ("sold out")</td>
+  <td>Toggle <strong>Highlighted</strong> on one item; toggle <strong>Visible</strong> off on another.</td>
+  <td>Highlighted item gets an accent ring/wash (with extra padding in non-card presets — surrounding rows must stay aligned). Hidden item disappears from editor canvas and frontend without being deleted.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">9</td><td>Categories</td>
+  <td>General → <strong>Categories</strong>: rename a category, add a third one, reorder, then delete it. Assign an item to it (Items → Category select) before deleting.</td>
+  <td>Tabs and headings update live. Deleting a category re-homes its items to the first remaining category (no orphaned/vanished items). Toggle <strong>Show category headings</strong> on/off.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">10</td><td>Header</td>
+  <td>General → <strong>Header</strong>: enable, set a Title and Subtitle.</td>
+  <td>Title/subtitle render above the tabs; styled via Style → Header.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>B. Layout &amp; presets (General tab → Layout)</h3>
+<table>
+<tr><th></th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+<tr><td class="num">11</td><td>Four presets</td>
+  <td>Switch Preset between <strong>Classic / Card / Minimal / Elegant</strong>.</td>
+  <td>Classic: name … dotted leader … price. Card: per-item white cards with shadow + hover lift. Minimal: NO leader, hairline dividers, price right-aligned. Elegant: serif names + centered category headings. Switching presets must not wipe other settings.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">12</td><td>Columns (responsive)</td>
+  <td>Set Columns to 2 or 3 using the desktop/tablet/mobile device buttons next to the control.</td>
+  <td>Grid changes per device; verify in the editor preview modes (top toolbar → Desktop/Tablet/Mobile) and on the frontend by resizing.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">13</td><td>Leader style</td>
+  <td>Change Leader between dotted / dashed / solid / none.</td>
+  <td>Leader line style updates; "none" removes it. Style → Leader controls color, thickness, bottom offset.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">14</td><td>Image position &amp; shape; show/hide toggles</td>
+  <td>Try image position left/right/top and shape rounded/circle/square. Toggle Show descriptions / Show images / Show dividers.</td>
+  <td>All take effect immediately on items that have images; hide toggles remove the elements everywhere.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">15</td><td>Price position + mobile fallback</td>
+  <td>Set Price position = "Under"; then back to "Inline" and enable <strong>Mobile: price under</strong>. Preview at mobile width (&le;640px).</td>
+  <td>"Under": price drops below the name, leader hidden. Inline + mobile fallback: price moves under the name only at &le;640px.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>C. Filter tabs (General tab → Filter Tabs)</h3>
+<table>
+<tr><th></th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+<tr><td class="num">16</td><td>Tab filtering + styles + animation</td>
+  <td>With tabs enabled, click each tab on the frontend. Try tab style pills / underline / buttons, alignment left/center/right, and animation fade / slide / none.</td>
+  <td>Clicking a category shows only its items (with the chosen entry animation); "All" shows everything. Active tab is visually distinct.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">17</td><td>Keyboard &amp; screen-reader accessibility</td>
+  <td>On the frontend, Tab-key to the tablist. Press <strong>ArrowRight / ArrowLeft / Home / End</strong>, then Enter/Space if needed.</td>
+  <td>Arrows move focus AND selection between tabs (wrapping at the ends); only the active tab is in the Tab order (roving tabindex). Dev tools: tabs have <code>role="tab"</code> + <code>aria-selected</code>; panels are <code>role="tabpanel"</code> and filtered sections use the <code>hidden</code> attribute.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">18</td><td>Default-category edge cases</td>
+  <td><ol class="steps"><li>Set Default category to a specific category → reload frontend.</li><li>Disable "Show All tab".</li><li>Delete the category that was set as default.</li><li>Delete categories until one remains.</li></ol></td>
+  <td>(1) That tab is pre-selected. (2) Default falls back to the first category; no empty state. (3) Default resets safely (to All/first). (4) With a single category, tabs auto-hide; the list still renders.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>D. Style tab spot checks</h3>
+<table>
+<tr><th></th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+<tr><td class="num">19</td><td>Style panels</td>
+  <td>Walk the 10 panels: Container (bg solid/gradient, border, radius, shadow, padding, width), Items (card bg/hover, lift, dividers), Name &amp; Description, Price &amp; Sale, Leader, Image (size, radius, hover zoom), Badge (incl. position Inline / On Image), Category Headings (accent underline), Filter Tabs (normal vs active), Header. Change at least one value in each.</td>
+  <td>Every control changes the canvas live; responsive (device-icon) controls differ per device; typography pickers load Google fonts. Badge "On Image" only shows on items whose image is enabled.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">20</td><td>Hover effects + reduced motion</td>
+  <td>Frontend: hover items (lift/shadow, image zoom). Then enable reduced motion (macOS: System Settings → Accessibility → Display → Reduce motion; or dev tools → Rendering → emulate <code>prefers-reduced-motion</code>) and re-test hover + tab switching.</td>
+  <td>Normal: smooth lift, image zoom, tab fade/slide. Reduced motion: NO lift, NO zoom, NO entry animation — content still fully usable.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>E. Persistence, alignment &amp; responsive</h3>
+<table>
+<tr><th></th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+<tr><td class="num">21</td><td>Save → reload → frontend</td>
+  <td>Customize several settings, <strong>Save/Update</strong>, reload the editor, then view the published page.</td>
+  <td>All settings persist after editor reload; frontend matches the editor exactly; no block-validation error ("This block contains unexpected content") on reload.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">22</td><td>Alignment + 320px overflow</td>
+  <td>Set block alignment Wide, then Full (toolbar). Then in dev tools responsive mode set viewport to <strong>320px</strong>; give one item a very long name and a long price with suffix.</td>
+  <td>Wide/full widths honored on the frontend (theme permitting). At 320px there is NO horizontal scrollbar; long names wrap; price stays readable (enable "Mobile: price under" if testing inline prices).</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h3>F. Pro gating &amp; dashboard</h3>
+<table>
+<tr><th></th><th>Feature</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+<tr><td class="num">23</td><td>Free vs premium</td>
+  <td>If a free build is available: install it (or deactivate the license) and open the editor.</td>
+  <td>"Price List" is completely absent from the inserter on free (the block registers only behind the premium check). Existing Pro price-list blocks on a page degrade gracefully (no fatal/crash).</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">24</td><td>Dashboard disable toggle</td>
+  <td>wp-admin → <strong>Pricing Tables</strong> (plugin dashboard) → Blocks: find <strong>Price List</strong> (marked Premium). Toggle it OFF, reload the editor; toggle it back ON.</td>
+  <td>OFF: block disappears from the inserter (and existing instances stop rendering as the block). ON: it returns. The toggle persists.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h2>3. Regression checks</h2>
+<table>
+<tr><th></th><th>Area</th><th>Steps</th><th>Expected result</th><th>Pass</th></tr>
+<tr><td class="num">R1</td><td>Base Pricing Table block</td>
+  <td>Insert <strong>Pricing Table</strong> (<code>bptb/pricing-table</code>) on a fresh page; tweak a couple of settings; save and view frontend.</td>
+  <td>Inserts, edits, saves and renders exactly as before v2.3.0; no console errors.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">R2</td><td>Pricing Comparison block</td>
+  <td>Insert <strong>Pricing Comparison</strong> (<code>bptb/pricing-comparison</code>); save; view frontend.</td>
+  <td>Still registers, renders and hydrates; unaffected by the new block.</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">R3</td><td>Plugin dashboard</td>
+  <td>Open the plugin's dashboard page; visit each tab.</td>
+  <td>Loads without JS errors; all three blocks listed (Price List shown as Premium / locked for free users).</td><td class="chk">&#9744;</td></tr>
+<tr><td class="num">R4</td><td>No PHP errors</td>
+  <td>Enable debug logging (<code>studio site set --debug-log</code>); browse the editor and frontend; check <code>wp-content/debug.log</code>.</td>
+  <td>No new warnings/notices/fatals attributable to the plugin.</td><td class="chk">&#9744;</td></tr>
+</table>
+
+<h2>4. Sign-off</h2>
+<div class="signoff">
+  <table>
+    <tr><td><strong>Tester name</strong></td><td>____________________________</td></tr>
+    <tr><td><strong>Date tested</strong></td><td>____________________________</td></tr>
+    <tr><td><strong>Environment</strong> (browser / OS / WP version)</td><td>____________________________</td></tr>
+    <tr><td><strong>Tests passed</strong></td><td>______ of 28</td></tr>
+    <tr><td><strong>Overall verdict</strong></td><td>&#9744; PASS &nbsp;&nbsp; &#9744; FAIL (file issues with test numbers above)</td></tr>
+    <tr><td><strong>Notes</strong></td><td>____________________________</td></tr>
+  </table>
+</div>
+
+</div>
+</body>
+</html>

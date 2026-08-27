@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual Test Guide — Pricing Slider (bptb/pricing-slider)</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 24px; line-height: 1.55; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header.doc { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; border-radius: 14px; padding: 28px 32px; margin-bottom: 24px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 26px; }
+  header.doc p { margin: 2px 0; opacity: .92; font-size: 14px; }
+  section { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px 26px; margin-bottom: 20px; }
+  h2 { font-size: 19px; margin: 0 0 12px; border-bottom: 2px solid #eef2ff; padding-bottom: 8px; }
+  h3 { font-size: 15px; margin: 18px 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; }
+  td.num { width: 28px; text-align: center; font-weight: 700; color: #6366f1; }
+  td.chk { width: 60px; text-align: center; font-size: 16px; }
+  code { background: #eef2ff; color: #4338ca; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  .note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px 14px; font-size: 13.5px; margin: 12px 0; }
+  .pro { display: inline-block; background: #6366f1; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; vertical-align: middle; letter-spacing: .05em; }
+  ol li, ul li { margin-bottom: 4px; }
+  .signoff td { height: 34px; }
+  .legend { font-size: 13px; color: #64748b; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <h1>Manual Test Guide — Pricing Slider <span class="pro">PRO</span></h1>
+  <p><strong>Block:</strong> bptb/pricing-slider ("Pricing Slider") · <strong>Plugin:</strong> Pricing Table – Block v2.4.0</p>
+  <p><strong>Local site:</strong> http://localhost:8882/ (login: <code>admin</code> — password from <code>studio site status</code>)</p>
+  <p><strong>Date prepared:</strong> 2026-06-12 · <strong>Prepared by:</strong> QA pipeline (automated checks already passed)</p>
+</header>
+
+<section>
+  <h2>1. Setup</h2>
+  <ol>
+    <li>Make sure the site is running: run <code>studio site start --skip-browser</code> in a terminal, then <code>studio site status</code> to get the URL and admin password.</li>
+    <li>Log in at <code>http://localhost:8882/wp-login.php</code> (or use the Auto-login URL from <code>studio site status</code>).</li>
+    <li>Go to <strong>Pages → Add New Page</strong> to open the block editor.</li>
+    <li>Click the <strong>+</strong> (block inserter) and search for <strong>"Pricing Slider"</strong>. It also matches keywords like <em>price calculator</em>, <em>usage based</em>, <em>saas pricing</em>.</li>
+  </ol>
+  <div class="note"><strong>Pro-only block:</strong> Pricing Slider only appears in the inserter when the Pro build is present with an active premium license. On a free install it must NOT appear anywhere (this is itself a test — see row 26).</div>
+</section>
+
+<section>
+  <h2>2. Test matrix</h2>
+  <p class="legend">Work through each row in order. Mark ☐ → ✔ (pass) or ✘ (fail, add a note). "Expected" describes what you must see.</p>
+
+  <h3>A. Insert &amp; defaults</h3>
+  <table>
+    <tr><th></th><th>Feature</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+    <tr><td class="num">1</td><td>Insert with defaults</td><td>Insert the block. Don't touch anything.</td><td>A polished split layout: slider panel left ("How many team members?", big "12 users" readout, slider with ticks/zone labels Starter/Growth/Scale), plan card right showing <strong>Growth</strong> with "Recommended" badge, <strong>$48</strong>/mo, 4 features, "Get started" button. Monthly/Yearly switch with "Save 20%" pill above.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">2</td><td>Drag interaction + count-up</td><td>In the editor preview, drag the slider thumb left and right.</td><td>Gradient fill follows the thumb, value bubble shows e.g. "37 users", the price animates (counts up/down ~350 ms) with no digit-jitter or layout shift.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">3</td><td>Tier breakpoints cross-fade</td><td>Drag from 5 → 12 → 60.</td><td>At ≤10 the card shows <strong>Starter</strong> ($5/user); crossing 10 it cross-fades to <strong>Growth</strong> ($4/user, badge); crossing 50 it cross-fades to <strong>Scale</strong> ($3/user). The active tier label/tick under the track lights up each time and the price re-animates.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">4</td><td>Overflow / enterprise state</td><td>Drag the slider fully right, one stop past 200 ("200+").</td><td>Card swaps to "Need more than 200 seats?", price text <strong>Custom</strong>, button <strong>Talk to sales</strong>. No features list, no "/mo" suffix.</td><td class="chk">☐</td></tr>
+  </table>
+
+  <h3>B. Settings — General tab (block selected → sidebar → General)</h3>
+  <table>
+    <tr><th></th><th>Feature</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+    <tr><td class="num">5</td><td>Unit &amp; Slider panel</td><td>Change label, singular/plural names, min=1 max=100 step=5, default value 25, add suffix " GB". Toggle "show input".</td><td>Readout, slider range, bubble and aria-label all update live. A number field appears next to the readout, synced both ways with the slider.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">6</td><td>Snap points</td><td>In Unit &amp; Slider, enter snap points <code>1, 5, 10, 25, 50, 100, 200</code> (reset max to 200 first).</td><td>The slider now walks only those stops (plus one extra overflow stop past 200). Typing 37 into the number field snaps to 25 or 50 (nearest stop). Ticks appear at each snap point.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">7</td><td>Tier repeater</td><td>Pricing Tiers panel: add a tier, duplicate one, reorder, remove, and toggle a tier's visibility off.</td><td>All repeater actions work; the active-item editor follows your selection; hidden tier disappears from track zones/labels and is never selected.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">8</td><td>Pricing mode: flat</td><td>Set Growth tier mode to <strong>Flat</strong>, flat price 99. Slide to 30 users.</td><td>Price shows $99 regardless of value within the tier; unit summary reads "Flat rate for up to 50 users".</td><td class="chk">☐</td></tr>
+    <tr><td class="num">9</td><td>Pricing mode: base + unit</td><td>Set Growth to <strong>Base + per unit</strong>, base 20, per-unit 2. Slide to 30.</td><td>Price = $80 (20 + 2×30); unit summary "“$20 base + 30 users”".</td><td class="chk">☐</td></tr>
+    <tr><td class="num">10</td><td>Billing toggle + yearly math</td><td>Restore defaults (per unit $4, 12 users). Click <strong>Yearly</strong>.</td><td>With "yearly as monthly" on (default): price shows <strong>$38.40 → displayed per decimals setting</strong> (48 × 12 × 0.8 ÷ 12 = 38.4) with struck-through $48 and note "Billed annually — save 20%". Turn "yearly as monthly" off → full <strong>$460.80</strong> with "/yr" suffix and struck $576.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">11</td><td>Explicit yearly override</td><td>On the Growth tier set "yearly price per unit" = 3. Switch to Yearly at 12 users.</td><td>The override wins: yearly basis = 3 × 12 = $36 (shown ÷12 = $3/mo equivalent if yearly-as-monthly on) — NOT the 20% formula.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">12</td><td>Toggle styles</td><td>Billing Toggle panel: switch style between <strong>Switch</strong> and <strong>Pills</strong>; change labels and save-badge text; set default cycle to Yearly.</td><td>Both styles render; labels/badge update; reload preview starts on Yearly.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">13</td><td>Price Format panel</td><td>Set currency "€" position After, decimals 2, decimal separator "," thousands ".", suffixes "/month", note text. Disable count-up.</td><td>Price renders e.g. "1.234,56€/month"; note shows under price; with count-up off the number changes instantly when sliding.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">14</td><td>Plan Card panel</td><td>Toggle each: tier name, description, features, badge, unit summary. Change feature icon (check/arrow/dot/none). Change card position right → left → below.</td><td>Each toggle hides exactly its element; icon style changes on all feature rows; card moves to the chosen side or below the slider.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">15</td><td>CTA + query params</td><td>Plan Card → CTA: set URL <code>https://example.com/signup</code>, enable "append params". Save, view the frontend, set slider to 37 with Yearly, hover/inspect the button link.</td><td>Button href is <code>https://example.com/signup?units=37&amp;cycle=yearly</code>. In the overflow state the params are NOT appended (overflow CTA URL is used as-is).</td><td class="chk">☐</td></tr>
+    <tr><td class="num">16</td><td>Enterprise / Overflow panel</td><td>Edit trigger label ("+"), title, price text, CTA text/URL; then disable overflow.</td><td>Texts update in the overflow card. With overflow disabled, the slider stops exactly at max — no extra stop, max label shows no "+".</td><td class="chk">☐</td></tr>
+    <tr><td class="num">17</td><td>Header panel</td><td>Toggle header off/on, edit title and subtitle.</td><td>H2 title + subtitle appear above the toggle; disabling removes them entirely.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">18</td><td>Layout panel</td><td>Try presets Split / Stacked / Centered; adjust content width and gap per device (desktop/tablet/mobile icons); align left/center; stack-on tablet vs mobile.</td><td>Presets re-arrange panel + card; responsive values apply per device in the editor preview modes; stack-on controls when the split collapses to one column.</td><td class="chk">☐</td></tr>
+  </table>
+
+  <h3>C. Style tab (spot checks)</h3>
+  <table>
+    <tr><th></th><th>Feature</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+    <tr><td class="num">19</td><td>Container &amp; card styles</td><td>Style tab → Container: change background, border, radius, padding, shadow. Plan Card: change bg, highlight ring color.</td><td>Every control changes the preview immediately; values persist after save/reload.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">20</td><td>Slider styles + extreme track height</td><td>Style → Slider: set Track Height to <strong>40px</strong>, change fill gradient, thumb size/style (circle/square/pill), bubble colors.</td><td>Track grows without breaking layout, and — important — dragging still works with the pointer ON the track (the invisible native range must stay aligned with the visual track at large heights).</td><td class="chk">☐</td></tr>
+    <tr><td class="num">21</td><td>Price / CTA / Badge / Toggle styles</td><td>Change price typography &amp; color, struck old-price color, CTA gradient bg + hover, full-width toggle, badge colors, toggle track/knob colors.</td><td>All apply live; CTA hover state uses the hover colors; full-width stretches the button.</td><td class="chk">☐</td></tr>
+  </table>
+
+  <h3>D. Save, frontend &amp; accessibility</h3>
+  <table>
+    <tr><th></th><th>Feature</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+    <tr><td class="num">22</td><td>Save → reload → frontend</td><td>Save/publish the page. Reload the editor, then view the page on the frontend.</td><td>Editor reload shows identical content (no block validation error). Frontend renders the full interactive slider matching the editor preview (it hydrates via view.js — brief blank flash on slow loads is acceptable).</td><td class="chk">☐</td></tr>
+    <tr><td class="num">23</td><td>Keyboard &amp; screen-reader a11y</td><td>On the frontend, Tab to the slider; use Arrow keys, Home/End. Tab to the billing toggle and operate with Space/Enter (switch) and Arrow keys (pills). Inspect the range input's <code>aria-valuetext</code>.</td><td>Arrows move the value (snap stops in snap mode); <code>aria-valuetext</code> reads "12 users" (and the overflow title at the 200+ stop). Switch has <code>role="switch"</code> + <code>aria-checked</code>; pills are a radiogroup with roving tabindex.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">24</td><td>Reduced motion</td><td>macOS: System Settings → Accessibility → Display → Reduce motion ON. Reload the frontend page and drag the slider / switch billing.</td><td>The price jumps instantly (no count-up); card swap and CTA hover animations are disabled.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">25</td><td>Multiple instances + mobile</td><td>Add a second Pricing Slider on the same page with different settings. Save, view frontend, also at ≤ 480 px width (responsive devtools).</td><td>Both sliders work independently (separate values/cycles, no style bleed between them — styles are id-scoped). On mobile the split layout stacks to one column; nothing overflows horizontally.</td><td class="chk">☐</td></tr>
+  </table>
+
+  <h3>E. Pro gating &amp; dashboard</h3>
+  <table>
+    <tr><th></th><th>Feature</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+    <tr><td class="num">26</td><td>Free user never sees it</td><td>If a free build is available: deactivate the license (or test on a free install).</td><td>"Pricing Slider" is absent from the inserter and <code>bptb/pricing-slider</code> is not registered; a page containing it shows the standard "block unsupported" placeholder rather than a crash. The free base block still works.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">27</td><td>Dashboard disable list</td><td>wp-admin → Pricing Table → Blocks page. Find "Pricing Slider" (Pro tag) and toggle it off; reload the editor. Then re-enable.</td><td>Block disappears from the inserter while disabled and returns when re-enabled. The other blocks' toggles are unaffected.</td><td class="chk">☐</td></tr>
+  </table>
+
+  <h3>F. Regression checks</h3>
+  <table>
+    <tr><th></th><th>Feature</th><th>Steps</th><th>Expected</th><th>Pass</th></tr>
+    <tr><td class="num">28</td><td>Base Pricing Table block</td><td>Insert <strong>Pricing Table</strong> (bptb/pricing-table) on a page; edit, save, view frontend.</td><td>Works exactly as before: renders, settings open, no console errors, frontend output intact.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">29</td><td>Sibling Pro blocks</td><td>Insert <strong>Pricing Comparison</strong> and <strong>Price List</strong>; quick edit + frontend view of each.</td><td>Both render and behave normally — no regressions from the 2.4.0 build.</td><td class="chk">☐</td></tr>
+    <tr><td class="num">30</td><td>Dashboard pages</td><td>Open wp-admin → Pricing Table: Welcome, Blocks, ShortCodes pages.</td><td>All load without JS errors; the Blocks page lists Pricing Slider with its new icon and Pro badge.</td><td class="chk">☐</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>3. Sign-off</h2>
+  <table class="signoff">
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Tester name</td><td></td></tr>
+    <tr><td>Date tested</td><td></td></tr>
+    <tr><td>Environment (browser / OS)</td><td></td></tr>
+    <tr><td>Rows passed (of 30)</td><td></td></tr>
+    <tr><td>Blockers found</td><td></td></tr>
+    <tr><td><strong>Overall verdict</strong></td><td>☐ PASS &nbsp;&nbsp; ☐ FAIL</td></tr>
+  </table>
+  <p class="legend">Any failure in rows 1–4, 22, 26 or 27 is a BLOCKER. Cosmetic issues in Style-tab rows are MINOR unless they make a control non-functional.</p>
+</section>
+
+</div>
+</body>
+</html>
