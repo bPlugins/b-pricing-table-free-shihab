@@ -1,4 +1,5 @@
 import { enabledIcon, disabledIcon } from '../../../../utils/icons';
+import { sanitizeRichText } from '../../../../utils/sanitize';
 
 const PriceFeatures = ({ features }) => {
 	return <div className='priceFeatures'>
@@ -8,7 +9,7 @@ const PriceFeatures = ({ features }) => {
 			return <div key={index} className='priceFeature'>
 				{isEnable ? enabledIcon : disabledIcon}
 
-				<span className='priceFeatureLabel' dangerouslySetInnerHTML={{ __html: label }} />
+				<span className='priceFeatureLabel' dangerouslySetInnerHTML={{ __html: sanitizeRichText(label) }} />
 			</div>;
 		})}
 	</div>

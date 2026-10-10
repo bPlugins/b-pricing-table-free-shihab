@@ -3,6 +3,7 @@ import { disabledIcon, enabledIcon } from '../../../../../utils/icons';
 import { useState } from 'react';
 import ToggleButton from './ToggleButton';
 import CustomButton from '../CustomButton';
+import { sanitizeURL } from '../../../../../utils/sanitize';
 
 const DarkPricingTable = ({ attributes, setAttributes, premiumProps, isBackend = false, RichTextEl }) => {
   const { pricingTables = [], themeStyle, options, cycles } = attributes;
@@ -156,7 +157,7 @@ const DarkPricingTable = ({ attributes, setAttributes, premiumProps, isBackend =
                 ) : data?.linkLabel && (
                   <div className={`button ${data?.isFeatured ? 'popularButton' : ''}`}>
                     <a
-                      href={data?.link || '#'}
+                      href={sanitizeURL(data?.link || '#')}
                       className="link-a"
                       target={data?.isLinkNewTab ? '_blank' : '_self'}
                       rel={data?.isLinkNewTab ? 'noopener noreferrer' : undefined}

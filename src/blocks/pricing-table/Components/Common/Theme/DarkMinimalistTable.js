@@ -3,6 +3,7 @@ import { disabledIcon, enabledIcon } from '../../../../../utils/icons';
 import { useState } from 'react';
 import ToggleButton from './ToggleButton';
 import CustomButton from '../CustomButton';
+import { sanitizeURL } from '../../../../../utils/sanitize';
 
 const DarkMinimalistTable = ({ attributes, setAttributes, premiumProps ,isBackend = false, RichTextEl}) => {
   const { pricingTables = [], themeStyle, options, cycles } = attributes;
@@ -176,7 +177,7 @@ const DarkMinimalistTable = ({ attributes, setAttributes, premiumProps ,isBacken
                   <CustomButton code={data?.customButtonCode} isBackend={isBackend} />
                 ) : (
                 <a
-                  href={data?.link || '#'}
+                  href={sanitizeURL(data?.link || '#')}
                   target={data?.isLinkNewTab ? '_blank' : '_self'}
                   rel={data?.isLinkNewTab ? 'noopener noreferrer' : undefined}
                   onClick={isBackend && (e => e.preventDefault())}

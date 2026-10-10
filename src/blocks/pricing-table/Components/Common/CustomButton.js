@@ -1,6 +1,8 @@
 // Renders user-provided button HTML (e.g. a PayPal hosted "Buy Now" form) in place of the default button.
 // Scripts, iframes and event handlers are always stripped before rendering.
 
+import { isSafeURL } from '../../../../utils/sanitize';
+
 const ALLOWED_TAGS = [
 	'form', 'input', 'button', 'img', 'a', 'span', 'div', 'section', 'p', 'br',
 	'strong', 'b', 'i', 'em', 'table', 'tbody', 'tr', 'td', 'select', 'option', 'label', 'center'
@@ -10,11 +12,6 @@ const ALLOWED_ATTRS = [
 	'action', 'method', 'target', 'name', 'value', 'type', 'src', 'alt', 'class', 'style',
 	'id', 'href', 'rel', 'width', 'height', 'border', 'checked', 'selected', 'placeholder', 'for', 'title'
 ];
-
-const isSafeURL = url => {
-	const value = (url || '').trim().toLowerCase();
-	return !value.startsWith('javascript:') && !value.startsWith('data:') && !value.startsWith('vbscript:');
-};
 
 export const sanitizeCustomButtonHTML = input => {
 	if (!input) {

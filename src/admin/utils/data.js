@@ -130,6 +130,11 @@ export const dashboardInfo = (info) => {
 
 
 export const changelogs = [
+    {
+    version: '2.1.5 - 10 October 2026',
+    type: 'update',
+    list: ['Fix: Fixed stored XSS in Pricing Table Block.'],
+  },
   {
     version: '2.1.4 - 27 August 2026',
     type: 'update',

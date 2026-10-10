@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import PriceFeatures from '../Common/PriceFeatures';
 import CustomButton from '../Common/CustomButton';
 import { prefix } from '../../../../utils/data';
+import { sanitizeURL, sanitizeRichText } from '../../../../utils/sanitize';
 
 const PricingTable = ({ attributes, id, isBasic, isStandard, isUltimate }) => {
 	const { pricingTables, columns } = attributes;
@@ -37,11 +38,11 @@ const PricingTable = ({ attributes, id, isBasic, isStandard, isUltimate }) => {
 		}, []);
 
 		const priceAmountEl = <span className='priceAmount'>{priceCurrency}{price}</span>;
-		const pricePeriodEl = <span className='pricePeriod' dangerouslySetInnerHTML={{ __html: period }} />;
+		const pricePeriodEl = <span className='pricePeriod' dangerouslySetInnerHTML={{ __html: sanitizeRichText(period) }} />;
 
 		return <div key={index} id={`priceItem-${index}`}>
 			<div className='priceItem' ref={priceTableEl}>
-				<h3 className='priceName' dangerouslySetInnerHTML={{ __html: name }} />
+				<h3 className='priceName' dangerouslySetInnerHTML={{ __html: sanitizeRichText(name) }} />
 
 				{isStandard || isUltimate ? <div className='priceAmountWrap' ref={priceAmountWrapEl}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}
 
@@ -57,7 +58,7 @@ const PricingTable = ({ attributes, id, isBasic, isStandard, isUltimate }) => {
 
 				{useCustomButton && customButtonCode
 					? <CustomButton code={customButtonCode} />
-					: linkLabel && <a className='priceLink' href={link} dangerouslySetInnerHTML={{ __html: linkLabel }} />}
+					: linkLabel && <a className='priceLink' href={sanitizeURL(link)} dangerouslySetInnerHTML={{ __html: sanitizeRichText(linkLabel) }} />}
 			</div>
 		</div>;
 	}

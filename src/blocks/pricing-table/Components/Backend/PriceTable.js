@@ -4,6 +4,7 @@ import { RichText } from '@wordpress/block-editor';
 
 import PriceFeatures from '../Common/PriceFeatures';
 import CustomButton from '../Common/CustomButton';
+import { sanitizeURL } from '../../../../utils/sanitize';
 
 const PriceTable = ({ priceTable, index, className, activeIndex, setActiveIndex, updatePriceTable }) => {
     const { name, price, priceCurrency, period, link, linkLabel, features, useCustomButton, customButtonCode } = priceTable;
@@ -44,7 +45,7 @@ const PriceTable = ({ priceTable, index, className, activeIndex, setActiveIndex,
 
             {useCustomButton && customButtonCode
                 ? <CustomButton code={customButtonCode} isBackend={true} />
-                : linkLabel && <RichText className='priceLink' tagName='a' value={linkLabel} href={link} onChange={val => updatePriceTable('linkLabel', val)} placeholder={__('Link Label', 'b-pricing-table')} inlineToolbar />}
+                : linkLabel && <RichText className='priceLink' tagName='a' value={linkLabel} href={sanitizeURL(link)} onChange={val => updatePriceTable('linkLabel', val)} placeholder={__('Link Label', 'b-pricing-table')} inlineToolbar />}
         </div>
 
     </div>;

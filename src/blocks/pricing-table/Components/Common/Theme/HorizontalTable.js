@@ -3,6 +3,7 @@ import { disabledIcon, enabledIcon } from '../../../../../utils/icons';
 import { useState } from 'react';
 import ToggleButton from './ToggleButton';
 import CustomButton from '../CustomButton';
+import { sanitizeURL } from '../../../../../utils/sanitize';
 
 const HorizontalTable = ({ attributes, setAttributes, isBackend = false, device, premiumProps, RichTextEl }) => {
   const { pricingTables = [], featuresColumn = {}, themeStyle, cycles } = attributes;
@@ -189,7 +190,7 @@ const HorizontalTable = ({ attributes, setAttributes, isBackend = false, device,
                     <CustomButton code={singleData?.customButtonCode} isBackend={isBackend} />
                   ) : (
                   <a
-                    href={singleData?.link || '#'}
+                    href={sanitizeURL(singleData?.link || '#')}
                     className="link-a"
                     target={singleData?.isLinkNewTab ? '_blank' : '_self'}
                     rel={singleData?.isLinkNewTab ? 'noopener noreferrer' : undefined}

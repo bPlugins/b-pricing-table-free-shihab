@@ -2,6 +2,7 @@ import { updateData } from '../../../../../../../bpl-tools/utils/functions';
 import { disabledIcon, enabledIcon } from '../../../../../utils/icons';
 import ToggleButton from './ToggleButton';
 import CustomButton from '../CustomButton';
+import { sanitizeURL } from '../../../../../utils/sanitize';
 import { useState } from 'react';
 
 const MinimalTable = ({ attributes, setAttributes, premiumProps, isBackend = false, RichTextEl }) => {
@@ -153,7 +154,7 @@ const MinimalTable = ({ attributes, setAttributes, premiumProps, isBackend = fal
                       <CustomButton code={data?.customButtonCode} isBackend={isBackend} />
                     ) : (
                     <a
-                      href={data?.link || '#'}
+                      href={sanitizeURL(data?.link || '#')}
                       className="link"
                       target={data.isLinkNewTab ? '_blank' : '_self'}
                       rel={data?.isLinkNewTab ? 'noopener noreferrer' : undefined}

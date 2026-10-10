@@ -3,6 +3,7 @@ import { updateData } from '../../../../../../../bpl-tools/utils/functions';
 import { disabledIcon, enabledIcon } from '../../../../../utils/icons';
 import ToggleButton from './ToggleButton';
 import CustomButton from '../CustomButton';
+import { sanitizeURL } from '../../../../../utils/sanitize';
 
 const SwitchablePricingTable = ({ attributes, setAttributes, premiumProps,isBackend = false, RichTextEl }) => {
   const { pricingTables = [], themeStyle, options, cycles } = attributes;
@@ -139,7 +140,7 @@ const SwitchablePricingTable = ({ attributes, setAttributes, premiumProps,isBack
                       ) : (
                       <a
                         className="link-a"
-                        href={plan?.link || '#'}
+                        href={sanitizeURL(plan?.link || '#')}
                         target={plan?.isLinkNewTab ? '_blank' : '_self'}
                         rel={plan?.isLinkNewTab ? 'noopener noreferrer' : undefined}
                         onClick={isBackend && (e => e.preventDefault())}
