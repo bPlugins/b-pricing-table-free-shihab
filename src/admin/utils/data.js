@@ -131,6 +131,11 @@ export const dashboardInfo = (info) => {
 
 export const changelogs = [
     {
+    version: '2.1.6 - 18 November 2026',
+    type: 'update',
+    list: ['New: Added Black Friday promotional banner and upgrade link.'],
+  },
+  {
     version: '2.1.5 - 10 October 2026',
     type: 'update',
     list: ['Fix: Fixed stored XSS in Pricing Table Block.'],
