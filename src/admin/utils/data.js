@@ -1,3 +1,5 @@
+import { __, sprintf } from '@wordpress/i18n';
+
 import blocks from "./blocks";
 import { gsIcons } from "../Components/GettingStartedTabs";
 import { ReactComponent as BannerArt } from "../assets/banner.svg";
@@ -127,9 +129,61 @@ export const dashboardInfo = (info) => {
   };
 };
 
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BPTB\Admin\Deal).
+export const dealPageInfo = (info) => {
+  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+  const { media, freemius } = dashboardInfo({ version });
+  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
 
+  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+  return {
+    name: 'Pricing Table',
+    version,
+    media,
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __('Black Friday · Cyber Monday', 'b-pricing-table'),
+      licenses: [1, 3, null],
+      featured: 'unlimited',
+      cycles: ['lifetime'],
+      hero: {
+        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock 5 Pro pricing table layouts, device-based responsive controls and custom CTA button designs.', 'b-pricing-table')
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: 'lifetime',
+        items: [
+          { title: __('5 Pro Pricing Table Layouts', 'b-pricing-table'), description: __('Extra professionally designed table styles', 'b-pricing-table') },
+          { title: __('Device-Based Responsive Controls', 'b-pricing-table'), description: __('Separate settings for desktop, tablet and mobile', 'b-pricing-table') },
+          { title: __('Advanced Styling & Layout Options', 'b-pricing-table'), description: __('Backgrounds, borders, shadows and padding', 'b-pricing-table') },
+          { title: __('Advanced Typography Controls', 'b-pricing-table'), description: __('Fonts for titles, descriptions and features', 'b-pricing-table') },
+          { title: __('Custom CTA Button Designs', 'b-pricing-table'), description: __('Icons, sizes, colours and hover effects', 'b-pricing-table') },
+          { title: __('Flexible Columns & Spacing', 'b-pricing-table'), description: __('Control columns, gaps and container width', 'b-pricing-table') }
+        ]
+      },
+      pricingUrl: `https://bplugins.com/products/b-pricing-table/pricing/?${utm}`,
+      supportUrl: 'https://bplugins.com/support/',
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __('Sale ends %s. Prices are in USD.', 'b-pricing-table'),
+        endDate
+      )
+    }
+  };
+};
 
 export const changelogs = [
+    {
+    version: '2.1.7 - 02 December 2026',
+    type: 'new',
+    list: ['New: Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.'],
+  },
     {
     version: '2.1.6 - 18 November 2026',
     type: 'update',
