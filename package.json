@@ -10,7 +10,7 @@
     "format": "wp-scripts format",
     "start": "wp-scripts start --webpack-copy-php",
     "build": "wp-scripts build --webpack-copy-php",
-    "i18n-pot": "wp i18n make-pot . languages/b-pricing-table.pot --domain=b-pricing-table --exclude=src,node_modules,tools,bptb-pipeline,.claude,.github",
+    "i18n-pot": "wp i18n make-pot . languages/b-pricing-table.pot --domain=b-pricing-table --exclude=src,node_modules,tools,.claude,.github",
     "i18n": "npm run i18n-pot",
     "plugin-zip": "wp-scripts plugin-zip",
     "deploy": "gulp deploy",
@@ -19,8 +19,8 @@
   "author": "Wasek Bellah",
   "license": "GPL-3.0-or-later",
   "dependencies": {
-    "immer": "^10.1.1",
-    "react-router-dom": "^7.8.1"
+    "immer": "^11.2.26",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@wordpress/scripts": "^27.9.0",

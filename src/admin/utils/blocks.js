@@ -8,7 +8,7 @@ const allDemos = "https://bblockswp.com/demo/pricing-table/";
  * The Pricing Table blocks, shown on the dashboard Blocks page.
  *
  * `bptb/pricing-table` is the free block. Blocks with `isPremium` come with the Pro version and
- * get a "Pro" label. The list is information only: blocks are not switched on or off here.
+ * are listed in a group of their own. The list is information only: blocks are not switched on or off here.
  */
 export default [
   {

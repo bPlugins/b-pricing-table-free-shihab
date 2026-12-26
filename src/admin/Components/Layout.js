@@ -1,7 +1,8 @@
 import { __ } from "@wordpress/i18n";
 import { Outlet, Link, useLocation } from "react-router-dom";
 
-import Header from "../../../../bpl-tools/Admin/Header/Free";
+import Header from "../../../../bpl-tools/Admin/Header/Base";
+import Button from "../../../../bpl-tools/Components/Button/Button";
 
 const navigation = [
   { name: __("Welcome", "b-pricing-table"), href: "/welcome" },
@@ -17,7 +18,7 @@ const Layout = (props) => {
 
   return (
     <div className="bPlDashboard bPlDashboardV4">
-      <Header {...props}>
+      <Header {...props} buttons={<Button className="upgrade" href="#pricing">{__("Upgrade Pro", "b-pricing-table")}</Button>}>
         <nav className="bPlDashboardNav">
           {navigation
              // Hide link for premium users

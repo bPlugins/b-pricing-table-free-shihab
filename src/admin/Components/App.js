@@ -11,7 +11,7 @@ import Demos from "../../../../bpl-tools/Admin/Demos";
 import PricingBase from "../../../../bpl-tools/Admin/Pricing/Base";
 import FeatureCompareBase from "../../../../bpl-tools/Admin/FeatureCompare/Base";
 
-import product from "../utils/product-19836.json";
+import product from "../utils/product";
 import { demoInfo, pricingInfo } from "../utils/data";
 import BlocksList from "./BlocksList";
 import Layout from "./Layout";

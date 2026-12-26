@@ -1,5 +1,5 @@
 // Renders user-provided button HTML (e.g. a PayPal hosted "Buy Now" form) in place of the default button.
-// Scripts, iframes and event handlers are always stripped before rendering.
+// Scripts, iframes, event handlers and forms that do not send to PayPal are always stripped before rendering.
 
 import { isSafeURL } from '../../../../utils/sanitize';
 
@@ -13,6 +13,23 @@ const ALLOWED_ATTRS = [
 	'id', 'href', 'rel', 'width', 'height', 'border', 'checked', 'selected', 'placeholder', 'for', 'title'
 ];
 
+// A form gives its fields as properties: with <input name="attributes"> inside, form.attributes is that field and
+// not the attributes. So everything is read and changed through the prototype, which saved HTML cannot replace.
+const { getAttribute, removeAttribute, remove } = Element.prototype;
+const getTagName = Object.getOwnPropertyDescriptor(Element.prototype, 'tagName').get;
+const getAttributes = Object.getOwnPropertyDescriptor(Element.prototype, 'attributes').get;
+
+// A form may only send to PayPal. Any other address could collect what visitors type.
+const isPayPalURL = url => {
+	try {
+		const { protocol, hostname } = new URL(url, window.location.href);
+
+		return ['http:', 'https:'].includes(protocol) && /(^|\.)paypal\.com$/.test(hostname);
+	} catch {
+		return false;
+	}
+};
+
 export const sanitizeCustomButtonHTML = input => {
 	if (!input) {
 		return '';
@@ -21,22 +38,26 @@ export const sanitizeCustomButtonHTML = input => {
 	const doc = new DOMParser().parseFromString(input, 'text/html');
 
 	doc.body.querySelectorAll('*').forEach(node => {
+		const tagName = getTagName.call(node).toLowerCase();
+
 		// Payment buttons never ask for a password, fake login forms do.
-		if (!ALLOWED_TAGS.includes(node.tagName.toLowerCase()) || 'password' === node.type) {
-			node.remove();
+		if (!ALLOWED_TAGS.includes(tagName)
+			|| ('input' === tagName && 'password' === node.type)
+			|| ('form' === tagName && !isPayPalURL(getAttribute.call(node, 'action') || ''))) {
+			remove.call(node);
 			return;
 		}
 
-		[...node.attributes].forEach(attr => {
+		[...getAttributes.call(node)].forEach(attr => {
 			const name = attr.name.toLowerCase();
 
 			if (!ALLOWED_ATTRS.includes(name) || name.startsWith('on')) {
-				node.removeAttribute(attr.name);
+				removeAttribute.call(node, attr.name);
 				return;
 			}
 
 			if (['href', 'src', 'action'].includes(name) && !isSafeURL(attr.value)) {
-				node.removeAttribute(attr.name);
+				removeAttribute.call(node, attr.name);
 			}
 		});
 	});

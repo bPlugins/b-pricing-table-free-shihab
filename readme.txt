@@ -116,8 +116,8 @@ To build:
 Bundled libraries and fonts:
 
 * bpl-tools 3.1.2, GPL-2.0-or-later
-* Immer 10.1.1, MIT: https://github.com/immerjs/immer
-* React Router 7.8.1, MIT: https://github.com/remix-run/react-router
+* Immer 11.2.26, MIT: https://github.com/immerjs/immer
+* React Router 7.18.8, MIT: https://github.com/remix-run/react-router
 * Lato and Roboto (dashboard only), SIL Open Font License 1.1, licence texts in `build/fonts`
 
 == Installation ==
@@ -198,10 +198,13 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 2.1.8 =
 * Security: Safer shortcode, color and spacing values, and block output.
+* Security: The shortcode shows ShortCode posts only. The ID of a page or post no longer works.
+* Security: Forms in custom button code are shown only when they send to PayPal.
 * Privacy: Google Fonts, demo frames and product data are no longer loaded from other servers.
 * Update: Removed the Freemius opt-in, the sale page, the promotional banner and the Our Plugins page.
 * Update: Tables saved with a Pro design are no longer blurred. They show in the Standard layout with their own price and can be edited. The Pro design is kept and returns when Pricing Table Pro is active.
 * Update: The dashboard Blocks page is now a simple list. The on/off switches, which did not work, are gone.
+* Update: Immer 11.2.26 and React Router 7.18.8.
 * Fix: "Add New Price" selects the new card, and its button no longer links to our website.
 * Fix: The dashboard Welcome page opens on WordPress 6.5.
 * Fix: The block works on the Widgets screen.

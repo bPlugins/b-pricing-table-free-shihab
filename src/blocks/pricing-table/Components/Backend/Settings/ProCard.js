@@ -24,7 +24,7 @@ const ProCard = ({ title, text }) => {
       <p>{text}</p>
 
       <Button variant="primary" href={PRICING_PAGE} target="_blank" rel="noopener noreferrer">
-        {__('Get Pro', 'b-pricing-table')}
+        {__('Upgrade to Pro', 'b-pricing-table')}
       </Button>
     </div>
   );

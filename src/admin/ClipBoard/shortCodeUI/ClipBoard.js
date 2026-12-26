@@ -66,18 +66,18 @@ const ClipBoard = ({ shortCode }) => {
     }
   };
   return (
-    <div className="chartBlockFrontShortCode">
-      <div className="chartBlockFrontShortCodeInner">
-        <div className="chartBlockFrontShortCodeInputWrapper">
-          <span ref={tooltip} className="chartBlockFrontShortCodeTooltip">
+    <div className="bptbFrontShortCode">
+      <div className="bptbFrontShortCodeInner">
+        <div className="bptbFrontShortCodeInputWrapper">
+          <span ref={tooltip} className="bptbFrontShortCodeTooltip">
             {__('Copy To Clipboard', 'b-pricing-table')}
           </span>
 
-          <div className="chartBlockFrontShortCodeInput">
+          <div className="bptbFrontShortCodeInput">
             <input readOnly value={shortCode} onClick={handleCopy} />
           </div>
 
-          <div className="chartBlockFrontShortCodeCopyBtn" onClick={handleCopy}>
+          <div className="bptbFrontShortCodeCopyBtn" onClick={handleCopy}>
             {copied ? (
               '✓'
             ) : (
@@ -88,7 +88,7 @@ const ClipBoard = ({ shortCode }) => {
             )}
           </div>
         </div>
-        <div className="chartBlockFrontShortCodeHeader">
+        <div className="bptbFrontShortCodeHeader">
           <span>{__('Copy the shortcode and use it anywhere.', 'b-pricing-table')}</span>
         </div>
       </div>

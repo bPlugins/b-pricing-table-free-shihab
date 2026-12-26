@@ -36,9 +36,29 @@ module.exports = {
 				}
 				// Dashboard fonts are bundled, so drop any Google Fonts @import. See tools/strip-google-fonts-loader.js.
 				const use = [...rule.use];
-				use.splice(use.length - 1, 0, path.resolve(__dirname, 'tools/strip-google-fonts-loader.js'));
+				// Helper classes such as .mt20 only inside bPlugins components. See tools/scope-utility-classes-loader.js.
+				use.splice(
+					use.length - 1,
+					0,
+					path.resolve(__dirname, 'tools/strip-google-fonts-loader.js'),
+					path.resolve(__dirname, 'tools/scope-utility-classes-loader.js')
+				);
 				return { ...rule, use };
 			}),
+			// Neutral class names in the Feature Comparison table. See tools/rename-pro-classes-loader.js.
+			{
+				test: /\.(js|scss)$/,
+				include: path.resolve(__dirname, '../bpl-tools/Admin/FeatureCompare'),
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'tools/rename-pro-classes-loader.js')]
+			},
+			// Translatable device names in the editor. See tools/translate-device-labels-loader.js.
+			{
+				test: /\.js$/,
+				include: path.resolve(__dirname, '../bpl-tools/Components/Device'),
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'tools/translate-device-labels-loader.js')]
+			},
 			// Adds the plugin's text domain to bpl-tools strings. See tools/add-text-domain-loader.js.
 			{
 				test: /\.js$/,

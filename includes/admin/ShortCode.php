@@ -55,9 +55,9 @@ class BPTB_Free_Shortcode {
 			return '';
 		}
 
-		// ShortCode posts, and posts of public types (pages, posts) as before.
-		if ( $this->post_type !== $post->post_type && !is_post_type_viewable( $post->post_type ) ) {
-			return '';
+		// Only ShortCode posts. Up to 2.1.7 the ID of a page or post worked too.
+		if ( $this->post_type !== $post->post_type ) {
+			return $this->wrongIdNotice( $post );
 		}
 
 		if ( post_password_required( $post ) ) {
@@ -85,6 +85,15 @@ class BPTB_Free_Shortcode {
 			default:
 				return '';
 		}
+	}
+
+	// Tells people who can edit the other post why its table is not shown. Visitors see nothing.
+	function wrongIdNotice( $post ){
+		if ( !current_user_can( 'edit_post', $post->ID ) || !$this->findPricingBlock( parse_blocks( $post->post_content ) ) ) {
+			return '';
+		}
+
+		return '<p><strong>' . esc_html__( 'Pricing Table: this shortcode has the ID of a page or post. Create a ShortCode under Pricing Table > ShortCodes and use its ID. Only editors see this message.', 'b-pricing-table' ) . '</strong></p>';
 	}
 
 	function displayContent( $post ){
@@ -153,7 +162,7 @@ class BPTB_Free_Shortcode {
 	function manageBPTBPostsCustomColumns( $column_name, $post_ID ) {
 		if ( $column_name == 'shortcode' ) {
 			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_ID ) . '">
-				<input value="[bptb id=' . esc_attr( $post_ID ) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
+				<input value="[bptb id=' . esc_attr( $post_ID ) . ']" onclick="bptbCopyShortcode(\'' . esc_attr( $post_ID ) . '\')">
 				<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'b-pricing-table' ) . '</span>
 			</div>';
 		}

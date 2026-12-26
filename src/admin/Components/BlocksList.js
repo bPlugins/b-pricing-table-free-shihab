@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 
 import { closeIcon, demoIcon, docsIcon, searchIcon } from '../../../../bpl-tools/utils/icons';
 
@@ -11,7 +11,7 @@ const isPublished = block => 'published' === block.status || !block.status;
 
 // One block: icon, name and links. There is nothing to switch on or off.
 const BlockRow = ({ block, isLinks = true }) => {
-	const { title, icon, demo, docs, isPremium } = block;
+	const { title, icon, demo, docs } = block;
 
 	return <div className='block'>
 		<div className='icon'>{icon}</div>
@@ -27,9 +27,37 @@ const BlockRow = ({ block, isLinks = true }) => {
 		{isLinks && docs && <a className='actionBtn' href={docs} target='_blank' rel='noopener noreferrer' aria-label={__('Documentation', 'b-pricing-table')}>
 			{docsIcon}
 		</a>}
-
-		{isPremium && <p className='blockBadge bptbProBadge'>{__('Pro', 'b-pricing-table')}</p>}
 	</div>;
+};
+
+// The blocks in two groups: those of this plugin, and those that come with the separate Pro plugin.
+const BlockGroups = ({ allBlocks, blocks, isLinks }) => {
+	const proTotal = allBlocks.filter(block => isPublished(block) && block.isPremium).length;
+
+	const groups = [
+		{ key: 'free', title: __('In this plugin', 'b-pricing-table'), items: blocks.filter(block => !block.isPremium) },
+		{
+			key: 'pro',
+			title: sprintf(
+				// translators: %d: number of blocks
+				__('%d more blocks in Pricing Table Pro', 'b-pricing-table'),
+				proTotal
+			),
+			items: blocks.filter(block => block.isPremium)
+		}
+	];
+
+	return groups.filter(({ items }) => items.length).map(({ key, title, items }) => <section key={key} className='bptbBlocksGroup'>
+		<div className='groupHeader'>
+			<h4>{title}</h4>
+
+			{'pro' === key && <a href='#/pricing'>{__('View pricing', 'b-pricing-table')}</a>}
+		</div>
+
+		<div className='dashboardBlocks'>
+			{items.map(block => <BlockRow key={block.name} block={block} isLinks={isLinks} />)}
+		</div>
+	</section>);
 };
 
 // Blocks page: every block with a search box.
@@ -50,24 +78,17 @@ const BlocksList = ({ allBlocks = [] }) => {
 
 				{searchTerm && <span onClick={() => setSearchTerm('')}>{closeIcon}</span>}
 			</div>
-
-			<p className='bptbBlocksNote'>
-				{__('Blocks marked Pro come with the Pro version.', 'b-pricing-table')}{' '}
-				<a href='#/pricing'>{__('View pricing', 'b-pricing-table')}</a>
-			</p>
 		</div>
 
 		{blocks.length
 			? <div className='blocksContent'>
-				<div className='dashboardBlocks'>
-					{blocks.map(block => <BlockRow key={block.name} block={block} />)}
-				</div>
+				<BlockGroups allBlocks={allBlocks} blocks={blocks} isLinks={true} />
 			</div>
 			: <h3 className='noBlocksFound'>{__('No blocks found matching your search...', 'b-pricing-table')}</h3>}
 	</div>;
 };
 
-// Welcome page card: the first nine blocks and a link to the full list.
+// Welcome page card: the first ten blocks and a link to the full list.
 export const BlocksCard = ({ allBlocks = [] }) => <div className='bPlDashboardBlocksCard bPlDashboardCard'>
 	<div className='blocksCardHeader'>
 		<h3>{__('Blocks', 'b-pricing-table')}</h3>
@@ -75,9 +96,7 @@ export const BlocksCard = ({ allBlocks = [] }) => <div className='bPlDashboardBl
 		<a href='#/blocks'>{__('View All', 'b-pricing-table')}</a>
 	</div>
 
-	<div className='dashboardBlocks'>
-		{allBlocks.filter(isPublished).slice(0, 9).map(block => <BlockRow key={block.name} block={block} isLinks={false} />)}
-	</div>
+	<BlockGroups allBlocks={allBlocks} blocks={allBlocks.filter(isPublished).slice(0, 10)} isLinks={false} />
 </div>;
 
 export default BlocksList;
