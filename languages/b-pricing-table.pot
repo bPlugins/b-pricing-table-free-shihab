@@ -1,15 +1,15 @@
 # Copyright (C) 2026 bPlugins
-# This file is distributed under the GPLv3.
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Pricing Table - Block 2.1.7\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pricing-table-free\n"
+"Project-Id-Version: Pricing Table - Block 2.1.8\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-pricing-table\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T03:19:08+00:00\n"
+"POT-Creation-Date: 2026-12-26T05:47:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: b-pricing-table\n"
@@ -34,212 +34,1318 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: includes/admin/AdminMenu.php:37
+#: includes/admin/AdminMenu.php:15
 msgid "Pricing Table - bPlugins"
 msgstr ""
 
-#: includes/admin/AdminMenu.php:38
-#: includes/class-bptb-promo-banner.php:394
-#: includes/class-bptb-promo-banner.php:398
+#: includes/admin/AdminMenu.php:16
+#: build/admin/dashboard.js:1
+#: build/blocks/pricing-table/index.js:1
 msgid "Pricing Table"
 msgstr ""
 
-#: includes/admin/AdminMenu.php:48
+#: includes/admin/AdminMenu.php:26
 msgid "Help - bPlugins"
 msgstr ""
 
-#: includes/admin/AdminMenu.php:49
+#: includes/admin/AdminMenu.php:27
 msgid "Help And Demo"
 msgstr ""
 
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:92
-#, php-format
-msgid "up to %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:94
-#, php-format
-msgid "%d%%"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:121
-#, php-format
-msgid "UP TO %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:123
-#, php-format
-msgid "%d%% OFF"
-msgstr ""
-
-#: includes/admin/Deal.php:127
-msgid "Black Friday Deal"
-msgstr ""
-
-#: includes/admin/Deal.php:128
-msgid "Black Friday"
-msgstr ""
-
-#: includes/admin/ShortCode.php:21
+#: includes/admin/ShortCode.php:22
 msgid "ShortCodes"
 msgstr ""
 
-#: includes/admin/ShortCode.php:22
+#: includes/admin/ShortCode.php:23
+#: includes/admin/ShortCode.php:147
+#: build/admin/dashboard.js:1
 msgid "ShortCode"
 msgstr ""
 
-#: includes/admin/ShortCode.php:23
+#: includes/admin/ShortCode.php:24
 msgid "Add New "
 msgstr ""
 
-#: includes/admin/ShortCode.php:24
+#: includes/admin/ShortCode.php:25
 msgid "Add New ShortCode"
 msgstr ""
 
-#: includes/admin/ShortCode.php:25
+#: includes/admin/ShortCode.php:26
 msgid "Edit ShortCode"
 msgstr ""
 
-#: includes/admin/ShortCode.php:26
+#: includes/admin/ShortCode.php:27
 msgid "New ShortCode"
 msgstr ""
 
-#: includes/admin/ShortCode.php:27
+#: includes/admin/ShortCode.php:28
 msgid "View ShortCode"
 msgstr ""
 
-#: includes/admin/ShortCode.php:28
+#: includes/admin/ShortCode.php:29
 msgid "Search ShortCodes"
 msgstr ""
 
-#: includes/admin/ShortCode.php:29
+#: includes/admin/ShortCode.php:30
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
 msgstr ""
 
-#: includes/admin/ShortCode.php:101
+#: includes/admin/ShortCode.php:148
+msgid "Date"
+msgstr ""
+
+#: includes/admin/ShortCode.php:157
 #: build/admin-post.js:1
+#: build/blocks/pricing-table/index.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/class-bptb-promo-banner.php:416
-#, php-format
-msgid "Pricing Table Biggest Black Friday Sale Is Live – Save %s!"
-msgstr ""
-
-#: includes/class-bptb-promo-banner.php:428
-msgid "Create beautiful, responsive pricing tables with multiple layouts, feature comparisons, and toggle options! Showcase your plans professionally with customizable styles, advanced controls, and powerful pricing features."
-msgstr ""
-
-#: includes/class-bptb-promo-banner.php:440
-msgid "Advanced Pricing Layouts"
-msgstr ""
-
-#: includes/class-bptb-promo-banner.php:445
-msgid "Customizable Table Styles"
-msgstr ""
-
-#: includes/class-bptb-promo-banner.php:450
-msgid "Feature Comparison Tables"
-msgstr ""
-
-#: includes/class-bptb-promo-banner.php:454
-msgid "Toggle & Slider Pricing"
-msgstr ""
-
-#: includes/class-bptb-promo-banner.php:459
-msgid "Priority Support"
-msgstr ""
-
-#: includes/class-bptb-promo-banner.php:472
-msgid "Unlock PRO Features →"
-msgstr ""
-
-#: includes/class-bptb-promo-banner.php:482
-msgid "Dismiss"
-msgstr ""
-
-#: includes/class-bptb-promo-banner.php:483
-msgid "Dismiss banner"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: index.php:107
-#, php-format
-msgid "Get Pro Now and Save %s in this BFCM!"
-msgstr ""
-
-#: index.php:118
+#: index.php:73
+#: build/admin/dashboard.js:1
 msgid "Upgrade to Pro"
 msgstr ""
 
 #: build/admin-post.js:1
+#: build/blocks/pricing-table/index.js:1
 msgid "Copied Successfully!"
 msgstr ""
 
-#: build/admin/dashboard.js:2
-msgid "Black Friday · Cyber Monday"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock 5 Pro pricing table layouts, device-based responsive controls and custom CTA button designs."
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "5 Pro Pricing Table Layouts"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Extra professionally designed table styles"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Device-Based Responsive Controls"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Separate settings for desktop, tablet and mobile"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Advanced Styling & Layout Options"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Backgrounds, borders, shadows and padding"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Advanced Typography Controls"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Fonts for titles, descriptions and features"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Custom CTA Button Designs"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Icons, sizes, colours and hover effects"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Flexible Columns & Spacing"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Control columns, gaps and container width"
-msgstr ""
-
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 #, js-format
-msgid "Sale ends %s. Prices are in USD."
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+msgid "Live Demos"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "See the %s in action"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Search demos…"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Clear search"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "All"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "No demos found"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Open demo"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Monthly"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Yearly"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Lifetime"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Save %d%%"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pricing"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Same on every plan"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "14 days money back"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Risk-free purchase"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Lifetime updates"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Plugins updates"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "On every plan"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Priority support"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Get help when you need it"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Secure checkout"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "What happens after my license expires?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "/mo"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "/yr"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Single Site"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+msgid "Unlimited Sites"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "For solo creators"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "For freelancers"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Most Popular"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "≈ $%s per site"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Use on every site you build."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Billed yearly · $%s/mo"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Billed monthly, cancel anytime."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "No plans available right now."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Frequently asked questions"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "one-time"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Compare"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Want the Pro features?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "See what Pro adds to the free plugin."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "forever"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "You Already Have It"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Get Pro →"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Filter features…"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Clear filter"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Feature"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Free"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/blocks/pricing-table/index.js:1
+msgid "Pro"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "No features match your search."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pro only"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Included"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Not included"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pricing Comparison Table"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Price List"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pricing Slider"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Coupon Box"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "SaaS Pricing"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Web Hosting Pricing"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Gym & Fitness Membership"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Online Course Pricing"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Agency Pricing"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Salon & Spa Pricing"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Yoga & Wellness Pricing"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Restaurant & Catering Pricing"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Photography Packages"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Coworking Space Plans"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pick how you'd like to embed your output — the steps below adapt to your editor."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Open Documentation →"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Create and display professional, responsive pricing tables in WordPress with three layouts, feature lists, and color, spacing and shadow controls — right inside the block editor."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Create beautiful, responsive pricing tables in minutes — no code required."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Styles"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Basic"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Standard"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Ultimate"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Create a Pricing Table"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Go to <code>Pricing Table &rarr; Add New</code>, build your table with the Pricing Table block, and publish."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Add New Pricing Table"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "From the ShortCodes list, copy the <code>[bptb id=\"…\"]</code> shortcode for your table."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "View All Tables"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Paste It Anywhere"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Drop the shortcode into any post, page, widget area, or theme template to render your pricing table."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Open the Block Editor"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Edit any post or page where you want your pricing table to appear."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Insert the Block"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Click <strong>+</strong> (Add block), search for <code>Pricing Table</code>, and insert it."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Configure Inline"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pick a style and tune options from the sidebar — every change previews live."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Elementor"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Create a Pricing Table first"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Build the table as a ShortCode entry — it carries the design across editors."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Open the Elementor Editor"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Edit any page in Elementor where you want the pricing table."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Use the ShortCode Widget"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Drop Elementor's ShortCode widget into a section and paste <code>[bptb id=\"X\"]</code> — your table renders instantly."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Theme / PHP"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Build the Table"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Create the ShortCode entry as usual, then copy its ID."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Manage Tables"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Drop into a Template File"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "In any theme template, call <code>echo do_shortcode('[bptb id=\"123\"]');</code> where you want the table."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Style if Needed"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Wrap the call in your own container to control width, spacing, or background per template."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "5 more table designs: Horizontal, Minimal, Dark, Switchable and Dark Minimalist."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "14 industry pricing blocks, such as Hosting, Gym, Restaurant and SaaS."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Typography controls for titles, prices, descriptions and features."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Custom backgrounds, borders and corner radius."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Font sizes and spacing per device in the Pro designs."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Custom button code, for example a PayPal Buy Now button."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Highlighted \"Popular\" plan."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Create Pricing Table"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Demo"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Documentation"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Blocks"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "View All"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "All Blocks"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Search..."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Blocks marked Pro come with the Pro version."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "View pricing"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "No blocks found matching your search..."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Our Plugins"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Upgrade Pro"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Welcome"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Demos"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Upgrade to %s Pro"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "View Pricing Plan"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Get Started"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Layouts"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Build faster in WordPress with %s — no code required."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "this plugin"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Request A Feature"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Have an idea that would make %s even better? Let us know — we love hearing from you."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Submit Request →"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Loving %s? ⭐"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "We're a small team pouring our heart into this plugin — your honest review keeps us going and helps other WordPress creators discover it. It only takes 30 seconds, and it means the world to us. 🙏"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Leave a Review"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Plugin active"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Welcome to %s"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "View Demos"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "General"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Style"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Normal"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Hover"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Solid"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Dashed"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Dotted"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Double"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Groove"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Inset"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Outset"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Ridge"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "All Sides"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Top"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Right"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Bottom"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Top Right"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Top Bottom"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Top Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Top Right Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Right Bottom"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Right Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Bottom Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Rose Pink"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Sky Blue"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Emerald Green"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Lavender Red"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Violet Purple"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Gradient"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Auto"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Hidden"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Visible"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Scroll"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "None"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Fade Up"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Fade Down"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Fade Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Fade Right"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Flip Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Flip Right"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Flip Up"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Flip Down"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Zoom In"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Zoom Out"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Zoom Out Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Button Group"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+#, js-format
+msgid "Button %d"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Palette"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Custom"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Global Colors"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Customize"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Theme Colors"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Reset"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Color:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Get Pro"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Add or Remove Prices"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+#, js-format
+msgid "Price No %d:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Plan Name:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Price:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Currency:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Period:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "The Basic layout does not show the period."
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Features:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Remove the feature"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Add New Feature"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Button Label: "
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Link:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Open link in a new tab"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Duplicate"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Add New Price"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Layout Settings"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Columns:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Column Gap:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Row Gap:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "More Table Designs"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Pro adds 5 more table designs, a billing switch and 14 ready-made pricing blocks."
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Space:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Vertical, Horizontal"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Top, Right, Bottom, Left"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Top Bottom:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Left Right:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Top:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Right:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Bottom:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Left:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Shadow"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Shadow:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Horizontal Offset:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Vertical Offset:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Blur:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Blur cannot be negative value!"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Spreed:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Shadow Inset?"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Add New Shadow"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Padding:"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "More Style Options"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Pro adds typography, background, border and button design controls."
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Period"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Plan Name"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Link Label"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
 #: build/blocks/pricing-table/block.json

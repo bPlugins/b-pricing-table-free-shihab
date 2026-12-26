@@ -21,9 +21,52 @@ const PricingTable = ({ attributes, id, isBasic, isStandard, isUltimate }) => {
 		});
 	}, [pricingTables]);
 
+	// When a card is past the edge of the screen, the table scrolls instead of the whole page. The scroll area
+	// reaches both screen edges, so everything that was visible before stays visible in the same place.
+	useEffect(() => {
+		const section = document.querySelector(`#${id} .${prefix}`)?.parentElement;
+
+		if (!section) {
+			return undefined;
+		}
+
+		const update = () => {
+			section.classList.remove('bptbScroll');
+			section.removeAttribute('style');
+
+			const screen = document.documentElement.clientWidth;
+			const isRTL = 'rtl' === window.getComputedStyle(section).direction;
+			const isOffScreen = [...section.querySelectorAll('.priceItem')].some(card => {
+				const { left, right } = card.getBoundingClientRect();
+				return isRTL ? left < -1 : right > screen + 1;
+			});
+
+			if (!isOffScreen) {
+				return;
+			}
+
+			const { left, right } = section.getBoundingClientRect();
+			const start = Math.max(0, left);
+			const end = Math.max(0, screen - right);
+
+			section.classList.add('bptbScroll');
+			Object.assign(section.style, {
+				marginLeft: `-${start}px`,
+				marginRight: `-${end}px`,
+				paddingLeft: `${start}px`,
+				paddingRight: `${end}px`
+			});
+		};
+
+		update();
+		window.addEventListener('resize', update);
+
+		return () => window.removeEventListener('resize', update);
+	}, []);
+
 	// Single Price Table
 	const PriceTable = ({ priceTable, index }) => {
-		const { name, price, priceCurrency, period, link, linkLabel, features, useCustomButton, customButtonCode } = priceTable;
+		const { name, price, priceCurrency, period, link, linkLabel, isLinkNewTab, features, useCustomButton, customButtonCode } = priceTable;
 		const priceTableEl = useRef(null);
 		const priceAmountWrapEl = useRef(null);
 
@@ -58,7 +101,7 @@ const PricingTable = ({ attributes, id, isBasic, isStandard, isUltimate }) => {
 
 				{useCustomButton && customButtonCode
 					? <CustomButton code={customButtonCode} />
-					: linkLabel && <a className='priceLink' href={sanitizeURL(link)} dangerouslySetInnerHTML={{ __html: sanitizeRichText(linkLabel) }} />}
+					: linkLabel && <a className='priceLink' href={sanitizeURL(link)} {...(isLinkNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})} dangerouslySetInnerHTML={{ __html: sanitizeRichText(linkLabel) }} />}
 			</div>
 		</div>;
 	}

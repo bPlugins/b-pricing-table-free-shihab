@@ -1,28 +1,27 @@
+import { __ } from '@wordpress/i18n';
 import { agencyPricingIcon, couponBoxIcon, coursePricingIcon, coworkingPricingIcon, gymPricingIcon, hostingPricingIcon, photographyPricingIcon, priceListIcon, pricingComparisonIcon, pricingSliderIcon, pricingTableIcon, restaurantPricingIcon, saasPricingIcon, salonPricingIcon, wellnessPricingIcon } from "./icons";
 
 // const docs = "https://bplugins.com/docs/b-pricing-table/";
 const allDemos = "https://bblockswp.com/demo/pricing-table/";
 
 /**
- * Blocks shipped by this plugin, shown on the dashboard Blocks page.
+ * The Pricing Table blocks, shown on the dashboard Blocks page.
  *
- * `bptb/pricing-table` is the free, required base block (always on). `name` MUST
- * match the registered block name so any future enable/disable persistence
- * (bptbDisabledBlocks) lines up with registration in index.php.
+ * `bptb/pricing-table` is the free block. Blocks with `isPremium` come with the Pro version and
+ * get a "Pro" label. The list is information only: blocks are not switched on or off here.
  */
 export default [
   {
     name: 'bptb/pricing-table',
-    title: 'Pricing Table',
+    title: __('Pricing Table', 'b-pricing-table'),
     icon: pricingTableIcon,
     demo: allDemos,
     // docs,
     status: 'published',
-    required: true,
   },
   {
     name: 'bptb/pricing-comparison',
-    title: 'Pricing Comparison Table',
+    title: __('Pricing Comparison Table', 'b-pricing-table'),
     icon: pricingComparisonIcon,
     demo: 'https://bblockswp.com/demo/pricing-comparison-style/',
     // docs,
@@ -31,7 +30,7 @@ export default [
   },
   {
     name: 'bptb/price-list',
-    title: 'Price List',
+    title: __('Price List', 'b-pricing-table'),
     icon: priceListIcon,
     demo: 'https://bblockswp.com/demo/pricing-list-style/',
     // docs,
@@ -40,7 +39,7 @@ export default [
   },
   {
     name: 'bptb/pricing-slider',
-    title: 'Pricing Slider',
+    title: __('Pricing Slider', 'b-pricing-table'),
     icon: pricingSliderIcon,
     demo: 'https://bblockswp.com/demo/pricing-slider-style/',
     // docs,
@@ -49,7 +48,7 @@ export default [
   },
   {
     name: 'bptb/coupon-box',
-    title: 'Coupon Box',
+    title: __('Coupon Box', 'b-pricing-table'),
     icon: couponBoxIcon,
     demo: 'https://bblockswp.com/demo/coupon-box-style/',
     // docs,
@@ -58,7 +57,7 @@ export default [
   },
   {
     name: 'bptb/saas-pricing',
-    title: 'SaaS Pricing',
+    title: __('SaaS Pricing', 'b-pricing-table'),
     icon: saasPricingIcon,
     demo: 'https://bblockswp.com/demo/saas-pricing-style/',
     // docs,
@@ -67,7 +66,7 @@ export default [
   },
   {
     name: 'bptb/hosting-pricing',
-    title: 'Web Hosting Pricing',
+    title: __('Web Hosting Pricing', 'b-pricing-table'),
     icon: hostingPricingIcon,
     demo: 'https://bblockswp.com/demo/web-hosting-style/',
     // docs,
@@ -76,7 +75,7 @@ export default [
   },
   {
     name: 'bptb/gym-pricing',
-    title: 'Gym & Fitness Membership',
+    title: __('Gym & Fitness Membership', 'b-pricing-table'),
     icon: gymPricingIcon,
     demo: 'https://bblockswp.com/demo/gym-fitness-style/',
     // docs,
@@ -85,7 +84,7 @@ export default [
   },
   {
     name: 'bptb/course-pricing',
-    title: 'Online Course Pricing',
+    title: __('Online Course Pricing', 'b-pricing-table'),
     icon: coursePricingIcon,
     demo: 'https://bblockswp.com/demo/online-course-style/',
     // docs,
@@ -94,7 +93,7 @@ export default [
   },
   {
     name: 'bptb/agency-pricing',
-    title: 'Agency Pricing',
+    title: __('Agency Pricing', 'b-pricing-table'),
     icon: agencyPricingIcon,
     demo: 'https://bblockswp.com/demo/agency-style/',
     // docs,
@@ -103,7 +102,7 @@ export default [
   },
   {
     name: 'bptb/salon-pricing',
-    title: 'Salon & Spa Pricing',
+    title: __('Salon & Spa Pricing', 'b-pricing-table'),
     icon: salonPricingIcon,
     demo: 'https://bblockswp.com/demo/salon-spa-style/',
     // docs,
@@ -112,7 +111,7 @@ export default [
   },
   {
     name: 'bptb/wellness-pricing',
-    title: 'Yoga & Wellness Pricing',
+    title: __('Yoga & Wellness Pricing', 'b-pricing-table'),
     icon: wellnessPricingIcon,
     demo: 'https://bblockswp.com/demo/yoga-wellness-style/',
     // docs,
@@ -121,7 +120,7 @@ export default [
   },
   {
     name: 'bptb/restaurant-pricing',
-    title: 'Restaurant & Catering Pricing',
+    title: __('Restaurant & Catering Pricing', 'b-pricing-table'),
     icon: restaurantPricingIcon,
     demo: 'https://bblockswp.com/demo/restaurant-catering-style/',
     // docs,
@@ -130,7 +129,7 @@ export default [
   },
   {
     name: 'bptb/photography-pricing',
-    title: 'Photography Packages',
+    title: __('Photography Packages', 'b-pricing-table'),
     icon: photographyPricingIcon,
     demo: 'https://bblockswp.com/demo/photographer-style/',
     // docs,
@@ -139,7 +138,7 @@ export default [
   },
   {
     name: 'bptb/coworking-pricing',
-    title: 'Coworking Space Plans',
+    title: __('Coworking Space Plans', 'b-pricing-table'),
     icon: coworkingPricingIcon,
     demo: 'https://bblockswp.com/demo/coworking-style/',
     // docs,

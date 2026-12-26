@@ -2,8 +2,10 @@
 
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-class BPTB_Shortcode {
+// Named differently from Pro's BPTB_Shortcode, so Pro can load in the request that activates it.
+class BPTB_Free_Shortcode {
     private $post_type = 'bptb';
+    private $rendering = []; // IDs of the posts being rendered: a post that includes itself renders once.
     public function __construct() {
 			add_action( 'init', [$this, 'onInit'] );
 			add_shortcode( 'bptb', [$this, 'onAddShortcode'] );
@@ -11,7 +13,6 @@ class BPTB_Shortcode {
 			add_action( 'manage_bptb_posts_custom_column', [$this, 'manageBPTBPostsCustomColumns'], 10, 2 );
 			add_action( 'use_block_editor_for_post', [$this, 'useBlockEditorForPost'], 999, 2 );
 		  add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts'] );
-			add_filter( 'allowed_block_types_all', [$this, 'filterAllowedBlockTypes'], 10, 2 );
 	}
 
 	function onInit(){
@@ -46,10 +47,16 @@ class BPTB_Shortcode {
 	}
 
 	function onAddShortcode( $atts ) {
-		$post_id = $atts['id'];
-		$post = get_post( $post_id );
+		$atts = shortcode_atts( [ 'id' => 0 ], $atts, 'bptb' );
+		$post_id = absint( $atts['id'] );
+		$post = $post_id ? get_post( $post_id ) : null;
 
 		if ( !$post ) {
+			return '';
+		}
+
+		// ShortCode posts, and posts of public types (pages, posts) as before.
+		if ( $this->post_type !== $post->post_type && !is_post_type_viewable( $post->post_type ) ) {
 			return '';
 		}
 
@@ -81,15 +88,64 @@ class BPTB_Shortcode {
 	}
 
 	function displayContent( $post ){
-		$blocks = parse_blocks( $post->post_content );
-		return render_block( $blocks[0] );
+		if ( isset( $this->rendering[ $post->ID ] ) ) {
+			return '';
+		}
+
+		$block = $this->getDisplayBlock( $post );
+
+		if ( !$block ) {
+			return '';
+		}
+
+		$this->rendering[ $post->ID ] = true;
+
+		try {
+			return render_block( $block );
+		} finally {
+			unset( $this->rendering[ $post->ID ] );
+		}
+	}
+
+	function getDisplayBlock( $post ){
+		$blocks = array_values( array_filter( parse_blocks( $post->post_content ), function( $block ) {
+			return !empty( $block['blockName'] );
+		} ) );
+
+		// Before 2.1.3 a ShortCode post could hold any block. A first block that wraps the table (Group, Columns,
+		// synced pattern) is shown whole, as in every earlier version.
+		if ( $blocks && $this->post_type === $post->post_type
+			&& ( 'core/block' === $blocks[0]['blockName'] || $this->findPricingBlock( [ $blocks[0] ] ) ) ) {
+			return $blocks[0];
+		}
+
+		return $this->findPricingBlock( $blocks );
+	}
+
+	// The first block of this plugin, also inside other blocks (Group, Columns).
+	function findPricingBlock( $blocks ){
+		foreach ( $blocks as $block ) {
+			if ( 0 === strpos( (string) ( $block['blockName'] ?? '' ), 'bptb/' ) ) {
+				return $block;
+			}
+
+			if ( !empty( $block['innerBlocks'] ) ) {
+				$inner = $this->findPricingBlock( $block['innerBlocks'] );
+
+				if ( $inner ) {
+					return $inner;
+				}
+			}
+		}
+
+		return null;
 	}
 
 	//*shortcode list create this function
 	function manageBPTBPostsColumns( $defaults ) {
 		unset( $defaults['date'] );
-		$defaults['shortcode'] = 'ShortCode';
-		$defaults['date'] = 'Date';
+		$defaults['shortcode'] = __( 'ShortCode', 'b-pricing-table' );
+		$defaults['date'] = __( 'Date', 'b-pricing-table' );
 		return $defaults;
 	}
 
@@ -114,31 +170,14 @@ class BPTB_Shortcode {
 	}
 
   function adminEnqueueScripts( $hook ){
-		if( 'edit.php' === $hook || 'post.php' === $hook ){
-			wp_enqueue_style( 'bptb-admin-post', BPTB_DIR_URL . 'build/admin-post.css', [], BPTB_VERSION );
-			wp_enqueue_script( 'bptb-admin-post', BPTB_DIR_URL . 'build/admin-post.js', [], BPTB_VERSION, true );
-			wp_set_script_translations( 'bptb-admin-post', 'b-pricing-table', BPTB_DIR_PATH . 'languages' );
+		$screen = get_current_screen();
+
+		if( ( 'edit.php' === $hook || 'post.php' === $hook ) && $screen && $this->post_type === $screen->post_type ){
+			wp_enqueue_style( 'bptb-admin-post', BPTB_FREE_DIR_URL . 'build/admin-post.css', [], BPTB_FREE_VERSION );
+			wp_enqueue_script( 'bptb-admin-post', BPTB_FREE_DIR_URL . 'build/admin-post.js', [], BPTB_FREE_VERSION, true );
+			wp_set_script_translations( 'bptb-admin-post', 'b-pricing-table', BPTB_FREE_DIR_PATH . 'languages' );
 	  }
 	}
 
-	function filterAllowedBlockTypes( $allowed_block_types, $block_editor_context ) {
-		if ( ! empty( $block_editor_context->post ) && $block_editor_context->post->post_type === $this->post_type ) {
-			
-			$allowed_blocks = [];
-			$registered_blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
-			
-			foreach ( $registered_blocks as $block_name => $block_type ) {
-				// Allow all blocks starting with 'bptb/' (your 14 blocks)
-				if ( strpos( $block_name, 'bptb/' ) === 0 ) {
-					$allowed_blocks[] = $block_name;
-				}
-			}
-			
-			return $allowed_blocks;
-		}
-
-		return $allowed_block_types;
-	}
-
 }
-new BPTB_Shortcode();
+new BPTB_Free_Shortcode();

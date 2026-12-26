@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { __ } from '@wordpress/i18n';
 
 
 const ShortcodeIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width={16} height={16} fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round'>
@@ -36,8 +37,8 @@ const ThemeIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' wi
 const GettingStartedTabs = ({
     // pages,
     // docsUrl,
-    title = 'Getting Started',
-    subtitle = "Pick how you'd like to embed your output — the steps below adapt to your editor.",
+    title = __('Getting Started', 'b-pricing-table'),
+    subtitle = __("Pick how you'd like to embed your output — the steps below adapt to your editor.", 'b-pricing-table'),
     tabs = []
 }) => {
     const [active, setActive] = useState(0);
@@ -91,11 +92,11 @@ const GettingStartedTabs = ({
 
         <div className='bp3dGsDocs'>
             <div>
-                <h3>Read the Full Documentation</h3>
-                <p>Browse guides, settings reference, and examples for every feature.</p>
+                <h3>{__('Read the Full Documentation', 'b-pricing-table')}</h3>
+                <p>{__('Browse guides, settings reference, and examples for every feature.', 'b-pricing-table')}</p>
             </div>
 
-            <a className='bp3dGsDocsBtn' href={resolvedDocs} target='_blank' rel='noopener noreferrer'>Open Documentation →</a>
+            <a className='bp3dGsDocsBtn' href={resolvedDocs} target='_blank' rel='noopener noreferrer'>{__('Open Documentation →', 'b-pricing-table')}</a>
         </div>
     </div>;
 };

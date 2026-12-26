@@ -1,0 +1,123 @@
+{
+	"id": "19836",
+	"public_key": "pk_b226dd725f9d04a9927e37d9cc77f",
+	"slug": "b-pricing-table",
+	"title": "Pricing Table Block",
+	"money_back_period": 14,
+	"plans": [
+		{
+			"id": "32911",
+			"name": "free",
+			"title": "Free",
+			"description": null,
+			"features": [
+				{
+					"title": "3 Layouts: Basic, Standard and Ultimate",
+					"description": null
+				},
+				{
+					"title": "Unlimited Plans and Features",
+					"description": null
+				},
+				{
+					"title": "Columns per Device, Column and Row Gap",
+					"description": null
+				},
+				{
+					"title": "Card Colors, Padding and Shadow",
+					"description": null
+				},
+				{
+					"title": "Feature List with Icons",
+					"description": null
+				},
+				{
+					"title": "CTA Button Support",
+					"description": null
+				},
+				{
+					"title": "ShortCode to Use Tables Anywhere",
+					"description": null
+				}
+			]
+		},
+		{
+			"id": "32912",
+			"name": "pro",
+			"title": "Pro",
+			"description": null,
+			"pricing": [
+				{
+					"licenses": 1,
+					"lifetime": 29.99
+				},
+				{
+					"licenses": 3,
+					"lifetime": 79.99
+				},
+				{
+					"licenses": null,
+					"lifetime": 199.99
+				}
+			],
+			"features": [
+				{
+					"title": "3 Layouts: Basic, Standard and Ultimate",
+					"description": null
+				},
+				{
+					"title": "Unlimited Plans and Features",
+					"description": null
+				},
+				{
+					"title": "Columns per Device, Column and Row Gap",
+					"description": null
+				},
+				{
+					"title": "Card Colors, Padding and Shadow",
+					"description": null
+				},
+				{
+					"title": "Feature List with Icons",
+					"description": null
+				},
+				{
+					"title": "CTA Button Support",
+					"description": null
+				},
+				{
+					"title": "ShortCode to Use Tables Anywhere",
+					"description": null
+				},
+				{
+					"title": "5 Pro Pricing Table Layouts",
+					"description": null
+				},
+				{
+					"title": "14 Industry Pricing Blocks",
+					"description": null
+				},
+				{
+					"title": "Typography Controls",
+					"description": null
+				},
+				{
+					"title": "Custom Backgrounds, Borders and Radius",
+					"description": null
+				},
+				{
+					"title": "Font Sizes and Spacing per Device in Pro Layouts",
+					"description": null
+				},
+				{
+					"title": "Custom Button Code (PayPal etc.)",
+					"description": null
+				},
+				{
+					"title": "Highlighted Popular Plan",
+					"description": null
+				}
+			]
+		}
+	]
+}

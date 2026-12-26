@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   HashRouter as Router,
   Routes,
@@ -7,87 +6,55 @@ import {
 } from "react-router-dom";
 
 import Demos from "../../../../bpl-tools/Admin/Demos";
-import Pricing from "../../../../bpl-tools/Admin/Pricing";
-import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
-import OurPlugins from "../../../../bpl-tools/Admin/OurPlugins";
-import Blocks from "../../../../bpl-tools/Admin/Blocks";
+// The Base components take the product data as a prop: the bundled copy (utils/product-19836.json)
+// is used, so the Pricing and Feature Comparison pages make no request to api.bplugins.com.
+import PricingBase from "../../../../bpl-tools/Admin/Pricing/Base";
+import FeatureCompareBase from "../../../../bpl-tools/Admin/FeatureCompare/Base";
 
+import product from "../utils/product-19836.json";
+import { demoInfo, pricingInfo } from "../utils/data";
+import BlocksList from "./BlocksList";
 import Layout from "./Layout";
 import Welcome from "./Welcome";
-import { demoInfo, pricingInfo } from "../utils/data";
 
 const App = (props) => {
-  const {
-
-    disabledBlocks: initialDisabledBlocks,
-    disabledBlocksNonce,
-    adminUrl,
-  } = props;
-
-  const [disabledBlocks, setDisabledBlocks] = useState(
-    initialDisabledBlocks || [],
-  );
-  const [status, setStatus] = useState("");
-
-  // Persist the enabled/disabled set to the bptbDisabledBlocks option via AJAX.
-  const handleBlocksChange = (updatedBlocks) => {
-    setDisabledBlocks(updatedBlocks);
-    setStatus("loading");
-
-    const formData = new FormData();
-    formData.append("action", "bptb_disabled_blocks");
-    formData.append("_wpnonce", disabledBlocksNonce);
-    formData.append("data", JSON.stringify(updatedBlocks));
-
-    fetch(`${adminUrl}admin-ajax.php`, {
-      method: "POST",
-      body: formData,
-    })
-      .then((res) => res.json())
-      .then((data) => setStatus(data?.success ? "success" : "error"))
-      .catch(() => setStatus("error"));
-  };
-
-  const appProps = {
-    ...props,
-    disabledBlocks,
-    status,
-    onChange: handleBlocksChange,
-  };
-
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Layout {...appProps} />}>
-          <Route index element={<Welcome {...appProps} />} />
+        <Route path="/" element={<Layout {...props} />}>
+          <Route index element={<Welcome {...props} />} />
 
-          <Route path="welcome" element={<Welcome {...appProps} />} />
+          <Route path="welcome" element={<Welcome {...props} />} />
 
-          <Route path="blocks" element={<Blocks {...appProps} />} />
+          <Route path="blocks" element={<BlocksList {...props} />} />
 
           <Route
             path="demos"
-            element={<Demos demoInfo={demoInfo} {...appProps} />}
+            element={<Demos demoInfo={demoInfo} {...props} />}
           />
 
-        
-            <Route
-              path="pricing"
-              element={
-                <Pricing pricingInfo={pricingInfo} options={{}} {...appProps} />
-              }
-            />
-          
+          <Route
+            path="pricing"
+            element={
+              <PricingBase
+                pricingInfo={pricingInfo}
+                options={{}}
+                {...props}
+                product={product}
+              />
+            }
+          />
 
-        
-            <Route
-              path="feature-comparison"
-              element={<FeatureCompare plans={["free", "pro"]} {...appProps} />}
-            />
-        
-      
-
-          <Route path="our-plugins" element={<OurPlugins {...appProps} />} />
+          <Route
+            path="feature-comparison"
+            element={
+              <FeatureCompareBase
+                plans={["free", "pro"]}
+                {...props}
+                product={product}
+              />
+            }
+          />
 
           <Route path="*" element={<Navigate to="/welcome" replace />} />
         </Route>

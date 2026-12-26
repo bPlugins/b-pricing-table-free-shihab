@@ -5,9 +5,9 @@ import {  generalStyleTabs } from '../../../../../utils/options';
 import General from './General/General';
 import Style from './Style/Style';
 
-const Settings = ({ attributes, setAttributes, updatePriceTable, activeIndex, setActiveIndex, device }) => {
+const Settings = ({ attributes, displayTables, setAttributes, updatePriceTable, activeIndex, setActiveIndex, device, isBasic }) => {
 
-  const { pricingTables, columns, columnGap, rowGap, textAlign, themeStyle } = attributes;
+  const { pricingTables, columns, columnGap, rowGap, textAlign } = attributes;
 
   const addPricingTable = () => {
     setAttributes({
@@ -40,7 +40,7 @@ const Settings = ({ attributes, setAttributes, updatePriceTable, activeIndex, se
           isCustomStyle: false,
           period: 'Month',
           description: 'Advanced tools for teams',
-          link: 'https://bplugins.com/',
+          link: '#',
           linkLabel: 'Enroll Now',
           linkIcon:
             '<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.707 9.293l-5-5a.999.999 0 10-1.414 1.414L14.586 9H3a1 1 0 100 2h11.586l-3.293 3.293a.999.999 0 101.414 1.414l5-5a.999.999 0 000-1.414z"></path></svg>',
@@ -71,7 +71,7 @@ const Settings = ({ attributes, setAttributes, updatePriceTable, activeIndex, se
         },
       ],
     });
-    setActiveIndex(updatePriceTable.length);
+    setActiveIndex(pricingTables.length);
   };
 
   const duplicatePricingTable = e => {
@@ -90,7 +90,7 @@ const Settings = ({ attributes, setAttributes, updatePriceTable, activeIndex, se
     setActiveIndex(0 === activeIndex ? 0 : activeIndex - 1);
   };
 
-  const { name = '', price = 0, priceCurrency = '', period = '', features = [], linkLabel = '', link = '', color = '' } = pricingTables[activeIndex] || {};
+  const { name = '', price = 0, priceCurrency = '', period = '', features = [], linkLabel = '', link = '', isLinkNewTab = false, color = '' } = displayTables[activeIndex] || {};
 
   const addFeature = e => {
     e.preventDefault();
@@ -125,6 +125,8 @@ const Settings = ({ attributes, setAttributes, updatePriceTable, activeIndex, se
                     features,
                     linkLabel,
                     link,
+                    isLinkNewTab,
+                    isBasic,
                     color,
                     device,
                     updatePriceTable,
@@ -132,7 +134,6 @@ const Settings = ({ attributes, setAttributes, updatePriceTable, activeIndex, se
                     removePricingTable,
                     duplicatePricingTable,
                     addPricingTable,
-                    attributes,
                     setAttributes,
                   }}
                   device={device}
@@ -145,18 +146,13 @@ const Settings = ({ attributes, setAttributes, updatePriceTable, activeIndex, se
       </InspectorControls>
 
       <BlockControls>
-        {themeStyle?.theme === 'default' && (
-          <>
-            <ToolbarGroup className="bPlToolbar">
-              <ToolbarButton label={__('Add New Price', 'b-pricing-table')} onClick={addPricingTable}>
-                <Dashicon icon="plus" />
-              </ToolbarButton>
-            </ToolbarGroup>
+        <ToolbarGroup className="bPlToolbar">
+          <ToolbarButton label={__('Add New Price', 'b-pricing-table')} onClick={addPricingTable}>
+            <Dashicon icon="plus" />
+          </ToolbarButton>
+        </ToolbarGroup>
 
-            <AlignmentToolbar value={textAlign} onChange={val => setAttributes({ textAlign: val })} />
-          </>
-        )}
-        {/* BplBlockPreview  */}
+        <AlignmentToolbar value={textAlign} onChange={val => setAttributes({ textAlign: val })} />
       </BlockControls>
 
       

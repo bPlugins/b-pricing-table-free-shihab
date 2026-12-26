@@ -42,11 +42,12 @@ const URL_ATTRS = ['href', 'src'];
 // Sanitizes rich text (plan name, period, feature and button labels). Formatting markup is kept as is;
 // only script-capable tags, event handlers and unsafe URLs are removed.
 export const sanitizeRichText = input => {
-	if (!input || 'string' !== typeof input) {
+	if (!input) {
 		return input;
 	}
 
-	const doc = new DOMParser().parseFromString(input, 'text/html');
+	// innerHTML turns every value into a string, an array too, so a value of any type has to be cleaned.
+	const doc = new DOMParser().parseFromString(String(input), 'text/html');
 
 	doc.body.querySelectorAll('*').forEach(node => {
 		if (BLOCKED_TAGS.includes(node.tagName.toLowerCase())) {

@@ -21,7 +21,8 @@ export const sanitizeCustomButtonHTML = input => {
 	const doc = new DOMParser().parseFromString(input, 'text/html');
 
 	doc.body.querySelectorAll('*').forEach(node => {
-		if (!ALLOWED_TAGS.includes(node.tagName.toLowerCase())) {
+		// Payment buttons never ask for a password, fake login forms do.
+		if (!ALLOWED_TAGS.includes(node.tagName.toLowerCase()) || 'password' === node.type) {
 			node.remove();
 			return;
 		}

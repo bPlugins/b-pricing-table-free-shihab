@@ -18,6 +18,14 @@
   "attributes": {
     "align": {
       "type": "string",
+      "enum": [
+        "",
+        "left",
+        "center",
+        "right",
+        "wide",
+        "full"
+      ],
       "default": "wide"
     },
     "themeStyle": {
@@ -1320,10 +1328,7 @@
       }
     }
   },
-  "editorScript": [
-    "file:./index.js",
-    "wp-api"
-  ],
+  "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "render": "file:./render.php",
   "style": "file:./view.css",

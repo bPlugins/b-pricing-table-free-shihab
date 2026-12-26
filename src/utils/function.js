@@ -4,12 +4,13 @@ import { Dropdown, PanelRow,ToggleControl, __experimentalUnitControl as UnitCont
 import { produce } from "immer";
 import { Label, ColorControl, BButtonGroup } from "../../../bpl-tools/Components";
 import { pxUnit, emUnit, remUnit } from "../../../bpl-tools/utils/options";
+import { sanitizeCSSValue } from "../../../bpl-tools/utils/common";
 import { gearIcon } from "../../../bpl-tools/utils/icons";
 
   const ShadowControl = (props) => {
     const {
       className = "",
-      label = __("Shadow"),
+      label = __("Shadow", "b-pricing-table"),
       value,
       onChange,
       type = "box",
@@ -29,13 +30,18 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
     // :repeat: Normalize input value (object → array, array → same)
     const normalizeToArray = (input) => {
       if (Array.isArray(input)) return input;
-      if (typeof input === "object" && input !== null) return [input];
+      if (typeof input === "object" && input !== null) {
+        const { more, ...first } = input;
+        return [first, ...(Array.isArray(more) ? more : [])];
+      }
       return defaultVal;
     };
     // :repeat: Normalize output for saving (array → object if only one and originally was object)
     const normalizeToOutput = (shadows) => {
       if (!Array.isArray(value)) {
-        return shadows?.[0] || {};
+        // Stays one object, as in every earlier version and in Pro; further shadows go in `more`.
+        const [first = {}, ...more] = shadows;
+        return more.length ? { ...first, more } : first;
       }
       return shadows;
     };
@@ -107,7 +113,7 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
             <>
               {shadow.length > 1 && (
                 <PanelRow>
-                  <Label>{__("Shadow:")}</Label>
+                  <Label>{__("Shadow:", "b-pricing-table")}</Label>
                   <BButtonGroup
                     value={activeIndex}
                     onChange={(val) => setActiveIndex(val)}
@@ -123,7 +129,7 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
                 <>
                   <PanelRow>
                     <UnitControl
-                      label={__("Horizontal Offset:")}
+                      label={__("Horizontal Offset:", "b-pricing-table")}
                       labelPosition="left"
                       value={hOffset}
                       onChange={(val) => updateShadow("hOffset", val)}
@@ -135,7 +141,7 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
                   </PanelRow>
                   <PanelRow>
                     <UnitControl
-                      label={__("Vertical Offset:")}
+                      label={__("Vertical Offset:", "b-pricing-table")}
                       labelPosition="left"
                       value={vOffset}
                       onChange={(val) => updateShadow("vOffset", val)}
@@ -147,7 +153,7 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
                   </PanelRow>
                   <PanelRow>
                     <UnitControl
-                      label={__("Blur:")}
+                      label={__("Blur:", "b-pricing-table")}
                       labelPosition="left"
                       value={blur}
                       onChange={(val) => updateShadow("blur", val)}
@@ -155,11 +161,11 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
                     />
                     {blur && blur !== getDefault("blur") && resetValue("blur")}
                   </PanelRow>
-                  <small>{__("Blur cannot be negative value!")}</small>
+                  <small>{__("Blur cannot be negative value!", "b-pricing-table")}</small>
                   {type === "box" && (
                     <PanelRow>
                       <UnitControl
-                        label={__("Spreed:")}
+                        label={__("Spreed:", "b-pricing-table")}
                         labelPosition="left"
                         value={spreed}
                         onChange={(val) => updateShadow("spreed", val)}
@@ -171,14 +177,14 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
                     </PanelRow>
                   )}
                   <ColorControl
-                    label={__("Color:")}
-                    value={color}
+                    label={__("Color:", "b-pricing-table")}
+                    value={sanitizeCSSValue(color)}
                     onChange={(val) => updateShadow("color", val)}
                     defaultColor={getDefault("color")}
                   />
                   {type === "box" && (
                     <ToggleControl
-                      label={__("Shadow Inset?")}
+                      label={__("Shadow Inset?", "b-pricing-table")}
                       checked={isInset}
                       onChange={(val) => updateShadow("isInset", val)}
                     />
@@ -186,12 +192,12 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
                   <PanelRow className="itemAction mt20">
                     {shadow.length > 1 && (
                       <Button className="removeItem" onClick={removeShadow}>
-                        <Dashicon icon="no" /> {__("Remove")}
+                        <Dashicon icon="no" /> {__("Remove", "b-pricing-table")}
                       </Button>
                     )}
                     <Button className="duplicateItem" onClick={duplicateShadow}>
                       {gearIcon}
-                      {__("Duplicate")}
+                      {__("Duplicate", "b-pricing-table")}
                     </Button>
                   </PanelRow>
                 </>
@@ -199,7 +205,7 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
               <br />
               <div className="addItem">
                 <Button onClick={addNewShadow}>
-                  <Dashicon icon="plus" /> {__("Add New Shadow")}
+                  <Dashicon icon="plus" /> {__("Add New Shadow", "b-pricing-table")}
                 </Button>
               </div>
             </>

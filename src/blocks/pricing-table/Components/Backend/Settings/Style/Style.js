@@ -3,6 +3,7 @@
   import { PanelBody} from '@wordpress/components';
  
   import ShadowControl from '../../../../../../utils/function';
+  import ProCard from '../ProCard';
 
   const Style = ({ attributes, setAttributes }) => {
     const { padding, shadow } = attributes;
@@ -32,6 +33,11 @@
                 defaults={[{ hOffset: '', vOffset: '', blur: '30px', spreed: '', color: '#6e8faf4d', isInset: false }]}
               />
             </PanelBody>
+
+            <ProCard
+              title={__('More Style Options', 'b-pricing-table')}
+              text={__('Pro adds typography, background, border and button design controls.', 'b-pricing-table')}
+            />
           </>
         
 

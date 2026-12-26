@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
 import { useRef, useState } from 'react';
+import { __ } from '@wordpress/i18n';
 import './ClipBoard.scss';
 
 const ClipBoard = ({ shortCode }) => {
@@ -13,20 +14,20 @@ const ClipBoard = ({ shortCode }) => {
     }
 
     if (!shortCode) {
-      console.error('Chart Block: No shortcode available to copy');
+      console.error('Pricing Table: No shortcode available to copy');
       return;
     }
 
     const feedback = () => {
       setCopied(true);
       if (tooltip.current) {
-        tooltip.current.innerHTML = 'Copied Successfully!';
+        tooltip.current.textContent = __('Copied Successfully!', 'b-pricing-table');
         tooltip.current.classList.add('copied');
       }
       setTimeout(() => {
         setCopied(false);
         if (tooltip.current) {
-          tooltip.current.innerHTML = 'Copy To Clipboard';
+          tooltip.current.textContent = __('Copy To Clipboard', 'b-pricing-table');
           tooltip.current.classList.remove('copied');
         }
       }, 1500);
@@ -46,7 +47,7 @@ const ClipBoard = ({ shortCode }) => {
     try {
       successful = document.execCommand('copy');
     } catch (err) {
-      console.error('Chart Block: Fallback copy failed', err);
+      console.error('Pricing Table: Fallback copy failed', err);
     }
     document.body.removeChild(textArea);
 
@@ -60,7 +61,7 @@ const ClipBoard = ({ shortCode }) => {
           feedback();
         })
         .catch((err) => {
-          console.error('Chart Block: Both copy methods failed', err);
+          console.error('Pricing Table: Both copy methods failed', err);
         });
     }
   };
@@ -69,7 +70,7 @@ const ClipBoard = ({ shortCode }) => {
       <div className="chartBlockFrontShortCodeInner">
         <div className="chartBlockFrontShortCodeInputWrapper">
           <span ref={tooltip} className="chartBlockFrontShortCodeTooltip">
-            Copy To Clipboard
+            {__('Copy To Clipboard', 'b-pricing-table')}
           </span>
 
           <div className="chartBlockFrontShortCodeInput">
@@ -88,7 +89,7 @@ const ClipBoard = ({ shortCode }) => {
           </div>
         </div>
         <div className="chartBlockFrontShortCodeHeader">
-          <span>Copy the shortcode and use it anywhere.</span>
+          <span>{__('Copy the shortcode and use it anywhere.', 'b-pricing-table')}</span>
         </div>
       </div>
     </div>

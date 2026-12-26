@@ -2,9 +2,9 @@
 Contributors: bplugins, abuhayat, shihabshamim
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, pricing table, price list, gutenberg-blocks, product pricing
-Requires at least: 6.5+
-Tested up to: 7.1
-Stable tag: 2.1.7
+Requires at least: 6.5
+Tested up to: 7.2
+Stable tag: 2.1.8
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html 
@@ -21,38 +21,38 @@ Pricing Table Block is a modern and lightweight WordPress plugin that allows you
 
 ### Key Features – Free Version
 
-- **Unlimited Add Pricing Table**: Add pricing tables using the Gutenberg block editor.
+- **Unlimited Pricing Tables**: Add as many tables and price cards as you need.
 
-- **Basic Styling Options**: Customize colors, fonts, borders, and backgrounds to match your brand.
+- **Three Layouts**: Basic, Standard and Ultimate.
 
-- **Feature List with Icons**: Display service features clearly with styled checkmark icons.
+- **Card Color**: Set a color for each price card.
 
-- **Button Support**: Add call-to-action buttons with custom text and links to drive conversions.
+- **Feature List with Icons**: Show what is included and what is not with check and cross icons.
 
-- **Responsive by Default**: Mobile-friendly layout that works across desktops, tablets, and phones.
+- **Button Support**: Add a button with your own text and link to each card.
 
-- **Optimized for Performance**: Lightweight code ensures fast loading and smooth user experience.
+- **Responsive Columns**: Choose the number of columns for desktop, tablet and mobile.
 
-- **Gutenberg Block Support**: Build pricing tables visually using WordPress’s  block editor.
+- **Spacing and Shadow**: Set the column gap, row gap, padding, shadow and text alignment.
+
+- **Shortcode**: Build a table once and place it anywhere with a shortcode.
+
+- **Gutenberg Block Support**: Build pricing tables visually in the WordPress block editor.
 
 
-### Pricing Table Pro – Unlock Premium Features
+### Pricing Table Pro
 
-Take your pricing tables to the next level with powerful design and control feature in the Pro version.
+[Pricing Table Pro](https://bplugins.com/products/b-pricing-table/) is a separate plugin that adds:
 
-**What’s New in the Pro Version?**
+- **5 More Table Designs**: Horizontal, Minimal, Dark, Switchable and Dark Minimalist.
 
-- **21 Professionally Designed Styles**: Choose fromFifteen unique, modern pricing table templates — crafted to fit any brand and maximize conversions.
+- **14 Ready-Made Pricing Blocks**: Agency, Coupon Box, Course, Coworking, Gym, Hosting, Photography, Price List, Comparison, Slider, Restaurant, Wellness, SaaS and Salon.
 
-- **Responsive Device-Based Controls**: Individually adjust layout, spacing, and styles for desktop, tablet, and mobile.
+- **Billing Switch**: Let visitors switch between monthly, yearly and lifetime prices.
 
-- **Custom Styling Options**: Control border radius, background colors, shadows, padding, and image positioning — style your tables your way.
+- **Typography**: Control the font, size and weight of titles, descriptions and features.
 
-- **Advanced Typography**: Fully customize the font, size, weight, color, and alignment of your pricing titles, descriptions, and features.
-
-- **Interactive Buttons**: Design call-to-action buttons with custom icons, sizes, colors, and hover effects that enhance engagement.
-
-- **Flexible Layout Controls**: Manage the number of columns, control the gaps, fine-tune padding, and adjust container width for a pixel-perfect layout.
+- **Button Design and Custom Button Code**: Style buttons, or replace them with your own HTML such as a PayPal button.
 
 
 = How to use =
@@ -90,37 +90,35 @@ Take your pricing tables to the next level with powerful design and control feat
 
 == External Services ==
 
-This plugin connects to the following external services from the admin dashboard:
+The plugin does not contact any other server on its own, neither on your site nor in the admin area. It connects to these services only when an administrator clicks a link:
 
-= bPlugins API =
+= Freemius Checkout =
+A purchase button on the plugin's Pricing or Feature Comparison page opens the Freemius checkout (checkout.freemius.com) to buy Pricing Table Pro. Your browser then sends its usual connection data, the product and plan you chose, and what you enter in the checkout form.
+[Terms](https://freemius.com/terms/), [Privacy](https://freemius.com/privacy/)
 
-* **Service URL:** [https://api.bplugins.com](https://api.bplugins.com)
-* **Purpose:** The plugin's admin dashboard fetches product comparison data and pricing information to display relevant upgrade options and feature details.
-* **Data Sent:** Only the plugin slug is transmitted; no personal or site data is collected.
-* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
-* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
+= bPlugins Websites =
+Demo, documentation, support and pricing links open pages on bblockswp.com and bplugins.com in a new tab.
+[Terms](https://bplugins.com/terms-of-service/), [Privacy](https://bplugins.com/privacy-policy/)
 
-= Freemius (wp.freemius.com) =
-* **Endpoint:** https://wp.freemius.com/
-* **Used for:** Processing plugin opt-in consent form submissions.
-* **Data sent:** Only after explicit user opt-in — user name, email, site URL, WP/PHP version, plugin version.
-* **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
-* **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
+== Source Code and Build ==
 
-= WordPress.org Plugins API =
+The files in the `build` folder are compiled from source code that is not included in the plugin zip. The source is public:
 
-* **Service URL:** [https://api.wordpress.org/plugins/info/1.2/](https://api.wordpress.org/plugins/info/1.2/)
-* **Purpose:** The admin dashboard queries the official WordPress.org Plugins API to retrieve and display a curated list of other plugins by the same author ("Our Plugins" section).
-* **Data Sent:** Plugin slugs and author name; no personal or site data is collected.
-* **Terms of Service:** [https://wordpress.com/tos/](https://wordpress.com/tos/)
-* **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
+* Plugin: https://github.com/bPlugins/b-pricing-table-free-shihab/tree/v2.1.8
+* bpl-tools, the shared bPlugins library: https://github.com/bPlugins/bpl-tools/tree/v3.1.2
 
-= Third-Party Libraries / bpl tools =
+To build:
 
-* **Source / GitHub:** https://github.com/bPlugins/bpl-tools
-* **License:** GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* **External Services:** The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+1. Place both repositories side by side in the same parent folder and name the second one `bpl-tools`.
+2. In `bpl-tools`: `npm install --legacy-peer-deps`
+3. In the plugin folder: `npm ci && npm run build`
+
+Bundled libraries and fonts:
+
+* bpl-tools 3.1.2, GPL-2.0-or-later
+* Immer 10.1.1, MIT: https://github.com/immerjs/immer
+* React Router 7.8.1, MIT: https://github.com/remix-run/react-router
+* Lato and Roboto (dashboard only), SIL Open Font License 1.1, licence texts in `build/fonts`
 
 == Installation ==
 
@@ -172,31 +170,50 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 1. Default Basic Preview
 2. Default Standard Preview
 3. Default Ultimate Preview
-4. Horizontal Preview
-5. Minimal Preview
-6. Dark Preview
-7. Switchable Preview
-8. Dark Minimalist Preview
+4. Horizontal Preview (Pro)
+5. Minimal Preview (Pro)
+6. Dark Preview (Pro)
+7. Switchable Preview (Pro)
+8. Dark Minimalist Preview (Pro)
 9. Gutenberg Block
-10. Gutenberg Block Genaral Settings
+10. Gutenberg Block General Settings (Pro)
 11. Gutenberg Block Style Settings
-12. Pricing Comparison Table
-13. Price List Table
-14. Pricing Slider Table
-15. Coupon Box Table
-16. SaaS Pricing Table
-17. Web Hosting Pricing Table
-18. Gym & Fitness Table
-19. Online Course Pricing Table
-20. Agency Pricing Table
-21. Salon & Spa Pricing Table
-22. Wellness Pricing Table
-23. Restaurant & Catering Table
-24. Photography Packages Table
-25. Coworking Space Plans Table
+12. Pricing Comparison Table (Pro)
+13. Price List Table (Pro)
+14. Pricing Slider Table (Pro)
+15. Coupon Box Table (Pro)
+16. SaaS Pricing Table (Pro)
+17. Web Hosting Pricing Table (Pro)
+18. Gym & Fitness Table (Pro)
+19. Online Course Pricing Table (Pro)
+20. Agency Pricing Table (Pro)
+21. Salon & Spa Pricing Table (Pro)
+22. Wellness Pricing Table (Pro)
+23. Restaurant & Catering Table (Pro)
+24. Photography Packages Table (Pro)
+25. Coworking Space Plans Table (Pro)
 
 
 == Changelog ==
+
+= 2.1.8 =
+* Security: Safer shortcode, color and spacing values, and block output.
+* Privacy: Google Fonts, demo frames and product data are no longer loaded from other servers.
+* Update: Removed the Freemius opt-in, the sale page, the promotional banner and the Our Plugins page.
+* Update: Tables saved with a Pro design are no longer blurred. They show in the Standard layout with their own price and can be edited. The Pro design is kept and returns when Pricing Table Pro is active.
+* Update: The dashboard Blocks page is now a simple list. The on/off switches, which did not work, are gone.
+* Fix: "Add New Price" selects the new card, and its button no longer links to our website.
+* Fix: The dashboard Welcome page opens on WordPress 6.5.
+* Fix: The block works on the Widgets screen.
+* Fix: "Open link in a new tab" setting for the plan button.
+* Fix: Several shadows can be added.
+* Fix: Clearing a price gives 0 instead of an empty price.
+* Fix: The tablet preview in the editor uses the tablet columns.
+* Fix: The text toolbar no longer covers the block toolbar.
+* Fix: A table wider than the screen scrolls by itself instead of the whole page.
+* Fix: Plan names, prices and features are readable without JavaScript.
+* Fix: Opening a post no longer marks it as changed.
+* Fix: No PHP warning when a shortcode has no id or points to an empty post.
 
 = 2.1.7 - 02 December 2026 =
 * New: Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.
@@ -208,7 +225,6 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Fix:Fixed stored XSS in Pricing Table Block.
 = 2.1.4 - 27 August 2026 =  
 * New Feature: Custom Button Code (Pro) - replace any plan's button with your own HTML, e.g. a PayPal "Buy Now" button.
-* New: "Getting Started with PayPal" guide included (getting-started-with-paypal.html).
 
 = 2.1.3 - 4 July 2026 =  
 * Improvement: Optimized the ShortCode editor to exclusively support B-Pricing Table blocks.
@@ -278,8 +294,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Upgrade Notice ==
 
-= 2.1.4 - 11 July 2026 =  
-* Improvement: Added license activation & license status UI to the dashboard's Settings page.
+= 2.1.8 =
+WordPress.org guideline and security update. Your tables, shortcodes and settings are kept.
 
 = 2.1.3 - 4 July 2026 =  
 * Improvement: Optimized the ShortCode editor to exclusively support B-Pricing Table blocks.

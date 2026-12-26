@@ -1,26 +1,11 @@
-import { useState } from 'react';
+import { __, sprintf } from '@wordpress/i18n';
 import { withSelect } from '@wordpress/data';
 import Button from '../../../../bpl-tools/Components/Button/Button';
 import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
-import ProAds from '../../../../bpl-tools/Admin/Welcome/ProAds';
-import BlocksCard from '../../../../bpl-tools/Admin/Blocks/Card';
+import ProAds from './ProAds';
+import { BlocksCard } from './BlocksList';
 import GettingStartedTabs from './GettingStartedTabs';
 import supportThumbnail from '../../../../bpl-tools/Admin/assets/image/support.png';
-import { closeIcon, playIcon } from '../../../../bpl-tools/utils/icons';
-
-
-const getYoutubeEmbedSrc = (url) => {
-    const regRegular = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-    const regShort = /youtu\.be\/([^#&?]+)/;
-    let videoId = '';
-    const match = url.match(regRegular);
-    if (match && match[2]?.length === 11) videoId = match[2];
-    else {
-        const shortMatch = url.match(regShort);
-        if (shortMatch && shortMatch[1]?.length === 11) videoId = shortMatch[1];
-    }
-    return videoId ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1` : url;
-};
 
 const PlusIcon = () => <svg viewBox='0 0 24 24' width={15} height={15} fill='none' stroke='currentColor' strokeWidth={2.4} strokeLinecap='round' strokeLinejoin='round'>
     <line x1='12' y1='5' x2='12' y2='19' />
@@ -49,32 +34,40 @@ const FACEBOOK_ICON = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 292 5
  * Default `helpItems` factory — used when the consumer doesn't pass its own.
  * Mirrors the four CTAs every bPlugins V4 dashboard ships with.
  */
-const defaultHelpItems = ({ slug, name = 'this plugin' }) => [
+const defaultHelpItems = ({ slug, name = __('this plugin', 'b-pricing-table') }) => [
     {
-        title: 'Need any Assistance?',
-        description: 'Our Expert Support Team is always ready to help you out promptly.',
+        title: __('Need any Assistance?', 'b-pricing-table'),
+        description: __('Our Expert Support Team is always ready to help you out promptly.', 'b-pricing-table'),
         link: 'https://bplugins.com/support',
-        linkText: 'Contact Support',
+        linkText: __('Contact Support', 'b-pricing-table'),
         image: supportThumbnail
     },
     {
         titleIcon: FACEBOOK_ICON,
-        title: 'Join Our Community',
-        description: 'Get tutorials, plugin updates, feature announcements, and support from other WordPress users.',
+        title: __('Join Our Community', 'b-pricing-table'),
+        description: __('Get tutorials, plugin updates, feature announcements, and support from other WordPress users.', 'b-pricing-table'),
         link: 'https://facebook.com/groups/1828495198556137',
-        linkText: 'Join Now →'
+        linkText: __('Join Now →', 'b-pricing-table')
     },
     {
-        title: 'Request A Feature',
-        description: `Have an idea that would make ${name} even better? Let us know — we love hearing from you.`,
+        title: __('Request A Feature', 'b-pricing-table'),
+        description: sprintf(
+            // translators: %s: plugin name
+            __('Have an idea that would make %s even better? Let us know — we love hearing from you.', 'b-pricing-table'),
+            name
+        ),
         link: 'https://bplugins.com/support/',
-        linkText: 'Submit Request →'
+        linkText: __('Submit Request →', 'b-pricing-table')
     },
     {
-        title: `Loving ${name}? ⭐`,
-        description: "We're a small team pouring our heart into this plugin — your honest review keeps us going and helps other WordPress creators discover it. It only takes 30 seconds, and it means the world to us. 🙏",
+        title: sprintf(
+            // translators: %s: plugin name
+            __('Loving %s? ⭐', 'b-pricing-table'),
+            name
+        ),
+        description: __("We're a small team pouring our heart into this plugin — your honest review keeps us going and helps other WordPress creators discover it. It only takes 30 seconds, and it means the world to us. 🙏", 'b-pricing-table'),
         link: slug ? `https://wordpress.org/support/plugin/${slug}/reviews/#new-post` : '',
-        linkText: 'Leave a Review'
+        linkText: __('Leave a Review', 'b-pricing-table')
     }
 ];
 
@@ -94,25 +87,26 @@ const Welcome = (props) => {
         media,
         pages,
         startButton,
-        primaryCtaLabel = 'Get Started',
+        primaryCtaLabel = __('Get Started', 'b-pricing-table'),
         tagline,
         layouts,
-        layoutsLabel = 'Layouts',
+        layoutsLabel = __('Layouts', 'b-pricing-table'),
         gettingStartedTabs,
         helpItems,
         children,
-        site,
         currentUser
     } = props;
 
-    const { thumbnail, video, isYoutube, svg: BannerArt } = media || {};
-
-    const [showVideo, setShowVideo] = useState(false);
+    const { thumbnail, svg: BannerArt } = media || {};
 
     const firstName = currentUser?.name ? currentUser.name.split(/\s+/)[0] : '';
 
     const resolvedTagline = (() => {
-        const fallback = `Build faster in WordPress with ${name || 'this plugin'} — no code required.`;
+        const fallback = sprintf(
+            // translators: %s: plugin name
+            __('Build faster in WordPress with %s — no code required.', 'b-pricing-table'),
+            name || __('this plugin', 'b-pricing-table')
+        );
         const template = tagline || fallback;
         return template.replace('{firstName}', firstName);
     })();
@@ -128,7 +122,7 @@ const Welcome = (props) => {
                     <div className='bp3dWelcomeStatusRow'>
                         <span className='bp3dWelcomeStatus'>
                             <span className='bp3dWelcomeStatusDot' aria-hidden='true' />
-                            Plugin active
+                            {__('Plugin active', 'b-pricing-table')}
                         </span>
 
                         <span className={`bp3dWelcomePlan isFree`}>
@@ -138,7 +132,11 @@ const Welcome = (props) => {
                         {version && <span className='bp3dWelcomeVer'>v{version}</span>}
                     </div>
 
-                    {name && <h2>Welcome to {name}</h2>}
+                    {name && <h2>{sprintf(
+                        // translators: %s: plugin name
+                        __('Welcome to %s', 'b-pricing-table'),
+                        name
+                    )}</h2>}
 
                     <p className='bp3dWelcomeTagline'>
                         {firstName ? <>Hi <strong>{firstName}</strong>, {resolvedTagline}</> : resolvedTagline}
@@ -148,12 +146,6 @@ const Welcome = (props) => {
                         {BannerArt
                             ? <BannerArt className='bp3dWelcomeBannerArt' role='img' aria-label={name} />
                             : <img src={thumbnail} alt={name} />}
-
-                        {video && <button className='playButton' onClick={() => setShowVideo(true)} aria-label='Play product walkthrough'>
-                            {playIcon}
-                        </button>}
-
-                        {video && <span className='bp3dWelcomeBannerCaption'>Watch quick start · 2 min</span>}
                     </div>}
 
                     {layouts?.length > 0 && <div className='bp3dWelcomeFormats'>
@@ -164,7 +156,7 @@ const Welcome = (props) => {
                     <div className='bp3dWelcomeButtons'>
                         {startButton?.url && startButton?.label && <Button
                             className='bp3dWelcomeBtn bp3dWelcomeBtnPrimary'
-                            href={site?.url ? `${site.url}/${startButton.url}` : startButton.url}
+                            href={startButton.url}
                             target='_blank'
                             rel='noopener noreferrer'
                         >
@@ -174,12 +166,12 @@ const Welcome = (props) => {
 
                         <Button className='bp3dWelcomeBtn bp3dWelcomeBtnSecondary' href='#/demos'>
                             <GridIcon />
-                            View Demos
+                            {__('View Demos', 'b-pricing-table')}
                         </Button>
 
-                         <a className='bp3dWelcomeBtnGhost' href='#pricing'>
+                         <a className='bp3dWelcomeBtnGhost' href='#/pricing'>
                             <CrownIcon />
-                            Upgrade to Pro
+                            {__('Upgrade to Pro', 'b-pricing-table')}
                             <ArrowRightIcon />
                         </a>
                     </div>
@@ -188,7 +180,7 @@ const Welcome = (props) => {
         </div>
 
         <div className='bp3dExtraRow'>
-            <BlocksCard {...props} seeAllLink='#/blocks' />
+            <BlocksCard {...props} />
             {children}
         </div>
 
@@ -210,32 +202,12 @@ const Welcome = (props) => {
                 <Button href={item.link} target='_blank' rel='noopener noreferrer'>{item.linkText}</Button>
             </div>)}
         </div>
-
-        {showVideo && video && <div className='bPlVideoModal'>
-            <div className='bPlVideoModalContent'>
-                <button className='closeModal' onClick={() => setShowVideo(false)} aria-label='Close video'>
-                    {closeIcon}
-                </button>
-
-                {isYoutube ? <iframe
-                    key={video}
-                    src={getYoutubeEmbedSrc(video)}
-                    title='Product walkthrough'
-                    frameBorder={0}
-                    allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
-                    allowFullScreen
-                /> : <video key={video} src={video} autoPlay controls playsInline />}
-            </div>
-
-            <div className='bPlVideoModalOverlay' onClick={() => setShowVideo(false)} />
-        </div>}
     </div>;
 };
 
 export default withSelect((select) => {
     const core = select('core');
     return {
-        site: core.getSite?.(),
-        currentUser: core.getCurrentUser?.()
+        currentUser: core?.getCurrentUser?.()
     };
 })(Welcome);
