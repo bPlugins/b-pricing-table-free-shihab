@@ -4,12 +4,12 @@ export const pricingTableIcon = <svg className="bPlBlockIcon" xmlns='http://www.
 </svg>;
 
 export const enabledIcon = (
-  <svg xmlns="http://www.w3.org/2000/svg" className="priceFeatureEnabled" viewBox="0 0 512 512">
+  <svg xmlns="http://www.w3.org/2000/svg" className="bptbFeatureEnabled priceFeatureEnabled" viewBox="0 0 512 512">
     <path  d="m175.1 360.6l280.6-280.7q9.9-9.9 23.2-9.9 13.2 0 23.2 9.9 9.9 10 9.9 23.6 0 13.7-9.9 23.6l-303.8 304.6q-10 10-23.2 10-13.3 0-23.2-10l-142.4-142.3q-9.9-10-9.5-23.6 0.4-13.7 10.4-23.6 9.9-10 23.6-10 13.6 0 23.5 10z"
     />
   </svg>
 );
 
-export const disabledIcon = <svg xmlns="http://www.w3.org/2000/svg" className='priceFeatureDisabled' viewBox="0 0 512 512">
+export const disabledIcon = <svg xmlns="http://www.w3.org/2000/svg" className='bptbFeatureDisabled priceFeatureDisabled' viewBox="0 0 512 512">
   <path  d="m256 302.4l-162.2 162.2q-9.2 9.1-23.2 9.1-14.1 0-23.2-9.1-9.1-9.1-9.1-23.2 0-14 9.1-23.2l162.2-162.2-162.2-162.2q-9.1-9.2-9.1-23.2 0-14.1 9.1-23.2 9.1-9.1 23.2-9.1 14 0 23.2 9.1l162.2 162.2 162.2-162.2q9.2-9.1 23.2-9.1 14.1 0 23.2 9.1 9.1 9.1 9.1 23.2 0 14-9.1 23.2l-162.2 162.2 162.2 162.2q9.1 9.2 9.1 23.2 0 14.1-9.1 23.2-9.1 9.1-23.2 9.1-14 0-23.2-9.1z"/>
 </svg>

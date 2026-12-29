@@ -2,7 +2,7 @@ import { prefix } from '../../../../../utils/data';
 import PriceTable from '../../Backend/PriceTable';
 
 
-const PriceTables = ({ attributes, className, device, activeIndex, setActiveIndex, updatePriceTable }) => {
+const PriceTables = ({ attributes, itemId, className, device, activeIndex, setActiveIndex, updatePriceTable }) => {
 	const { columns, pricingTables,themeStyle } = attributes;
 
 	// The tablet preview is a little wider than the 768px where the tablet columns start on the site.
@@ -16,6 +16,7 @@ const PriceTables = ({ attributes, className, device, activeIndex, setActiveInde
 					{...{
 						priceTable,
 						index,
+						itemId,
 						className,
 						activeIndex,
 						setActiveIndex,

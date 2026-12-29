@@ -5,7 +5,6 @@ import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
 import ProAds from './ProAds';
 import { BlocksCard } from './BlocksList';
 import GettingStartedTabs from './GettingStartedTabs';
-import supportThumbnail from '../../../../bpl-tools/Admin/assets/image/support.png';
 
 const PlusIcon = () => <svg viewBox='0 0 24 24' width={15} height={15} fill='none' stroke='currentColor' strokeWidth={2.4} strokeLinecap='round' strokeLinejoin='round'>
     <line x1='12' y1='5' x2='12' y2='19' />
@@ -35,8 +34,7 @@ const defaultHelpItems = ({ slug, name = __('this plugin', 'b-pricing-table') })
         title: __('Need any Assistance?', 'b-pricing-table'),
         description: __('Our Expert Support Team is always ready to help you out promptly.', 'b-pricing-table'),
         link: 'https://bplugins.com/support',
-        linkText: __('Contact Support', 'b-pricing-table'),
-        image: supportThumbnail
+        linkText: __('Contact Support', 'b-pricing-table')
     },
     {
         titleIcon: FACEBOOK_ICON,
@@ -189,10 +187,6 @@ const Welcome = (props) => {
 
         <div className='bptbHelpRow'>
             {resolvedHelpItems.map((item, index) => item.link && <div key={index} className='bptbHelpCard bPlDashboardCard'>
-                {item.image && <figure>
-                    <img src={item.image} alt={item.title} />
-                </figure>}
-
                 <h4>{item.title} {item.titleIcon}</h4>
 
                 <p>{item.description}</p>

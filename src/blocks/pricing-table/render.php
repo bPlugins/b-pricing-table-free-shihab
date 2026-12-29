@@ -20,12 +20,54 @@ if ( ! empty( $attributes['pricingTables'] ) && is_array( $attributes['pricingTa
 	}
 }
 
+// Only what view.js reads. The other attributes belong to Pro designs and stay in the post.
+$viewAttributes = array_intersect_key( $attributes, array_flip( [ 'className', 'columns', 'columnGap', 'rowGap', 'textAlign', 'padding', 'shadow', 'cycles', 'pricingTables' ] ) );
+$viewAttributes['themeStyle'] = [ 'theme' => $attributes['themeStyle']['theme'] ?? 'default' ];
+
+if ( isset( $viewAttributes['pricingTables'] ) && is_array( $viewAttributes['pricingTables'] ) ) {
+	$tableKeys = array_flip( [ 'name', 'price', 'priceCurrency', 'period', 'link', 'linkLabel', 'isLinkNewTab', 'color', 'features', 'prices', 'useCustomButton', 'customButtonCode' ] );
+	$viewAttributes['pricingTables'] = array_map( static function ( $table ) use ( $tableKeys ) {
+		return is_array( $table ) ? (object) array_intersect_key( $table, $tableKeys ) : $table;
+	}, $viewAttributes['pricingTables'] );
+}
+
 // The JSON below is escaped completely, so text such as &quot; cannot end a string and add its own keys.
-// Entities in saved text (&amp; in a link, &euro; as currency) are decoded here instead, exactly as the
-// browser did when it read them from the data attribute.
-$viewAttributes = map_deep( $attributes, static function ( $value ) {
-	return is_string( $value ) ? html_entity_decode( esc_attr( $value ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : $value;
-} );
+// Entities in plain text (&amp; in a link, &euro; as currency) are decoded here instead, exactly as the browser
+// did when it read them from the data attribute. Fields that are shown as HTML are not decoded: the browser does
+// that once anyway, and &lt;form&gt; typed as text has to stay text. Only plain formatting such as &lt;b&gt; in a
+// name or label still works, as it did in earlier versions.
+$htmlFields = [ 'name', 'period', 'linkLabel', 'label', 'customButtonCode' ];
+$decodeText = static function ( $value, $isHTML = false ) use ( &$decodeText, $htmlFields ) {
+	if ( is_string( $value ) ) {
+		if ( 'customButtonCode' === $isHTML ) {
+			return $value;
+		}
+
+		return $isHTML
+			? preg_replace( '#&lt;(/?(?:b|strong|i|em|u|s|small|sub|sup|br)\s*/?)&gt;#i', '<$1>', $value )
+			: html_entity_decode( esc_attr( $value ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	}
+
+	if ( is_array( $value ) || is_object( $value ) ) {
+		$decoded = [];
+
+		foreach ( $value as $key => $item ) {
+			$decoded[ $key ] = $decodeText( $item, $isHTML ?: ( in_array( $key, $htmlFields, true ) ? $key : false ) );
+		}
+
+		return is_object( $value ) ? (object) $decoded : $decoded;
+	}
+
+	return $value;
+};
+$viewAttributes = $decodeText( $viewAttributes );
+
+// Square brackets in texts are written as \u005B and \u005D. Otherwise WordPress would run a shortcode inside the
+// JSON, for example in a plan name, and the table would not show.
+$viewJSON = wp_json_encode( $viewAttributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+$viewJSON = preg_replace_callback( '/"[^"]*+"/', static function ( $text ) {
+	return strtr( $text[0], [ '[' => '\u005B', ']' => '\u005D' ] );
+}, $viewJSON ) ?? $viewJSON;
 
 $className = $attributes['className'] ?? 'is-style-basic';
 
@@ -46,7 +88,7 @@ $plainText = static function ( $value ) {
 $plainTables = '';
 $plainTheme = $viewAttributes['themeStyle']['theme'] ?? '';
 
-foreach ( (array) ( $viewAttributes['pricingTables'] ?? [] ) as $table ) {
+foreach ( (array) ( $attributes['pricingTables'] ?? [] ) as $table ) {
 	if ( ! is_array( $table ) ) {
 		continue;
 	}
@@ -87,5 +129,5 @@ foreach ( (array) ( $viewAttributes['pricingTables'] ?? [] ) as $table ) {
     <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
     <?php echo get_block_wrapper_attributes( [ 'class' => "$basicClass" ] ); ?>
     id='<?php echo esc_attr( $id ); ?>'
-    data-attributes='<?php echo esc_attr( wp_json_encode( $viewAttributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
-><?php if ( $plainTables ) { ?><noscript><?php echo $plainTables; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above ?></noscript><?php } ?></div>
+    data-attributes='<?php echo esc_attr( $viewJSON ); ?>'
+><?php // view.js trusts tables with this element: WordPress removes script tags that a Contributor types. ?><script type="application/json">{}</script><?php if ( $plainTables ) { ?><noscript><?php echo $plainTables; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above ?></noscript><?php } ?></div>

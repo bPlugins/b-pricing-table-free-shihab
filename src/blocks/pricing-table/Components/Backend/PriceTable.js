@@ -3,11 +3,11 @@ import { __ } from '@wordpress/i18n';
 import { RichText } from '@wordpress/block-editor';
 
 import PriceFeatures from '../Common/PriceFeatures';
-import CustomButton from '../Common/CustomButton';
+import CustomButton, { hasCustomButton } from '../Common/CustomButton';
 import { sanitizeURL } from '../../../../utils/sanitize';
 
-const PriceTable = ({ priceTable, index, className, activeIndex, setActiveIndex, updatePriceTable }) => {
-    const { name, price, priceCurrency, period, link, linkLabel, features, useCustomButton, customButtonCode } = priceTable;
+const PriceTable = ({ priceTable, index, itemId, className, activeIndex, setActiveIndex, updatePriceTable }) => {
+    const { name, price, priceCurrency, period, link, linkLabel, features, customButtonCode } = priceTable;
 
     const isStandard = className.includes('standard');
     const isUltimate = className.includes('ultimate');
@@ -26,26 +26,26 @@ const PriceTable = ({ priceTable, index, className, activeIndex, setActiveIndex,
         }
     }, [className, priceItem, priceAmountWrap]);
 
-    const priceAmountEl = <span className='priceAmount'>{priceCurrency}{price || 0}</span>;
-    const pricePeriodEl = <RichText className='pricePeriod' tagName='span' value={period} onChange={val => updatePriceTable('period', val)} placeholder={__('Period', 'b-pricing-table')} />;
+    const priceAmountEl = <span className='priceAmount bptbPriceAmount'>{priceCurrency}{price || 0}</span>;
+    const pricePeriodEl = <RichText className='pricePeriod bptbPricePeriod' tagName='span' value={period} onChange={val => updatePriceTable('period', val)} placeholder={__('Period', 'b-pricing-table')} />;
 
-    return <div key={index} onClick={() => setActiveIndex(index)} className={`${index === activeIndex ? 'bPlNowEditing' : ''}`} id={`priceItem-${index}`}>
-        <div className='priceItem' ref={priceItem}>
-            <RichText className='priceName' tagName='h3' value={name} onChange={val => updatePriceTable('name', val)} placeholder={__('Plan Name', 'b-pricing-table')} />
+    return <div key={index} onClick={() => setActiveIndex(index)} className={`${index === activeIndex ? 'bPlNowEditing' : ''}`} id={`${itemId}-${index}`}>
+        <div className='priceItem bptbPriceItem' ref={priceItem}>
+            <RichText className='priceName bptbPriceName' tagName='h3' value={name} onChange={val => updatePriceTable('name', val)} placeholder={__('Plan Name', 'b-pricing-table')} />
 
-            {isStandard || isUltimate ? <div className='priceAmountWrap' ref={priceAmountWrap}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}
+            {isStandard || isUltimate ? <div className='priceAmountWrap bptbPriceAmountWrap' ref={priceAmountWrap}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}
 
             <PriceFeatures features={features} />
 
-            {!isStandard && !isUltimate ? <div className='priceAmountWrap'>{priceAmountEl}</div> : ''}
+            {!isStandard && !isUltimate ? <div className='priceAmountWrap bptbPriceAmountWrap'>{priceAmountEl}</div> : ''}
             {!isBasic && <br />}
 
-            {/* {!isStandard && !isUltimate ? <div className='priceAmountWrap'>{priceAmountEl}{period ? ` /` : ''}{pricePeriodEl}</div> : ''}
+            {/* {!isStandard && !isUltimate ? <div className='priceAmountWrap bptbPriceAmountWrap'>{priceAmountEl}{period ? ` /` : ''}{pricePeriodEl}</div> : ''}
             {!isBasic && <br />} */}
 
-            {useCustomButton && customButtonCode
+            {hasCustomButton(priceTable)
                 ? <CustomButton code={customButtonCode} isBackend={true} />
-                : linkLabel && <RichText className='priceLink' tagName='a' value={linkLabel} href={sanitizeURL(link)} onChange={val => updatePriceTable('linkLabel', val)} placeholder={__('Link Label', 'b-pricing-table')} />}
+                : linkLabel && <RichText className='priceLink bptbPriceLink' tagName='a' value={linkLabel} href={sanitizeURL(link)} onChange={val => updatePriceTable('linkLabel', val)} placeholder={__('Link Label', 'b-pricing-table')} />}
         </div>
 
     </div>;

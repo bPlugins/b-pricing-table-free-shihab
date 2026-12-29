@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T09:14:25+00:00\n"
+"POT-Creation-Date: 2026-12-29T05:12:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: b-pricing-table\n"
@@ -57,7 +57,7 @@ msgid "ShortCodes"
 msgstr ""
 
 #: includes/admin/ShortCode.php:23
-#: includes/admin/ShortCode.php:156
+#: includes/admin/ShortCode.php:180
 #: build/admin/dashboard.js:1
 msgid "ShortCode"
 msgstr ""
@@ -90,15 +90,17 @@ msgstr ""
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
 msgstr ""
 
-#: includes/admin/ShortCode.php:96
-msgid "Pricing Table: this shortcode has the ID of a page or post. Create a ShortCode under Pricing Table > ShortCodes and use its ID. Only editors see this message."
+#. translators: %d: ID of the post in the shortcode.
+#: includes/admin/ShortCode.php:104
+#, php-format
+msgid "Pricing Table: the shortcode with ID %d shows nothing, because that post has no pricing table or is not public. Only people who can edit it see this message."
 msgstr ""
 
-#: includes/admin/ShortCode.php:157
+#: includes/admin/ShortCode.php:181
 msgid "Date"
 msgstr ""
 
-#: includes/admin/ShortCode.php:166
+#: includes/admin/ShortCode.php:190
 #: build/admin-post.js:1
 #: build/blocks/pricing-table/index.js:1
 msgid "Copy To Clipboard"
@@ -181,14 +183,17 @@ msgid "Open demo"
 msgstr ""
 
 #: build/admin/dashboard.js:1
+#: build/blocks/pricing-table/index.js:1
 msgid "Monthly"
 msgstr ""
 
 #: build/admin/dashboard.js:1
+#: build/blocks/pricing-table/index.js:1
 msgid "Yearly"
 msgstr ""
 
 #: build/admin/dashboard.js:1
+#: build/blocks/pricing-table/index.js:1
 msgid "Lifetime"
 msgstr ""
 
@@ -442,7 +447,6 @@ msgid "Free"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-#: build/blocks/pricing-table/index.js:1
 msgid "Pro"
 msgstr ""
 
@@ -595,6 +599,38 @@ msgid "Open Documentation →"
 msgstr ""
 
 #: build/admin/dashboard.js:1
+msgid "Pricing Table block"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Display product prices as a table."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "3 Free Layouts"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Responsive"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "No-Code"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "PRO PLAN"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Get Started"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pricing Table Block- Display Product Prices in a Beautiful, Responsive Table"
+msgstr ""
+
+#: build/admin/dashboard.js:1
 msgid "Create and display professional, responsive pricing tables in WordPress with three layouts, feature lists, and color, spacing and shadow controls — right inside the block editor."
 msgstr ""
 
@@ -615,6 +651,7 @@ msgid "Standard"
 msgstr ""
 
 #: build/admin/dashboard.js:1
+#: build/blocks/pricing-table/index.js:1
 msgid "Ultimate"
 msgstr ""
 
@@ -623,7 +660,7 @@ msgid "Create a Pricing Table"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Go to <code>Pricing Table &rarr; Add New</code>, build your table with the Pricing Table block, and publish."
+msgid "Go to <code>Pricing Table → ShortCodes → Add New</code>, build your table with the Pricing Table block, and publish."
 msgstr ""
 
 #: build/admin/dashboard.js:1
@@ -775,6 +812,106 @@ msgid "Create Pricing Table"
 msgstr ""
 
 #: build/admin/dashboard.js:1
+msgid "Security: Safer shortcode, color, spacing and custom button values."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Privacy: Google Fonts, demo frames and product data are no longer loaded from other servers."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Update: A shortcode with the ID of a page or post shows only its pricing table."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Update: Tables saved with a Pro design are no longer blurred and can be edited."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Update: The Blocks page is now a simple list."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "New: Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "New: Added Black Friday promotional banner and upgrade link."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Fix: Fixed stored XSS in Pricing Table Block."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "New Feature: Custom Button Code (Pro) - replace any plan's button with your own HTML, e.g. a PayPal Buy Now button."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Improvement: Restricted block inserter in ShortCode CPT editor to exclusively show Pricing Table blocks."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Update: freemius sdk version updated."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Fix: Shortcode Bug Fixed"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Improvement: Admin Dashboard Updated"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "New: Added 14 new industry-specific Pro Pricing Card blocks (Agency, CouponBox, Course, CoWorking, Gym, Hosting, Photographer, Price-List, Pricing-Comparison, Pricing-Slider, Restaurant, Wellness, Saas-Pricing, Salon)."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Improvement: Redesigned the Admin Dashboard with a modern Welcome page and a new Blocks Manager to enable or disable specific cards."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Improvement: Grouped all plugin blocks under a dedicated 'Pricing Table' category in the block inserter."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Fix: Fixed minor styling issues"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Text overlap issue fixed"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Currency exchange issue fixed"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Added five new professional pricing styles (Pro)"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Fix not able to write in RichText"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Fix icon size issue"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Reduce assets load"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Add translate feature"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Fix content render issue"
+msgstr ""
+
+#: build/admin/dashboard.js:1
 msgid "See All Demos"
 msgstr ""
 
@@ -791,79 +928,79 @@ msgid "Default Style Three"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Horizontal Style"
+msgid "Horizontal Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Minimal Style"
+msgid "Minimal Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Dark Style"
+msgid "Dark Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Switchable Style"
+msgid "Switchable Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Dark Minimalist Style"
+msgid "Dark Minimalist Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Pricing Comparison Style"
+msgid "Pricing Comparison Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Price List Style"
+msgid "Price List Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Pricing Slider Style"
+msgid "Pricing Slider Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Coupon Box Style"
+msgid "Coupon Box Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "SaaS Pricing Style"
+msgid "SaaS Pricing Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Web Hosting Style"
+msgid "Web Hosting Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Gym & Fitness Style"
+msgid "Gym & Fitness Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Online Course Style"
+msgid "Online Course Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Agency Style"
+msgid "Agency Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Salon & Spa Style"
+msgid "Salon & Spa Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Yoga & Wellness Style"
+msgid "Yoga & Wellness Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Restaurant & Catering Style"
+msgid "Restaurant & Catering Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Photography Packages Style"
+msgid "Photography Packages Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Co-Working Space Style"
+msgid "Co-Working Space Style (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
@@ -946,10 +1083,6 @@ msgstr ""
 
 #: build/admin/dashboard.js:1
 msgid "View Pricing Plan"
-msgstr ""
-
-#: build/admin/dashboard.js:1
-msgid "Get Started"
 msgstr ""
 
 #: build/admin/dashboard.js:1
@@ -1375,6 +1508,10 @@ msgid "Button Label: "
 msgstr ""
 
 #: build/blocks/pricing-table/index.js:1
+msgid "This plan has custom button code that is not shown: only links and PayPal forms are. Visitors see the normal button, so set its label and link here."
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
 msgid "Link:"
 msgstr ""
 
@@ -1503,6 +1640,42 @@ msgid "Pro adds typography, background, border and button design controls."
 msgstr ""
 
 #: build/blocks/pricing-table/index.js:1
+msgid "Month"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Advanced tools for teams"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Enroll Now"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "25GB Disk Space"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "25 Email Accounts"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "50GB Bandwidth"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "25 Subdomains"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Maintenance"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "New Feature of Price"
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
 msgid "Period"
 msgstr ""
 
@@ -1516,6 +1689,10 @@ msgstr ""
 
 #: build/blocks/pricing-table/index.js:1
 msgid "Copy the shortcode and use it anywhere."
+msgstr ""
+
+#: build/blocks/pricing-table/index.js:1
+msgid "Essential features for individuals"
 msgstr ""
 
 #: build/blocks/pricing-table/block.json

@@ -14,20 +14,28 @@
 	<config name="testVersion" value="7.4-"/>
 	<config name="minimum_wp_version" value="6.5"/>
 
-	<rule ref="WordPress">
-		<!-- Style only: the plugin uses short array syntax throughout. Security sniffs (escaping, nonces,
-		     sanitising, SQL) stay on. -->
-		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+	<!-- Every WordPress sniff that finds bugs: security (escaping, nonces, sanitising), SQL, API use, translation
+	     and PHP pitfalls. Spacing, naming and comment sniffs are left out: the plugin has a style of its own, and
+	     renaming public functions or files only for the style would break existing sites. -->
+	<rule ref="WordPress.Security"/>
+	<rule ref="WordPress.DB"/>
+	<rule ref="WordPress.WP"/>
+	<rule ref="WordPress.PHP">
+		<exclude name="WordPress.PHP.YodaConditions"/>
 	</rule>
+	<rule ref="WordPress.DateTime"/>
+	<rule ref="WordPress.CodeAnalysis"/>
+	<rule ref="Generic.PHP.Syntax"/>
+	<rule ref="Generic.CodeAnalysis"/>
+	<rule ref="Squiz.PHP.Eval"/>
 	<rule ref="PHPCompatibilityWP"/>
 
-	<!-- index.php is the main plugin file: renaming it would deactivate the plugin for every existing user,
-	     and it must hold both the bootstrap class and the plugin-row function. -->
-	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
-		<exclude-pattern>*/index\.php$</exclude-pattern>
+	<!-- WordPress includes render.php inside a function, so its variables are local. -->
+	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
+		<exclude-pattern>*/render\.php$</exclude-pattern>
 	</rule>
-	<rule ref="Universal.Files.SeparateFunctionsFromOO.Mixed">
-		<exclude-pattern>*/index\.php$</exclude-pattern>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>*/render\.php$</exclude-pattern>
 	</rule>
 
 	<rule ref="WordPress.WP.I18n">

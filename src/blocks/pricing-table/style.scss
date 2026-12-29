@@ -5,15 +5,15 @@ $primaryColor: #4527a4;
   font-family: dashicons !important;
 }
 
-// The class names stay in the HTML as they were; only this table's own grid is styled.
-@for $i from 1 through 12 {
+// The columns control stops at 6. The class names stay in the HTML as they were; only this table's own grid is styled.
+@for $i from 1 through 6 {
   :where(.bptbPricingTables).columns-#{$i} {
     grid-template-columns: repeat(#{$i}, minmax(240px, 1fr));
   }
 }
 
 @media (max-width: 768px) {
-  @for $i from 1 through 12 {
+  @for $i from 1 through 6 {
     :where(.bptbPricingTables).columns-tablet-#{$i} {
       grid-template-columns: repeat(#{$i}, minmax(240px, 1fr));
     }
@@ -21,7 +21,7 @@ $primaryColor: #4527a4;
 }
 
 @media (max-width: 576px) {
-  @for $i from 1 through 12 {
+  @for $i from 1 through 6 {
     :where(.bptbPricingTables).columns-mobile-#{$i} {
       grid-template-columns: repeat(#{$i}, minmax(240px, 1fr));
     }

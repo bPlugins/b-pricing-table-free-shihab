@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 
 import PriceFeatures from '../Common/PriceFeatures';
-import CustomButton from '../Common/CustomButton';
+import CustomButton, { hasCustomButton } from '../Common/CustomButton';
 import { prefix } from '../../../../utils/data';
 import { sanitizeURL, sanitizeRichText } from '../../../../utils/sanitize';
 
-const PricingTable = ({ attributes, id, isBasic, isStandard, isUltimate }) => {
+const PricingTable = ({ attributes, id, itemId, isBasic, isStandard, isUltimate }) => {
 	const { pricingTables, columns } = attributes;
 
 	useEffect(() => {
@@ -66,7 +66,7 @@ const PricingTable = ({ attributes, id, isBasic, isStandard, isUltimate }) => {
 
 	// Single Price Table
 	const PriceTable = ({ priceTable, index }) => {
-		const { name, price, priceCurrency, period, link, linkLabel, isLinkNewTab, features, useCustomButton, customButtonCode } = priceTable;
+		const { name, price, priceCurrency, period, link, linkLabel, isLinkNewTab, features, customButtonCode } = priceTable;
 		const priceTableEl = useRef(null);
 		const priceAmountWrapEl = useRef(null);
 
@@ -80,28 +80,28 @@ const PricingTable = ({ attributes, id, isBasic, isStandard, isUltimate }) => {
 			}
 		}, []);
 
-		const priceAmountEl = <span className='priceAmount'>{priceCurrency}{price}</span>;
-		const pricePeriodEl = <span className='pricePeriod' dangerouslySetInnerHTML={{ __html: sanitizeRichText(period) }} />;
+		const priceAmountEl = <span className='priceAmount bptbPriceAmount'>{priceCurrency}{price}</span>;
+		const pricePeriodEl = <span className='pricePeriod bptbPricePeriod' dangerouslySetInnerHTML={{ __html: sanitizeRichText(period) }} />;
 
-		return <div key={index} id={`priceItem-${index}`}>
-			<div className='priceItem' ref={priceTableEl}>
-				<h3 className='priceName' dangerouslySetInnerHTML={{ __html: sanitizeRichText(name) }} />
+		return <div key={index} id={`${itemId}-${index}`}>
+			<div className='priceItem bptbPriceItem' ref={priceTableEl}>
+				<h3 className='priceName bptbPriceName' dangerouslySetInnerHTML={{ __html: sanitizeRichText(name) }} />
 
-				{isStandard || isUltimate ? <div className='priceAmountWrap' ref={priceAmountWrapEl}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}
+				{isStandard || isUltimate ? <div className='priceAmountWrap bptbPriceAmountWrap' ref={priceAmountWrapEl}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}
 
 				<PriceFeatures features={features} />
 
 				{/* {!isStandard && !isUltimate ? 
-				<div className='priceAmountWrap'>{priceAmountEl}{period ? ` /` : ''}{pricePeriodEl}</div> :''} */}
+				<div className='priceAmountWrap bptbPriceAmountWrap'>{priceAmountEl}{period ? ` /` : ''}{pricePeriodEl}</div> :''} */}
 
 				{!isStandard && !isUltimate ? 
-				<div className='priceAmountWrap'>{priceAmountEl}</div> : ""}
+				<div className='priceAmountWrap bptbPriceAmountWrap'>{priceAmountEl}</div> : ""}
 
 				{!isBasic && <br />}
 
-				{useCustomButton && customButtonCode
+				{hasCustomButton(priceTable)
 					? <CustomButton code={customButtonCode} />
-					: linkLabel && <a className='priceLink' href={sanitizeURL(link)} {...(isLinkNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})} dangerouslySetInnerHTML={{ __html: sanitizeRichText(linkLabel) }} />}
+					: linkLabel && <a className='priceLink bptbPriceLink' href={sanitizeURL(link)} {...(isLinkNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})} dangerouslySetInnerHTML={{ __html: sanitizeRichText(linkLabel) }} />}
 			</div>
 		</div>;
 	}

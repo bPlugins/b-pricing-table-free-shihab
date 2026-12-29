@@ -41,7 +41,9 @@ module.exports = {
 					use.length - 1,
 					0,
 					path.resolve(__dirname, 'tools/strip-google-fonts-loader.js'),
-					path.resolve(__dirname, 'tools/scope-utility-classes-loader.js')
+					path.resolve(__dirname, 'tools/scope-utility-classes-loader.js'),
+					// Unused and global rules of bpl-tools. See tools/clean-shared-css-loader.js.
+					path.resolve(__dirname, 'tools/clean-shared-css-loader.js')
 				);
 				return { ...rule, use };
 			}),
@@ -58,6 +60,19 @@ module.exports = {
 				include: path.resolve(__dirname, '../bpl-tools/Components/Device'),
 				enforce: 'pre',
 				use: [path.resolve(__dirname, 'tools/translate-device-labels-loader.js')]
+			},
+			// The plugin's own class on popovers. See tools/own-popover-class-loader.js.
+			{
+				test: /\.js$/,
+				include: path.resolve(__dirname, '../bpl-tools/Components'),
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'tools/own-popover-class-loader.js')]
+			},
+			// Leaves out unused icons and code of bpl-tools. See tools/drop-unused-code-loader.js.
+			{
+				include: ['utils/icons.js', 'utils/common.js', 'Admin/utils/icons.js', 'Admin/Pricing/Base.js', 'Admin/Demos/index.js'].map(f => path.resolve(__dirname, '../bpl-tools', f)),
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'tools/drop-unused-code-loader.js')]
 			},
 			// Adds the plugin's text domain to bpl-tools strings. See tools/add-text-domain-loader.js.
 			{

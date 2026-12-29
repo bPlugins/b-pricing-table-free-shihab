@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createInterpolateElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 
@@ -30,7 +31,7 @@ const ThemeIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' wi
  * @param {string}   [props.title='Getting Started']
  * @param {string}   [props.subtitle="Pick how you'd like to embed your output — the steps below adapt to your editor."]
  * @param {Array}    [props.tabs]    - Array of { key, label, icon, steps:[{ num, title, body, link?:{ url, label } }] }.
- *                                     Step `body` is rendered with dangerouslySetInnerHTML so it can include inline <code>.
+ *                                     Step `body` may contain <code> and <strong>; any other markup shows as text.
  *                                     Supplied by the consumer (see src/admin/utils/data.js); nothing renders without it.
  * @returns {JSX.Element}
  */
@@ -79,7 +80,7 @@ const GettingStartedTabs = ({
 
                                     <div className='bptbGsStepBody'>
                                         <h3>{step.title}</h3>
-                                        <p dangerouslySetInnerHTML={{ __html: step.body }} />
+                                        <p>{createInterpolateElement(step.body, { code: <code />, strong: <strong /> })}</p>
                                         {step.link && <a className='bptbGsLink' href={step.link.url}>{step.link.label} →</a>}
                                     </div>
                                 </div>

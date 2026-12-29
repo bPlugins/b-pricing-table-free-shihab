@@ -30,19 +30,20 @@ class BPTB_Free_Shortcode {
 				'not_found'		=> __( 'Sorry, we couldn\'t find the ShortCode you are looking for.', 'b-pricing-table' )
 			],
 			'public'				=> false,
-			'show_ui'				=> true, //editor a shortcode ui show or not
-			'show_in_rest'			=> true, //If true, blocks can be used in Gutenberg. If false, posts will only be displayed in the classic editor.
-			'publicly_queryable'	=> false, //mane frontend shortcode aer ui ta dekabe ki na
-			'show_in_menu'			=> 'b-pricing-table',
+			'show_ui'				=> true,
+			'show_in_rest'			=> true, // Needed for the block editor.
+			'publicly_queryable'	=> false,
+			// Only administrators can open the Pricing Table menu. Under a parent page they cannot open, WordPress would
+			// refuse the list to Editors too, so they get a menu of its own.
+			'show_in_menu'			=> current_user_can( 'manage_options' ) ? 'b-pricing-table' : true,
+			'menu_icon'				=> 'dashicons-editor-table',
 			'exclude_from_search'	=> true,
-			'menu_position'			=> 14,
-			'has_archive'			=> false, //false
+			'has_archive'			=> false,
 			'hierarchical'			=> false,
 			'capability_type'		=> 'page',
 			'rewrite'				=> [ 'slug' => 'bptb' ],
 			'supports'				=> [ 'title', 'editor' ],
-			'template' => [ [ 'bptb/pricing-table' ] ],
-			// 'template_lock'			=> 'all', 
+			'template'				=> [ [ 'bptb/pricing-table' ] ],
 		] ); // Register Post Type
 	}
 
@@ -55,9 +56,14 @@ class BPTB_Free_Shortcode {
 			return '';
 		}
 
-		// Only ShortCode posts. Up to 2.1.7 the ID of a page or post worked too.
+		// The ID of a page or post worked up to 2.1.7. It still shows the first pricing table of a post that everyone
+		// can open, and never any other content.
 		if ( $this->post_type !== $post->post_type ) {
-			return $this->wrongIdNotice( $post );
+			if ( 'publish' === $post->post_status && is_post_type_viewable( $post->post_type ) && !post_password_required( $post ) ) {
+				return $this->displayContent( $post );
+			}
+
+			return $this->emptyNotice( $post );
 		}
 
 		if ( post_password_required( $post ) ) {
@@ -69,7 +75,7 @@ class BPTB_Free_Shortcode {
 				return $this->displayContent( $post );
 
 			case 'private':
-				if ( current_user_can( 'read_private_posts' ) ) {
+				if ( current_user_can( 'read_post', $post_id ) ) {
 					return $this->displayContent( $post );
 				}
 				return '';
@@ -87,13 +93,17 @@ class BPTB_Free_Shortcode {
 		}
 	}
 
-	// Tells people who can edit the other post why its table is not shown. Visitors see nothing.
-	function wrongIdNotice( $post ){
-		if ( !current_user_can( 'edit_post', $post->ID ) || !$this->findPricingBlock( parse_blocks( $post->post_content ) ) ) {
+	// Tells people who can edit the post why its shortcode shows nothing. Visitors see nothing.
+	function emptyNotice( $post ){
+		if ( !current_user_can( 'edit_post', $post->ID ) ) {
 			return '';
 		}
 
-		return '<p><strong>' . esc_html__( 'Pricing Table: this shortcode has the ID of a page or post. Create a ShortCode under Pricing Table > ShortCodes and use its ID. Only editors see this message.', 'b-pricing-table' ) . '</strong></p>';
+		return '<p><strong>' . esc_html( sprintf(
+			// translators: %d: ID of the post in the shortcode.
+			__( 'Pricing Table: the shortcode with ID %d shows nothing, because that post has no pricing table or is not public. Only people who can edit it see this message.', 'b-pricing-table' ),
+			$post->ID
+		) ) . '</strong></p>';
 	}
 
 	function displayContent( $post ){
@@ -104,7 +114,7 @@ class BPTB_Free_Shortcode {
 		$block = $this->getDisplayBlock( $post );
 
 		if ( !$block ) {
-			return '';
+			return $this->emptyNotice( $post );
 		}
 
 		$this->rendering[ $post->ID ] = true;
@@ -131,15 +141,29 @@ class BPTB_Free_Shortcode {
 		return $this->findPricingBlock( $blocks );
 	}
 
-	// The first block of this plugin, also inside other blocks (Group, Columns).
-	function findPricingBlock( $blocks ){
+	// The first block of this plugin, also inside other blocks (Group, Columns) and published synced patterns.
+	function findPricingBlock( $blocks, $patterns = [] ){
 		foreach ( $blocks as $block ) {
 			if ( 0 === strpos( (string) ( $block['blockName'] ?? '' ), 'bptb/' ) ) {
 				return $block;
 			}
 
+			$pattern_id = 'core/block' === $block['blockName'] ? absint( $block['attrs']['ref'] ?? 0 ) : 0;
+
+			if ( $pattern_id && !in_array( $pattern_id, $patterns, true ) ) {
+				$pattern = get_post( $pattern_id );
+
+				if ( $pattern && 'wp_block' === $pattern->post_type && 'publish' === $pattern->post_status && !$pattern->post_password ) {
+					$inner = $this->findPricingBlock( parse_blocks( $pattern->post_content ), array_merge( $patterns, [ $pattern_id ] ) );
+
+					if ( $inner ) {
+						return $inner;
+					}
+				}
+			}
+
 			if ( !empty( $block['innerBlocks'] ) ) {
-				$inner = $this->findPricingBlock( $block['innerBlocks'] );
+				$inner = $this->findPricingBlock( $block['innerBlocks'], $patterns );
 
 				if ( $inner ) {
 					return $inner;
@@ -161,16 +185,14 @@ class BPTB_Free_Shortcode {
 	// *Adjusted with post.js  //And the short code copies it with this function.
 	function manageBPTBPostsCustomColumns( $column_name, $post_ID ) {
 		if ( $column_name == 'shortcode' ) {
-			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_ID ) . '">
+			echo '<div class="bptbAdminShortcode" id="bptbAdminShortcode-' . esc_attr( $post_ID ) . '">
 				<input value="[bptb id=' . esc_attr( $post_ID ) . ']" onclick="bptbCopyShortcode(\'' . esc_attr( $post_ID ) . '\')">
-				<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'b-pricing-table' ) . '</span>
+				<span class="bptbTooltip">' . esc_html__( 'Copy To Clipboard', 'b-pricing-table' ) . '</span>
 			</div>';
 		}
 	}
 
-	// তুমি দুইটিই রাখলে—'show_in_rest' => true → Gutenberg স্বাভাবিকভাবে চলবে. use_block_editor_for_post → নিশ্চিত করে যে কোনো conflict থাকলেও Gutenberg এই CPT এর জন্য active থাকবে
-	// যদি show_in_rest = true → filter technically লাগবে না, tobe  শুধু safety বা future-proofing জন্য রাখা হতে পারে।
-
+	// Keeps the block editor for ShortCode posts, also when another plugin turns it off.
 	function useBlockEditorForPost( $use, $post ){
 		if ( is_object( $post ) && isset( $post->post_type ) && $this->post_type === $post->post_type ) {
 			return true;
@@ -183,7 +205,8 @@ class BPTB_Free_Shortcode {
 
 		if( ( 'edit.php' === $hook || 'post.php' === $hook ) && $screen && $this->post_type === $screen->post_type ){
 			wp_enqueue_style( 'bptb-admin-post', BPTB_FREE_DIR_URL . 'build/admin-post.css', [], BPTB_FREE_VERSION );
-			wp_enqueue_script( 'bptb-admin-post', BPTB_FREE_DIR_URL . 'build/admin-post.js', [], BPTB_FREE_VERSION, true );
+			$asset = require BPTB_FREE_DIR_PATH . 'build/admin-post.asset.php';
+			wp_enqueue_script( 'bptb-admin-post', BPTB_FREE_DIR_URL . 'build/admin-post.js', $asset['dependencies'], $asset['version'], true );
 			wp_set_script_translations( 'bptb-admin-post', 'b-pricing-table', BPTB_FREE_DIR_PATH . 'languages' );
 	  }
 	}

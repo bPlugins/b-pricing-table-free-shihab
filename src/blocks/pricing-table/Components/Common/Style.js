@@ -1,8 +1,9 @@
 import { getMultiShadowCSS, getShadowCSS, getSpaceCSS } from '../../../../../../bpl-tools/utils/getCSS';
 import { sanitizeCSSValue } from '../../../../../../bpl-tools/utils/common';
 import { prefix } from '../../../../utils/data';
+import { getDeclaration, isValidCSS } from '../../../../utils/css';
 
-const Style = ({ attributes, id, isStandard }) => {
+const Style = ({ attributes, id, itemId, isStandard }) => {
 	const { pricingTables = [], columnGap, rowGap, textAlign, padding, shadow } = attributes;
 
 	const mainSl = `#${id}`;
@@ -12,40 +13,44 @@ const Style = ({ attributes, id, isStandard }) => {
 	const shadows = Array.isArray(shadow) ? shadow : [shadow, ...(Array.isArray(shadow?.more) ? shadow.more : [])];
 	const shadowCSS = 1 < shadows.length ? getMultiShadowCSS(shadows) : getShadowCSS(shadows[0]);
 
+	const gaps = [rowGap, columnGap].map(sanitizeCSSValue);
+	const isGaps = gaps.every(gap => isValidCSS('row-gap', gap));
+
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 		${tableSl}{
-			grid-gap: ${sanitizeCSSValue(rowGap)} ${sanitizeCSSValue(columnGap)};
-			text-align: ${sanitizeCSSValue(textAlign)};
+			${isGaps ? `grid-gap: ${gaps.join(' ')};` : ''}
+			${getDeclaration('text-align', sanitizeCSSValue(textAlign))}
 			padding: ${isStandard ? '30px 0' : '0'}
 		}
 
 		${tableSl} .priceItem{
-			padding: ${getSpaceCSS(padding)};
-			box-shadow: ${shadowCSS};
+			${getDeclaration('padding', getSpaceCSS(padding))}
+			${getDeclaration('box-shadow', shadowCSS)}
 		}
 
 		${pricingTables?.map((priceTable, index) => {
-			const color = sanitizeCSSValue(priceTable.color);
+			const savedColor = sanitizeCSSValue(priceTable?.color);
+			const color = isValidCSS('color', savedColor) ? savedColor : '';
 
-			const defPriceTableSelect = `${tableSl} #priceItem-${index} .priceItem`;
-			const priceTableSelect = hasClass => `${mainSl}.is-style-${hasClass} .${prefix} #priceItem-${index} .priceItem`;
+			const defPriceTableSelect = `${tableSl} #${itemId}-${index} .priceItem`;
+			const priceTableSelect = hasClass => `${mainSl}.is-style-${hasClass} .${prefix} #${itemId}-${index} .priceItem`;
 
 			return `
 				${defPriceTableSelect} .priceName,
 				${priceTableSelect('basic')} .priceAmountWrap,
 				${priceTableSelect('standard')} .priceAmountWrap{
-					color: ${color};
+					${color && `color: ${color};`}
 				}
 				${defPriceTableSelect} .priceLink,
 				${priceTableSelect('basic')} .priceName,
 				${priceTableSelect('standard')}::before,
 				${priceTableSelect('ultimate')} .priceAmountWrap{
 					color: #fff;
-					background-color: ${color};
+					${color && `background-color: ${color};`}
 				}
 				${priceTableSelect('basic')} .priceName::before{
-					border-top-color: ${color};
+					${color && `border-top-color: ${color};`}
 				}
 			`;
 		}).join(' ')}

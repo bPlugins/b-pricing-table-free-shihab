@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { __ } from '@wordpress/i18n';
 import { useBlockProps } from '@wordpress/block-editor';
 import { produce } from 'immer';
 import Settings from './Settings/Settings';
@@ -33,15 +34,15 @@ const addMissingFields = attributes => produce(attributes, draft => {
         table.prices = {
           monthly: {
             amount: 20.99,
-            label: 'Monthly',
+            label: __('Monthly', 'b-pricing-table'),
           },
           annual: {
             amount: 40.99,
-            label: 'Yearly',
+            label: __('Yearly', 'b-pricing-table'),
           },
           lifetime: {
             amount: 60.99,
-            label: 'Lifetime',
+            label: __('Lifetime', 'b-pricing-table'),
           },
         };
       }
@@ -52,7 +53,7 @@ const addMissingFields = attributes => produce(attributes, draft => {
         table.id = false;
       }
       if (!('description' in table)) {
-        table.description = 'Essential features for individuals';
+        table.description = __('Essential features for individuals', 'b-pricing-table');
       }
       if (!('linkIcon' in table)) {
         table.linkIcon = '<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.707 9.293l-5-5a.999.999 0 10-1.414 1.414L14.586 9H3a1 1 0 100 2h11.586l-3.293 3.293a.999.999 0 101.414 1.414l5-5a.999.999 0 000-1.414z"></path></svg>';
@@ -75,8 +76,15 @@ const addMissingFields = attributes => produce(attributes, draft => {
 });
 
 
+// A card that was saved empty, or with a feature list that is not a list, opens as an empty card and can be removed.
+const isCard = card => !!card && 'object' === typeof card && (undefined === card.features || Array.isArray(card.features));
+const repairCards = attributes => !Array.isArray(attributes.pricingTables) || attributes.pricingTables.every(isCard)
+  ? attributes
+  : { ...attributes, pricingTables: attributes.pricingTables.map(card => isCard(card) ? card : { ...('object' === typeof card ? card : {}), features: [] }) };
+
 const Edit = props => {
-  const { attributes, setAttributes: saveAttributes, clientId, device, currentPostId, bptbType} = props;
+  const { attributes: savedAttributes, setAttributes: saveAttributes, clientId, device, currentPostId, bptbType} = props;
+  const attributes = useMemo(() => repairCards(savedAttributes), [savedAttributes]);
   const { pricingTables } = attributes;
 
   // What is shown: the saved attributes, or for a table saved with a Pro theme its price in the Free layout.
@@ -86,9 +94,12 @@ const Edit = props => {
   const className = `${blockProps.className}${needsStandardStyle(attributes) ? ' is-style-standard' : ''}`;
 
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedIndex, setActiveIndex] = useState(0);
+  // Undo can remove the selected card, then the last one is selected.
+  const activeIndex = Math.max(0, Math.min(selectedIndex, (pricingTables?.length || 0) - 1));
 
   const id = `${prefix}-${clientId}`;
+  const itemId = `${id}-priceItem`;
 
   // The fields are added with the first change, so opening a post does not mark it as changed.
   const setAttributes = changes => saveAttributes(addMissingFields({ ...attributes, ...changes }));
@@ -96,6 +107,10 @@ const Edit = props => {
 
 
   const updatePriceTable = (type, val, otherIndex = false, otherType = false) => {
+    if (!pricingTables?.[activeIndex]) {
+      return;
+    }
+
     // Price and period of a table saved with a Pro theme are kept in prices[cycle].
     const cycle = ['price', 'period'].includes(type) ? getPriceCycle(attributes, pricingTables[activeIndex]) : null;
 
@@ -140,6 +155,7 @@ const Edit = props => {
         <Style
           attributes={attributes}
           id={id}
+          itemId={itemId}
           isStandard={isStandard}
           device={device}
         />
@@ -152,6 +168,7 @@ const Edit = props => {
           <PriceTables
             {...{
               attributes: displayAttributes,
+              itemId,
               className,
               device,
               activeIndex,

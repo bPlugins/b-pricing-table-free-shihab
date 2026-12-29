@@ -38,6 +38,7 @@ const General = props => {
     linkLabel,
     link,
     isLinkNewTab,
+    isCodeHidden,
     isBasic,
     color,
     device,
@@ -134,6 +135,8 @@ const General = props => {
               <Label className="">{__('Button Label: ', 'b-pricing-table')}</Label>
               <TextControl value={linkLabel} onChange={val => updatePriceTable('linkLabel', val)} />
             </PanelRow>
+
+            {isCodeHidden && <small>{__('This plan has custom button code that is not shown: only links and PayPal forms are. Visitors see the normal button, so set its label and link here.', 'b-pricing-table')}</small>}
 
             <Label>{__('Link:', 'b-pricing-table')}</Label>
             <TextControl value={link} onChange={val => updatePriceTable('link', val)} />

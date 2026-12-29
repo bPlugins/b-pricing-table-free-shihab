@@ -90,15 +90,23 @@ Pricing Table Block is a modern and lightweight WordPress plugin that allows you
 
 == External Services ==
 
-The plugin does not contact any other server on its own, neither on your site nor in the admin area. It connects to these services only when an administrator clicks a link:
+The plugin itself does not contact any other server, neither on your site nor in the admin area. These are the cases in which a browser connects to another service:
+
+= PayPal =
+Only if a table was saved with custom button code from PayPal (made with Pricing Table Pro or an earlier version). The page then shows that code: a visitor's browser loads the button image from the address in the code (usually paypalobjects.com), which receives the usual connection data such as the IP address. When the visitor clicks the button, the form with your button ID or item and price is sent to paypal.com. Tables without such code never contact PayPal.
+[Terms](https://www.paypal.com/us/legalhub/useragreement-full), [Privacy](https://www.paypal.com/us/legalhub/privacy-full)
 
 = Freemius Checkout =
-A purchase button on the plugin's Pricing or Feature Comparison page opens the Freemius checkout (checkout.freemius.com) to buy Pricing Table Pro. Your browser then sends its usual connection data, the product and plan you chose, and what you enter in the checkout form.
+When an administrator clicks: a purchase button on the plugin's Pricing or Feature Comparison page opens the Freemius checkout (checkout.freemius.com) to buy Pricing Table Pro. Your browser then sends its usual connection data, the product and plan you chose, and what you enter in the checkout form.
 [Terms](https://freemius.com/terms/), [Privacy](https://freemius.com/privacy/)
 
 = bPlugins Websites =
-Demo, documentation, support and pricing links open pages on bblockswp.com and bplugins.com in a new tab.
+When an administrator clicks: demo, documentation, support and pricing links open pages on bblockswp.com and bplugins.com in a new tab. The browser sends its usual connection data.
 [Terms](https://bplugins.com/terms-of-service/), [Privacy](https://bplugins.com/privacy-policy/)
+
+= Facebook and WordPress.org =
+When an administrator clicks: "Join Now" on the Welcome page opens our user group on facebook.com, and "Leave a Review" opens the plugin's review page on wordpress.org. The browser sends its usual connection data.
+Facebook: [Terms](https://www.facebook.com/legal/terms), [Privacy](https://www.facebook.com/privacy/policy/). WordPress.org: [Privacy](https://wordpress.org/about/privacy/)
 
 == Source Code and Build ==
 
@@ -159,7 +167,7 @@ You can use unlimited times as you want.
 
 = Is the plugin translation-ready? =
 
-Yes, it's fully localized and translation-ready.
+Yes, all texts of the plugin can be translated. A template file is in the `languages` folder.
 
 = Where can I get support? =
 
@@ -198,13 +206,18 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 2.1.8 =
 * Security: Safer shortcode, color and spacing values, and block output.
-* Security: The shortcode shows ShortCode posts only. The ID of a page or post no longer works.
-* Security: Forms in custom button code are shown only when they send to PayPal.
+* Security: A shortcode with the ID of a page or post shows only its first pricing table, and only if everyone can open that page. Other content of the page is not shown.
+* Security: Forms in custom button code are shown only when they send to PayPal. A card with a form of another provider shows its normal button.
+* Security: Links, buttons and colors in a table cannot cover or restyle the rest of the page.
 * Privacy: Google Fonts, demo frames and product data are no longer loaded from other servers.
 * Update: Removed the Freemius opt-in, the sale page, the promotional banner and the Our Plugins page.
 * Update: Tables saved with a Pro design are no longer blurred. They show in the Standard layout with their own price and can be edited. The Pro design is kept and returns when Pricing Table Pro is active.
 * Update: The dashboard Blocks page is now a simple list. The on/off switches, which did not work, are gone.
+* Update: A ShortCode post without a pricing table shows nothing. If it holds several tables, the first one shows.
+* Update: The ShortCode editor allows all blocks again.
 * Update: Immer 11.2.26 and React Router 7.18.8.
+* Fix: Editors can open the ShortCodes list. It is a menu of its own for them.
+* Fix: Text in square brackets in a plan name no longer hides the table.
 * Fix: "Add New Price" selects the new card, and its button no longer links to our website.
 * Fix: The dashboard Welcome page opens on WordPress 6.5.
 * Fix: The block works on the Widgets screen.
@@ -213,7 +226,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Fix: Clearing a price gives 0 instead of an empty price.
 * Fix: The tablet preview in the editor uses the tablet columns.
 * Fix: The text toolbar no longer covers the block toolbar.
-* Fix: A table wider than the screen scrolls by itself instead of the whole page.
+* Fix: In most themes a table wider than the screen scrolls by itself instead of the whole page.
 * Fix: Plan names, prices and features are readable without JavaScript.
 * Fix: Opening a post no longer marks it as changed.
 * Fix: No PHP warning when a shortcode has no id or points to an empty post.
@@ -252,7 +265,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 = 2.0.3 – 22 May 2026 =
 * Admin dashborad updated
 * Card style bug fixed
-* Toggle new style added
+* Toggle new style added (Pro)
 * Shotcode ui updated
 
 = 2.0.2 =
@@ -264,7 +277,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Currency exchange issue fixed
 
 = 2.0.0 =
-* Added New Five Style
+* Added New Five Style (Pro)
 
 = 1.0.8 =
 * Fix not able to write in RichText
@@ -298,7 +311,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 == Upgrade Notice ==
 
 = 2.1.8 =
-WordPress.org guideline and security update. Your tables, shortcodes and settings are kept.
+WordPress.org guideline and security update. Your saved tables stay as they are. A shortcode with a page or post ID now shows only the first pricing table of that page, and button forms that do not go to PayPal are replaced by the normal button.
 
 = 2.1.3 - 4 July 2026 =  
 * Improvement: Optimized the ShortCode editor to exclusively support B-Pricing Table blocks.

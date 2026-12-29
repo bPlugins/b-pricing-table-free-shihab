@@ -45,7 +45,7 @@ class BPTB_Free_Admin_Menu {
 		if( strpos( $hook, 'b-pricing-table' ) ){
 			wp_enqueue_style( 'bptb-admin-dashboard', BPTB_FREE_DIR_URL . 'build/admin/dashboard.css', [], BPTB_FREE_VERSION );
 			$asset = require BPTB_FREE_DIR_PATH . 'build/admin/dashboard.asset.php';
-			wp_enqueue_script( 'bptb-admin-dashboard', BPTB_FREE_DIR_URL . 'build/admin/dashboard.js', array_merge( $asset['dependencies'], [ 'wp-util', 'wp-core-data' ] ), $asset['version'], true );
+			wp_enqueue_script( 'bptb-admin-dashboard', BPTB_FREE_DIR_URL . 'build/admin/dashboard.js', array_merge( $asset['dependencies'], [ 'wp-core-data' ] ), $asset['version'], true );
 			wp_set_script_translations( 'bptb-admin-dashboard', 'b-pricing-table', BPTB_FREE_DIR_PATH . 'languages' );
 		}
 	}

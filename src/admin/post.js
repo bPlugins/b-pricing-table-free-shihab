@@ -1,14 +1,18 @@
 // !Adjusted with post.scss
+import { __ } from '@wordpress/i18n';
+
 import './post.scss';
 
 window.bptbCopyShortcode = id => {
-	var input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
-	var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
+	const input = document.querySelector(`#bptbAdminShortcode-${id} input`);
+	const tooltip = document.querySelector(`#bptbAdminShortcode-${id} .bptbTooltip`);
+
 	input.select();
 	input.setSelectionRange(0, 30);
 	document.execCommand('copy');
-	tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'b-pricing-table');
+
+	tooltip.textContent = __('Copied Successfully!', 'b-pricing-table');
 	setTimeout(() => {
-		tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'b-pricing-table');
+		tooltip.textContent = __('Copy To Clipboard', 'b-pricing-table');
 	}, 1500);
-}
+};

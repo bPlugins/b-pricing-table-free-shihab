@@ -17,9 +17,7 @@ const ProCard = ({ title, text }) => {
   }
 
   return (
-    <div className="bPlAdvertiseCard getPro">
-      <div className="badge">{__('Pro', 'b-pricing-table')}</div>
-
+    <div className="bPlAdvertiseCard bptbProCard">
       <h4>{title}</h4>
       <p>{text}</p>
 

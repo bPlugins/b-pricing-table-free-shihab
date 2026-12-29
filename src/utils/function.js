@@ -97,7 +97,7 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
         <Label className="mt5">{label}</Label>
         <Dropdown
           className="bPlDropdownContainer"
-          contentClassName="bPlDropdownPopover"
+          contentClassName="bPlDropdownPopover bptbDropdownPopover"
           popoverProps={{ placement: "bottom-end" }}
           renderToggle={({ isOpen, onToggle }) => (
             <Button

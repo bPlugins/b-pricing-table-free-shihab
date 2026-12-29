@@ -1,3 +1,5 @@
+import { cleanStyle } from './css';
+
 // Protocols allowed in user-provided URLs. Mirrors WordPress's default wp_allowed_protocols().
 const ALLOWED_PROTOCOLS = [
 	'http', 'https', 'ftp', 'ftps', 'mailto', 'news', 'irc', 'irc6', 'ircs', 'gopher', 'nntp', 'feed',
@@ -57,6 +59,11 @@ export const sanitizeRichText = input => {
 
 		[...node.attributes].forEach(attr => {
 			const name = attr.name.toLowerCase();
+
+			if ('style' === name) {
+				cleanStyle(node);
+				return;
+			}
 
 			if ((!ALLOWED_ATTRS.includes(name) && !name.startsWith('aria-')) || (URL_ATTRS.includes(name) && !isSafeURL(attr.value))) {
 				node.removeAttribute(attr.name);
