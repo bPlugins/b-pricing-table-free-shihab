@@ -3,7 +3,7 @@
  *
  * It lets the minifier leave out what this plugin does not use: icon constants are marked as free of side
  * effects, and so is the shared SVG sanitizer object, which also loses its file loader sanitizeFile().
- * On the Pricing page the checkout badge gets the shield icon, and the --accent variable of the Demos page gets
+ * The --accent variable of the Demos page gets
  * the plugin's prefix (see clean-shared-css-loader.js). bpl-tools itself is not edited.
  */
 module.exports = function dropUnusedCode( source ) {
@@ -16,10 +16,8 @@ module.exports = function dropUnusedCode( source ) {
 		out = source
 			.replace( /\n\s*\/\/ Sanitize from a File[^\n]*\n\tasync sanitizeFile\([\s\S]*?\n\t\}(?=\r?\n)/, '' )
 			.replace( '= new SVGSanitizer()', '= /*#__PURE__*/ new SVGSanitizer()' );
-	} else if ( file.endsWith( '/Demos/index.js' ) ) {
-		out = source.replace( /'--accent'/g, "'--bptb-accent'" );
 	} else {
-		out = source.replace( /\blockIcon\b/g, 'shieldIcon' );
+		out = source.replace( /'--accent'/g, "'--bptb-accent'" );
 	}
 
 	if ( out === source ) {

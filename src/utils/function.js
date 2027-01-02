@@ -94,7 +94,7 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
     } = shadow[activeIndex] || {};
     return (
       <PanelRow className={`bPlDropdown ${className}`}>
-        <Label className="mt5">{label}</Label>
+        <Label className="bPlMT5">{label}</Label>
         <Dropdown
           className="bPlDropdownContainer"
           contentClassName="bPlDropdownPopover bptbDropdownPopover"
@@ -189,7 +189,7 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
                       onChange={(val) => updateShadow("isInset", val)}
                     />
                   )}
-                  <PanelRow className="itemAction mt20">
+                  <PanelRow className="itemAction bPlMT20">
                     {shadow.length > 1 && (
                       <Button className="removeItem" onClick={removeShadow}>
                         <Dashicon icon="no" /> {__("Remove", "b-pricing-table")}

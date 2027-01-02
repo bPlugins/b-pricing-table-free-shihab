@@ -72,19 +72,19 @@ const General = props => {
 
             <NumberControl
               step={0.01}
-              className="mt10"
+              className="bPlMT10"
               label={__('Price:', 'b-pricing-table')}
               labelPosition="left"
               value={price}
               onChange={val => updatePriceTable('price', parseFloat(val) || 0)}
             />
 
-            <PanelRow className="mt10">
+            <PanelRow className="bPlMT10">
               <Label className="">{__('Currency:', 'b-pricing-table')}</Label>
               <TextControl value={priceCurrency} onChange={val => updatePriceTable('priceCurrency', val)} />
             </PanelRow>
 
-            <PanelRow className="mt10">
+            <PanelRow className="bPlMT10">
               <Label className="">{__('Period:', 'b-pricing-table')}</Label>
               <TextControl value={period} onChange={val => updatePriceTable('period', val)} />
             </PanelRow>
@@ -124,14 +124,14 @@ const General = props => {
               );
             })}
 
-            <div className="addItem addFeature mt5">
+            <div className="addItem addFeature bPlMT5">
               <Button className="addItem" label={__('Add New Feature', 'b-pricing-table')} onClick={addFeature}>
                 <Dashicon icon="plus" />
                 {__('Add New Feature', 'b-pricing-table')}
               </Button>
             </div>
 
-            <PanelRow className="mt20">
+            <PanelRow className="bPlMT20">
               <Label className="">{__('Button Label: ', 'b-pricing-table')}</Label>
               <TextControl value={linkLabel} onChange={val => updatePriceTable('linkLabel', val)} />
             </PanelRow>
@@ -142,7 +142,7 @@ const General = props => {
             <TextControl value={link} onChange={val => updatePriceTable('link', val)} />
 
             <ToggleControl
-              className="mt10"
+              className="bPlMT10"
               label={__('Open link in a new tab', 'b-pricing-table')}
               checked={!!isLinkNewTab}
               onChange={val => updatePriceTable('isLinkNewTab', val)}
@@ -155,7 +155,7 @@ const General = props => {
               defaultColor="#f00025"
             />
 
-            <PanelRow className="itemAction mt20 mb15">
+            <PanelRow className="itemAction bPlMT20 bPlMB15">
               {1 < pricingTables?.length && (
                 <Button className="removeItem" label={__('Remove', 'b-pricing-table')} onClick={removePricingTable}>
                   <Dashicon icon="no" />
@@ -183,8 +183,8 @@ const General = props => {
         </div>
       </PanelBody>
       <PanelBody className="bPlPanelBody" title={__('Layout Settings', 'b-pricing-table')} initialOpen={false}>
-        <PanelRow className="mt20">
-          <Label className="mb5">{__('Columns:', 'b-pricing-table')}</Label>
+        <PanelRow className="bPlMT20">
+          <Label className="bPlMB5">{__('Columns:', 'b-pricing-table')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -199,7 +199,7 @@ const General = props => {
         />
 
         <UnitControl
-          className="mt20"
+          className="bPlMT20"
           label={__('Column Gap:', 'b-pricing-table')}
           labelPosition="left"
           value={columnGap}
@@ -208,7 +208,7 @@ const General = props => {
         />
 
         <UnitControl
-          className="mt20"
+          className="bPlMT20"
           label={__('Row Gap:', 'b-pricing-table')}
           labelPosition="left"
           value={rowGap}

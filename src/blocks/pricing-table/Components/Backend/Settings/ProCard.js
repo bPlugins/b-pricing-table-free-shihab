@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { useSelect } from '@wordpress/data';
 
 import Button from '../../../../../../../bpl-tools/Components/Button/Button';
-import '../../../../../../../bpl-tools/ProControls/AdvertiseCard/style.scss';
+import '../../../../../../../bpl-tools/Components/AdvertiseCard/style.scss';
 
 // Relative to the current wp-admin screen, so it is also right on subdirectory installs.
 const PRICING_PAGE = 'admin.php?page=b-pricing-table#/pricing';

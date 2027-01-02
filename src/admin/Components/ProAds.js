@@ -2,9 +2,9 @@ import { __, sprintf } from '@wordpress/i18n';
 
 import Button from '../../../../bpl-tools/Components/Button/Button';
 import { checkIcon } from '../../../../bpl-tools/Admin/utils/icons';
-import '../../../../bpl-tools/Admin/Welcome/ProAds/style.scss';
+import './ProAds.scss';
 
-// The bpl-tools ProAds card with a plain heading.
+// What the Pro plugin adds, on the Welcome page.
 const ProAds = ({ name, proFeatures = [] }) => <div className='bPlDashboardWelcomeProAds bPlDashboardCard'>
 	<div className='content'>
 		<h3>{sprintf(

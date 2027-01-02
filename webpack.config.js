@@ -77,7 +77,7 @@ module.exports = {
 			},
 			// Leaves out unused icons and code of bpl-tools. See tools/drop-unused-code-loader.js.
 			{
-				include: ['utils/icons.js', 'utils/common.js', 'Admin/utils/icons.js', 'Admin/Pricing/Base.js', 'Admin/Demos/index.js'].map(f => path.resolve(__dirname, '../bpl-tools', f)),
+				include: ['utils/icons.js', 'utils/common.js', 'Admin/utils/icons.js', 'Admin/Demos/index.js'].map(f => path.resolve(__dirname, '../bpl-tools', f)),
 				enforce: 'pre',
 				use: [path.resolve(__dirname, 'tools/drop-unused-code-loader.js')]
 			},

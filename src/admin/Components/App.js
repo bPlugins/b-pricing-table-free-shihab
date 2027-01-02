@@ -8,8 +8,8 @@ import {
 import Demos from "../../../../bpl-tools/Admin/Demos";
 // The Base components take the product data as a prop: the bundled copy (utils/product-19836.json)
 // is used, so the Pricing and Feature Comparison pages make no request to api.bplugins.com.
-import PricingBase from "../../../../bpl-tools/Admin/Pricing/Base";
-import FeatureCompareBase from "../../../../bpl-tools/Admin/FeatureCompare/Base";
+import PricingBase from "../../../../bpl-tools/Admin/Pricing";
+import FeatureCompareBase from "../../../../bpl-tools/Admin/FeatureCompare";
 
 import product from "../utils/product";
 import { demoInfo, pricingInfo, compareBanner } from "../utils/data";

@@ -28,7 +28,23 @@
 		}
 	}
 
-	.mt20{
+	.bPlMT20{
 		margin-top: 20px;
 	}
+}
+
+// bpl-tools had these rules until 3.1.2. They stay here so the block and its settings look the same.
+// tools/clean-shared-css-loader.js limits them to this plugin in the build.
+.components-button.has-icon .dashicon {
+	margin: 0;
+}
+
+.block-editor-block-list__block[data-align='full'],
+.wp-block[data-align='full'] {
+	max-width: 100% !important;
+}
+
+// WordPress 6.5 puts a dark box behind the chosen button of a group. The button has its own colour.
+.bPlBtnGroup [role='presentation'] {
+	display: none;
 }

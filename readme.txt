@@ -205,38 +205,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 == Changelog ==
 
 = 2.1.8 =
-* Security: Safer shortcode, color and spacing values, and block output.
-* Security: A shortcode with the ID of a page or post shows only its first pricing table, and only if everyone can open that page. Other content of the page is not shown.
-* Security: Forms in custom button code are shown only when they send to PayPal. A card with a form of another provider shows its normal button.
-* Security: Fixed positions and negative margins are removed from texts and buttons in a table, and a wrong color no longer changes other styles.
-* Security: Visitors can no longer read the list of ShortCode posts, and a shortcode does not show a table that its author has hidden.
+* Security: Fixed stored XSS in icon block attributes. Thanks to Lavish Gangwar for reporting.
+* Security: Safer shortcode, color, spacing and custom button values.
 * Privacy: Google Fonts, demo frames and product data are no longer loaded from other servers.
-* Update: Removed the Freemius opt-in, the sale page, the promotional banner and the Our Plugins page.
-* Update: Tables saved with a Pro design are no longer blurred. They show in the Standard layout with their own price and can be edited. The Pro design is kept and returns when Pricing Table Pro is active.
-* Update: The dashboard Blocks page is now a simple list. The on/off switches, which did not work, are gone.
-* Update: A ShortCode post without a pricing table shows nothing, unless it starts with a synced pattern. If it holds several tables, the first one shows.
-* Update: The ShortCode editor allows all blocks again.
-* Update: Immer 11.2.26 and React Router 7.18.8.
-* Fix: Editors can open the ShortCodes list. It is a menu of its own for them.
-* Fix: Text in square brackets in a plan name no longer hides the table.
-* Fix: "Add New Price" selects the new card, and its button no longer links to our website.
-* Fix: The dashboard Welcome page opens on WordPress 6.5.
-* Fix: The block works on the Widgets screen.
-* Fix: "Open link in a new tab" setting for the plan button.
-* Fix: Several shadows can be added.
-* Fix: Clearing a price gives 0 instead of an empty price.
-* Fix: The tablet preview in the editor uses the tablet columns.
-* Fix: The text toolbar no longer covers the block toolbar.
-* Fix: In most themes a table wider than the screen scrolls by itself instead of the whole page.
-* Fix: Plan names, prices and features are readable without JavaScript.
-* Fix: Opening a post no longer marks it as changed.
-* Fix: A table in a closed tab or on a turned phone gets the right height.
-* Fix: A click on the active padding button keeps the padding, and units are kept.
-* Fix: An emptied shadow or padding field is saved as its default and no longer moves the other values.
-* Fix: Space between icon and text on right-to-left pages.
-* Fix: One damaged card no longer empties the whole table.
-* Fix: Addresses with /bptb/ no longer show the home page.
-* Fix: No PHP warning when a shortcode has no id or points to an empty post.
+* Update: A shortcode with the ID of a page or post shows only its pricing table.
+* Update: Tables saved with a Pro design are no longer blurred and can be edited.
+* Update: The Blocks page is now a simple list.
 
 = 2.1.7 - 02 December 2026 =
 * New: Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.

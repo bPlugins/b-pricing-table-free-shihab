@@ -120,6 +120,7 @@ export const changelogs = [
     version: '2.1.8',
     type: 'update',
     list: [
+      __('Security: Fixed stored XSS in icon block attributes. Thanks to Lavish Gangwar for reporting.', 'b-pricing-table'),
       __('Security: Safer shortcode, color, spacing and custom button values.', 'b-pricing-table'),
       __('Privacy: Google Fonts, demo frames and product data are no longer loaded from other servers.', 'b-pricing-table'),
       __('Update: A shortcode with the ID of a page or post shows only its pricing table.', 'b-pricing-table'),

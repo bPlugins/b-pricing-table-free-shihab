@@ -33,7 +33,7 @@
           <>
             <PanelBody className="bPlPanelBody" title={__('Pricing Table', 'b-pricing-table')}>
               <SpaceControl
-                className="mt20"
+                className="bPlMT20"
                 label={__('Padding:', 'b-pricing-table')}
                 value={padding}
                 onChange={val => setAttributes({ padding: fillEmpty(val, SPACE) })}
@@ -41,7 +41,7 @@
               />
 
               <ShadowControl
-                className="mt20"
+                className="bPlMT20"
                 label={__('Shadow:', 'b-pricing-table')}
                 value={shadow}
                 onChange={val => setAttributes({ shadow: fillShadow(val) })}
