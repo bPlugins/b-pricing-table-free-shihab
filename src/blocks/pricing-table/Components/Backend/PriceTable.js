@@ -4,6 +4,7 @@ import { RichText } from '@wordpress/block-editor';
 
 import PriceFeatures from '../Common/PriceFeatures';
 import CustomButton, { hasCustomButton } from '../Common/CustomButton';
+import { toText } from '../../../../utils/data';
 import { sanitizeURL } from '../../../../utils/sanitize';
 
 const PriceTable = ({ priceTable, index, itemId, className, activeIndex, setActiveIndex, updatePriceTable }) => {
@@ -26,7 +27,7 @@ const PriceTable = ({ priceTable, index, itemId, className, activeIndex, setActi
         }
     }, [className, priceItem, priceAmountWrap]);
 
-    const priceAmountEl = <span className='priceAmount bptbPriceAmount'>{priceCurrency}{price || 0}</span>;
+    const priceAmountEl = <span className='priceAmount bptbPriceAmount'>{toText(priceCurrency)}{toText(price) || 0}</span>;
     const pricePeriodEl = <RichText className='pricePeriod bptbPricePeriod' tagName='span' value={period} onChange={val => updatePriceTable('period', val)} placeholder={__('Period', 'b-pricing-table')} />;
 
     return <div key={index} onClick={() => setActiveIndex(index)} className={`${index === activeIndex ? 'bPlNowEditing' : ''}`} id={`${itemId}-${index}`}>

@@ -225,6 +225,11 @@ export const demoInfo = {
   ],
 };
 
+// The free plugin gets updates too, so they are not a Pro benefit.
+export const compareBanner = {
+  description: __('Upgrade to Pro and get all Pro features and priority support, backed by a 14 days money-back guarantee.', 'b-pricing-table'),
+};
+
 export const pricingInfo = {
   pluginId: 19836,
   planId: 32912,
@@ -234,6 +239,9 @@ export const pricingInfo = {
   },
   featured: {
     selected: 3,
+  },
+  hero: {
+    description: __('Same features on every plan. Choose how many sites you need.', 'b-pricing-table'),
   },
   // Every plan is a lifetime plan.
   faqs: [

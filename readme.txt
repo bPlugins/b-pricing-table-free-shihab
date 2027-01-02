@@ -1,4 +1,4 @@
-=== Pricing Table - Block – Show Product or Service Pricing in Table Format ===
+=== Pricing Table - Block ===
 Contributors: bplugins, abuhayat, shihabshamim
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, pricing table, price list, gutenberg-blocks, product pricing
@@ -124,8 +124,8 @@ To build:
 Bundled libraries and fonts:
 
 * bpl-tools 3.1.2, GPL-2.0-or-later
-* Immer 11.2.26, MIT: https://github.com/immerjs/immer
-* React Router 7.18.8, MIT: https://github.com/remix-run/react-router
+* Immer 11.2.26, MIT, licence text in `build/licenses`: https://github.com/immerjs/immer
+* React Router 7.18.8, MIT, licence text in `build/licenses`: https://github.com/remix-run/react-router
 * Lato and Roboto (dashboard only), SIL Open Font License 1.1, licence texts in `build/fonts`
 
 == Installation ==
@@ -167,7 +167,7 @@ You can use unlimited times as you want.
 
 = Is the plugin translation-ready? =
 
-Yes, all texts of the plugin can be translated. A template file is in the `languages` folder.
+Yes, the texts of the plugin screens can be translated. A template file is in the `languages` folder. The sample texts of a new table are in English; you change them in the editor.
 
 = Where can I get support? =
 
@@ -208,12 +208,13 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Security: Safer shortcode, color and spacing values, and block output.
 * Security: A shortcode with the ID of a page or post shows only its first pricing table, and only if everyone can open that page. Other content of the page is not shown.
 * Security: Forms in custom button code are shown only when they send to PayPal. A card with a form of another provider shows its normal button.
-* Security: Links, buttons and colors in a table cannot cover or restyle the rest of the page.
+* Security: Fixed positions and negative margins are removed from texts and buttons in a table, and a wrong color no longer changes other styles.
+* Security: Visitors can no longer read the list of ShortCode posts, and a shortcode does not show a table that its author has hidden.
 * Privacy: Google Fonts, demo frames and product data are no longer loaded from other servers.
 * Update: Removed the Freemius opt-in, the sale page, the promotional banner and the Our Plugins page.
 * Update: Tables saved with a Pro design are no longer blurred. They show in the Standard layout with their own price and can be edited. The Pro design is kept and returns when Pricing Table Pro is active.
 * Update: The dashboard Blocks page is now a simple list. The on/off switches, which did not work, are gone.
-* Update: A ShortCode post without a pricing table shows nothing. If it holds several tables, the first one shows.
+* Update: A ShortCode post without a pricing table shows nothing, unless it starts with a synced pattern. If it holds several tables, the first one shows.
 * Update: The ShortCode editor allows all blocks again.
 * Update: Immer 11.2.26 and React Router 7.18.8.
 * Fix: Editors can open the ShortCodes list. It is a menu of its own for them.
@@ -229,6 +230,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Fix: In most themes a table wider than the screen scrolls by itself instead of the whole page.
 * Fix: Plan names, prices and features are readable without JavaScript.
 * Fix: Opening a post no longer marks it as changed.
+* Fix: A table in a closed tab or on a turned phone gets the right height.
+* Fix: A click on the active padding button keeps the padding, and units are kept.
+* Fix: An emptied shadow or padding field is saved as its default and no longer moves the other values.
+* Fix: Space between icon and text on right-to-left pages.
+* Fix: One damaged card no longer empties the whole table.
+* Fix: Addresses with /bptb/ no longer show the home page.
 * Fix: No PHP warning when a shortcode has no id or points to an empty post.
 
 = 2.1.7 - 02 December 2026 =

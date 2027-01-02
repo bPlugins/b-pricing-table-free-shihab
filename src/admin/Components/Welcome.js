@@ -1,7 +1,7 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { withSelect } from '@wordpress/data';
 import Button from '../../../../bpl-tools/Components/Button/Button';
-import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
+import Changelog from './Changelog';
 import ProAds from './ProAds';
 import { BlocksCard } from './BlocksList';
 import GettingStartedTabs from './GettingStartedTabs';

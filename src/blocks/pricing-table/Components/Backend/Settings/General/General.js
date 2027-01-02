@@ -92,7 +92,7 @@ const General = props => {
 
             <Label>{__('Features:', 'b-pricing-table')}</Label>
             {features?.map((feature, featureIndex) => {
-              const { isEnable, label } = feature;
+              const { isEnable, label } = feature || {};
 
               const removeFeature = e => {
                 e.preventDefault();

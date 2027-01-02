@@ -13,10 +13,12 @@ const postcss = require( 'postcss' );
 const UNUSED = new RegExp( '\\.(?:' + [
 	// Editor
 	'components-datetime', 'CalendarDay', 'DayPickerNavigation', 'css-[a-z0-9]+-', 'helpTooltip', 'helpItem\\b', 'rateUs\\b', 'bPlInspectorInfo', 'onSale\\b',
+	'bPlAutoTab', 'bPlColorPopover', 'bPlCustomPopover', 'flex[1-6]\\b', '(?:gap|ml|mr)\\d+\\b', '(?:mt|mb)(?:0|3|30|35)\\b',
 	// Dashboard
 	'bPlVideoModal', 'playButton\\b', 'closeModal\\b', 'toggleSwitch', 'blockRequiredBadge', 'blockBadge', 'bPlDashboardBlocksToast', 'blocksGroup', 'groupTitle\\b',
 	'activeAllBtn', 'deActiveAllBtn', 'fcSpinner', 'pricingLoadingSpinner', 'bPlDashboardPricingLoading', 'bPlDashboardFeatureCompareLoading',
-	'pricingLicenseBtn', 'pricingLicenseSwitcher', 'pricingMultiPlanFeatures', 'pricingFeatureCheck', 'bPlDashboardDemosGallery'
+	'pricingLicenseBtn', 'pricingLicenseSwitcher', 'pricingMultiPlanFeatures', 'pricingFeatureCheck', 'bPlDashboardDemosGallery',
+	'bPlDashboardButtons', 'bPlDashboardContainer', 'linkButton\\b'
 ].join( '|' ) + ')' );
 
 const EDITOR = "[data-type^='bptb/']";
@@ -25,6 +27,10 @@ const SCOPE = [
 	[ /^(\.block-editor-block-list__block|\.wp-block)(\[data-align=['"]?full['"]?\])$/, ( m, block, align ) => `${ block }:where(${ EDITOR })${ align }` ],
 	[ /^\.components-button\.has-icon \.dashicon$/, m => `:where(.bptbInspector, .bPlToolbar, .bptbDropdownPopover) ${ m }` ],
 	[ /^\.bPlPanelBody/, m => `:where(.bptbInspector) ${ m }` ],
+	// Only this block's icon, not the icons of other plugins.
+	[ /svg\.bPlBlockIcon/g, () => 'svg.bptbBlockIcon' ],
+	[ /^\.bPlTabPanel/, m => `${ m }:where(.bptbInspector)` ],
+	[ /^\.bPlDeviceControl/, m => `:where(.bptbInspector) ${ m }` ],
 	// See own-popover-class-loader.js.
 	[ /\.bPlDropdownPopover/g, () => '.bptbDropdownPopover' ]
 ];

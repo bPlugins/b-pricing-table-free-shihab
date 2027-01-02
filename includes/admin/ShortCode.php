@@ -32,6 +32,7 @@ class BPTB_Free_Shortcode {
 			'public'				=> false,
 			'show_ui'				=> true,
 			'show_in_rest'			=> true, // Needed for the block editor.
+			'rest_controller_class'	=> 'BPTB_Free_REST_Controller', // Only for people who can edit ShortCodes.
 			'publicly_queryable'	=> false,
 			// Only administrators can open the Pricing Table menu. Under a parent page they cannot open, WordPress would
 			// refuse the list to Editors too, so they get a menu of its own.
@@ -41,7 +42,7 @@ class BPTB_Free_Shortcode {
 			'has_archive'			=> false,
 			'hierarchical'			=> false,
 			'capability_type'		=> 'page',
-			'rewrite'				=> [ 'slug' => 'bptb' ],
+			'rewrite'				=> false, // ShortCode posts have no page of their own.
 			'supports'				=> [ 'title', 'editor' ],
 			'template'				=> [ [ 'bptb/pricing-table' ] ],
 		] ); // Register Post Type
@@ -133,19 +134,35 @@ class BPTB_Free_Shortcode {
 
 		// Before 2.1.3 a ShortCode post could hold any block. A first block that wraps the table (Group, Columns,
 		// synced pattern) is shown whole, as in every earlier version.
-		if ( $blocks && $this->post_type === $post->post_type
-			&& ( 'core/block' === $blocks[0]['blockName'] || $this->findPricingBlock( [ $blocks[0] ] ) ) ) {
+		if ( $blocks && $this->post_type === $post->post_type && $this->findPricingBlock( [ $blocks[0] ] ) ) {
 			return $blocks[0];
 		}
 
-		return $this->findPricingBlock( $blocks );
+		$block = $this->findPricingBlock( $blocks );
+
+		// Without any table, a synced pattern at the start is still shown, as in every earlier version.
+		if ( !$block && $blocks && $this->post_type === $post->post_type && 'core/block' === $blocks[0]['blockName'] ) {
+			return $blocks[0];
+		}
+
+		return $block;
 	}
 
 	// The first block of this plugin, also inside other blocks (Group, Columns) and published synced patterns.
 	function findPricingBlock( $blocks, $patterns = [] ){
 		foreach ( $blocks as $block ) {
+			// Hidden by the author in the editor.
+			if ( false === ( $block['attrs']['metadata']['blockVisibility'] ?? null ) ) {
+				continue;
+			}
+
 			if ( 0 === strpos( (string) ( $block['blockName'] ?? '' ), 'bptb/' ) ) {
-				return $block;
+				// Not a Pro block: without Pro it is not registered and shows nothing.
+				if ( WP_Block_Type_Registry::get_instance()->is_registered( $block['blockName'] ) ) {
+					return $block;
+				}
+
+				continue;
 			}
 
 			$pattern_id = 'core/block' === $block['blockName'] ? absint( $block['attrs']['ref'] ?? 0 ) : 0;
@@ -203,7 +220,7 @@ class BPTB_Free_Shortcode {
   function adminEnqueueScripts( $hook ){
 		$screen = get_current_screen();
 
-		if( ( 'edit.php' === $hook || 'post.php' === $hook ) && $screen && $this->post_type === $screen->post_type ){
+		if( 'edit.php' === $hook && $screen && $this->post_type === $screen->post_type ){
 			wp_enqueue_style( 'bptb-admin-post', BPTB_FREE_DIR_URL . 'build/admin-post.css', [], BPTB_FREE_VERSION );
 			$asset = require BPTB_FREE_DIR_PATH . 'build/admin-post.asset.php';
 			wp_enqueue_script( 'bptb-admin-post', BPTB_FREE_DIR_URL . 'build/admin-post.js', $asset['dependencies'], $asset['version'], true );

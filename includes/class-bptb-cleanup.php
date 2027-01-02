@@ -19,7 +19,7 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 class BPTB_Free_Cleanup {
 	// Records which cleanup ran. Raise VERSION to run a new cleanup once more.
 	const OPTION = 'bptb_cleanup_version';
-	const VERSION = 1;
+	const VERSION = 2;
 
 	// Key of this plugin in fs_lite_accounts.
 	const SLUG = 'b-pricing-table';
@@ -40,8 +40,19 @@ class BPTB_Free_Cleanup {
 
 		delete_option( self::SLUG . '-redirect' );
 		$this->removeFsLiteEntries();
+		$this->removeOldAddresses();
 
 		update_option( self::OPTION, self::VERSION );
+	}
+
+	// Earlier versions made address rules for ShortCode posts, so /bptb/anything/ showed the home page. WordPress
+	// builds the rules again, without them, on the next request.
+	private function removeOldAddresses() {
+		$rules = get_option( 'rewrite_rules' );
+
+		if ( is_array( $rules ) && preg_grep( '#^bptb/#', array_keys( $rules ) ) ) {
+			delete_option( 'rewrite_rules' );
+		}
 	}
 
 	private function removeFsLiteEntries() {

@@ -14,12 +14,14 @@ const Style = ({ attributes, id, itemId, isStandard }) => {
 	const shadowCSS = 1 < shadows.length ? getMultiShadowCSS(shadows) : getShadowCSS(shadows[0]);
 
 	const gaps = [rowGap, columnGap].map(sanitizeCSSValue);
-	const isGaps = gaps.every(gap => isValidCSS('row-gap', gap));
+	// One empty field: the other gap counts for both, as in every earlier version.
+	const filledGaps = gaps.filter(gap => '' !== gap.trim());
+	const isGaps = !!filledGaps.length && filledGaps.every(gap => isValidCSS('row-gap', gap));
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
 		${tableSl}{
-			${isGaps ? `grid-gap: ${gaps.join(' ')};` : ''}
+			${isGaps ? `grid-gap: ${filledGaps.join(' ')};` : ''}
 			${getDeclaration('text-align', sanitizeCSSValue(textAlign))}
 			padding: ${isStandard ? '30px 0' : '0'}
 		}

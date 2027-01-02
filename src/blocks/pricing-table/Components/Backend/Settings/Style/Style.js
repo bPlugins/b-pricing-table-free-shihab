@@ -5,6 +5,21 @@
   import ShadowControl from '../../../../../../utils/function';
   import ProCard from '../ProCard';
 
+  // CSS reads these values by their place. An emptied field is saved as its default, or the others would move one place.
+  const fillEmpty = (value, defaults) => value && 'object' === typeof value
+    ? { ...value, ...Object.fromEntries(Object.entries(defaults).filter(([key]) => ['', undefined].includes(value[key]) && key in value)) }
+    : value;
+  const SPACE = { vertical: '35px', horizontal: '25px', top: '0px', right: '0px', bottom: '0px', left: '0px' };
+  const SHADOW = { hOffset: '0px', vOffset: '0px', blur: '0px', spreed: '0px' };
+  const fillShadow = value => {
+    if (Array.isArray(value)) {
+      return value.map(item => fillEmpty(item, SHADOW));
+    }
+
+    const filled = fillEmpty(value, SHADOW);
+    return Array.isArray(filled?.more) ? { ...filled, more: filled.more.map(item => fillEmpty(item, SHADOW)) } : filled;
+  };
+
   const Style = ({ attributes, setAttributes }) => {
     const { padding, shadow } = attributes;
 
@@ -21,7 +36,7 @@
                 className="mt20"
                 label={__('Padding:', 'b-pricing-table')}
                 value={padding}
-                onChange={val => setAttributes({ padding: val })}
+                onChange={val => setAttributes({ padding: fillEmpty(val, SPACE) })}
                 defaults={{ vertical: '35px', horizontal: '25px' }}
               />
 
@@ -29,7 +44,7 @@
                 className="mt20"
                 label={__('Shadow:', 'b-pricing-table')}
                 value={shadow}
-                onChange={val => setAttributes({ shadow: val })}
+                onChange={val => setAttributes({ shadow: fillShadow(val) })}
                 defaults={[{ hOffset: '', vOffset: '', blur: '30px', spreed: '', color: '#6e8faf4d', isInset: false }]}
               />
             </PanelBody>

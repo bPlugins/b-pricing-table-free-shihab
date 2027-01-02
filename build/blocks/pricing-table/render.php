@@ -83,7 +83,8 @@ if ( $basicClass && false === strpos( $attributes['className'] ?? '', 'is-style-
 
 // Plain content for visitors and search engines without JavaScript. Text only: no saved HTML inside <noscript>.
 $plainText = static function ( $value ) {
-	return is_scalar( $value ) ? esc_html( wp_strip_all_tags( (string) $value ) ) : '';
+	// WordPress runs shortcodes on the finished page, so brackets are written as entities.
+	return is_scalar( $value ) ? strtr( esc_html( wp_strip_all_tags( (string) $value ) ), [ '[' => '&#91;', ']' => '&#93;' ] ) : '';
 };
 $plainTables = '';
 $plainTheme = $viewAttributes['themeStyle']['theme'] ?? '';

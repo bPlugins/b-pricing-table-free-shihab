@@ -165,7 +165,7 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
                   {type === "box" && (
                     <PanelRow>
                       <UnitControl
-                        label={__("Spreed:", "b-pricing-table")}
+                        label={__("Spread:", "b-pricing-table")}
                         labelPosition="left"
                         value={spreed}
                         onChange={(val) => updateShadow("spreed", val)}

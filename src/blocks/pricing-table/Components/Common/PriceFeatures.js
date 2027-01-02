@@ -3,7 +3,7 @@ import { sanitizeRichText } from '../../../../utils/sanitize';
 
 const PriceFeatures = ({ features }) => {
 	return <div className='priceFeatures bptbPriceFeatures'>
-		{features?.map((feature, index) => {
+		{features?.filter(feature => feature && 'object' === typeof feature).map((feature, index) => {
 			const { isEnable, label } = feature;
 
 			return <div key={index} className='priceFeature bptbPriceFeature'>

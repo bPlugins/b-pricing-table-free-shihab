@@ -1,24 +1,57 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
 import PriceFeatures from '../Common/PriceFeatures';
 import CustomButton, { hasCustomButton } from '../Common/CustomButton';
-import { prefix } from '../../../../utils/data';
+import { prefix, toText } from '../../../../utils/data';
 import { sanitizeURL, sanitizeRichText } from '../../../../utils/sanitize';
+
+// In a closed tab every size is 0, and a turned phone has a new width, so the table is measured again each time its
+// width changes. Nothing else starts a new measurement: a table that keeps its width keeps its look.
+const onWidthChange = (element, callback) => {
+	if (!element || !window.ResizeObserver) {
+		return undefined;
+	}
+
+	let width = element.clientWidth;
+	const observer = new window.ResizeObserver(() => {
+		if (element.clientWidth !== width) {
+			width = element.clientWidth;
+			callback();
+		}
+	});
+	observer.observe(element);
+
+	return () => observer.disconnect();
+};
 
 const PricingTable = ({ attributes, id, itemId, isBasic, isStandard, isUltimate }) => {
 	const { pricingTables, columns } = attributes;
 
 	useEffect(() => {
-		const priceFeaturesAll = document.querySelectorAll(`#${id} .priceItem .priceFeatures`);
-		const priceFeaturesHeight = [];
+		const table = document.querySelector(`#${id} .${prefix}`);
+		const items = [...document.querySelectorAll(`#${id} .priceItem`)];
+		const lists = [...document.querySelectorAll(`#${id} .priceItem .priceFeatures`)];
 
-		priceFeaturesAll?.forEach(priceFeatures => {
-			priceFeaturesHeight.push(priceFeatures?.clientHeight);
-		});
+		const update = () => {
+			lists.forEach(list => { list.style.height = ''; });
 
-		priceFeaturesAll?.forEach(priceFeatures => {
-			priceFeatures.style.height = Math.max(...priceFeaturesHeight) + 'px';
-		});
+			// The turned price label of the Ultimate layout is as long as its card is high.
+			isUltimate && items.forEach(item => {
+				const label = item.querySelector('.priceAmountWrap');
+				const width = item.clientHeight / 100 * 82;
+
+				if (label && width) {
+					Object.assign(label.style, { width: `${width}px`, top: `${width / 2}px`, left: `${-width / 2 + 60}px` });
+				}
+			});
+
+			const height = Math.max(0, ...lists.map(list => list.clientHeight));
+			height && lists.forEach(list => { list.style.height = `${height}px`; });
+		};
+
+		update();
+
+		return onWidthChange(table, update);
 	}, [pricingTables]);
 
 	// When a card is past the edge of the screen, the table scrolls instead of the whole page. The scroll area
@@ -56,38 +89,35 @@ const PricingTable = ({ attributes, id, itemId, isBasic, isStandard, isUltimate 
 				paddingLeft: `${start}px`,
 				paddingRight: `${end}px`
 			});
+
+			// A scrollbar that takes space would lie on the next line of the page.
+			if (section.offsetHeight > section.clientHeight) {
+				section.style.marginBottom = '0px';
+			}
 		};
 
 		update();
 		window.addEventListener('resize', update);
+		const stop = onWidthChange(section.querySelector(`.${prefix}`), update);
 
-		return () => window.removeEventListener('resize', update);
+		return () => {
+			window.removeEventListener('resize', update);
+			stop?.();
+		};
 	}, []);
 
 	// Single Price Table
 	const PriceTable = ({ priceTable, index }) => {
 		const { name, price, priceCurrency, period, link, linkLabel, isLinkNewTab, features, customButtonCode } = priceTable;
-		const priceTableEl = useRef(null);
-		const priceAmountWrapEl = useRef(null);
 
-		useEffect(() => {
-			if (isUltimate) {
-				const widthOfPriceWrap = priceTableEl?.current?.clientHeight / 100 * 82;
-
-				priceAmountWrapEl.current.style.width = `${widthOfPriceWrap}px`;
-				priceAmountWrapEl.current.style.top = `${widthOfPriceWrap / 2}px`;
-				priceAmountWrapEl.current.style.left = `${-widthOfPriceWrap / 2 + 60}px`;
-			}
-		}, []);
-
-		const priceAmountEl = <span className='priceAmount bptbPriceAmount'>{priceCurrency}{price}</span>;
+		const priceAmountEl = <span className='priceAmount bptbPriceAmount'>{toText(priceCurrency)}{toText(price)}</span>;
 		const pricePeriodEl = <span className='pricePeriod bptbPricePeriod' dangerouslySetInnerHTML={{ __html: sanitizeRichText(period) }} />;
 
 		return <div key={index} id={`${itemId}-${index}`}>
-			<div className='priceItem bptbPriceItem' ref={priceTableEl}>
+			<div className='priceItem bptbPriceItem'>
 				<h3 className='priceName bptbPriceName' dangerouslySetInnerHTML={{ __html: sanitizeRichText(name) }} />
 
-				{isStandard || isUltimate ? <div className='priceAmountWrap bptbPriceAmountWrap' ref={priceAmountWrapEl}>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}
+				{isStandard || isUltimate ? <div className='priceAmountWrap bptbPriceAmountWrap'>{priceAmountEl}{period ? ` / ` : ''}{pricePeriodEl}</div> : ''}
 
 				<PriceFeatures features={features} />
 

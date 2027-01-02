@@ -12,7 +12,7 @@ import PricingBase from "../../../../bpl-tools/Admin/Pricing/Base";
 import FeatureCompareBase from "../../../../bpl-tools/Admin/FeatureCompare/Base";
 
 import product from "../utils/product";
-import { demoInfo, pricingInfo } from "../utils/data";
+import { demoInfo, pricingInfo, compareBanner } from "../utils/data";
 import BlocksList from "./BlocksList";
 import Layout from "./Layout";
 import Welcome from "./Welcome";
@@ -51,6 +51,7 @@ const App = (props) => {
               <FeatureCompareBase
                 plans={["free", "pro"]}
                 {...props}
+                ctaBanner={compareBanner}
                 product={product}
               />
             }

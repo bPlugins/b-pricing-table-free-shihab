@@ -49,6 +49,7 @@ if ( !$bptb_free_pro_active && !defined( 'BPTB_FREE_VERSION' ) ) {
 	define( 'BPTB_FREE_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'BPTB_FREE_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
+	require_once BPTB_FREE_DIR_PATH . 'includes/class-bptb-rest-controller.php';
 	require_once BPTB_FREE_DIR_PATH . 'includes/admin/ShortCode.php';
 	require_once BPTB_FREE_DIR_PATH . 'includes/admin/AdminMenu.php';
 	require_once BPTB_FREE_DIR_PATH . 'includes/class-bptb-cleanup.php';

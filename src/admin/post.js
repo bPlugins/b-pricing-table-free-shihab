@@ -9,9 +9,9 @@ window.bptbCopyShortcode = id => {
 
 	input.select();
 	input.setSelectionRange(0, 30);
-	document.execCommand('copy');
+	const isCopied = document.execCommand('copy');
 
-	tooltip.textContent = __('Copied Successfully!', 'b-pricing-table');
+	tooltip.textContent = isCopied ? __('Copied Successfully!', 'b-pricing-table') : __('Press Ctrl+C or Cmd+C to copy', 'b-pricing-table');
 	setTimeout(() => {
 		tooltip.textContent = __('Copy To Clipboard', 'b-pricing-table');
 	}, 1500);

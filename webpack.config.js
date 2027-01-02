@@ -54,6 +54,13 @@ module.exports = {
 				enforce: 'pre',
 				use: [path.resolve(__dirname, 'tools/rename-pro-classes-loader.js')]
 			},
+			// The padding buttons keep the saved padding. See tools/keep-padding-loader.js.
+			{
+				test: /\.js$/,
+				include: path.resolve(__dirname, '../bpl-tools/Components/Deprecated/SpaceControl'),
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'tools/keep-padding-loader.js')]
+			},
 			// Translatable device names in the editor. See tools/translate-device-labels-loader.js.
 			{
 				test: /\.js$/,
@@ -90,8 +97,12 @@ module.exports = {
 		new ESLintPlugin(),
 		// ABSPATH guard in every generated *.asset.php.
 		new AssetPhpGuardPlugin(),
-		// Licence texts of the bundled dashboard fonts.
-		new CopyWebpackPlugin({ patterns: [{ from: 'src/admin/fonts/OFL-*.txt', to: 'fonts/[name][ext]' }] })
+		// Licence texts of the bundled dashboard fonts and libraries.
+		new CopyWebpackPlugin({ patterns: [
+			{ from: 'src/admin/fonts/OFL-*.txt', to: 'fonts/[name][ext]' },
+			{ from: 'node_modules/immer/LICENSE', to: 'licenses/immer.txt', toType: 'file' },
+			{ from: 'node_modules/react-router/LICENSE.md', to: 'licenses/react-router.txt', toType: 'file' }
+		] })
 	],
 	optimization: {}
 };
